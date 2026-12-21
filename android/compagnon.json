@@ -1,22 +1,22 @@
 {
-  "version_code": 2,
-  "version_name": "0.2.0",
+  "version_code": 3,
+  "version_name": "0.2.1",
   "package": "io.github.iyotee.kubecompagnon",
-  "url": "https://github.com/iyotee/kube-releases/releases/download/compagnon-v0.2.0/kube-compagnon-0.2.0.apk",
-  "sha256": "e0738589b31b10c5b59d3ae43fef02f7ddec69fffadd63a000c27c6af6d5a881",
+  "url": "https://github.com/iyotee/kube-releases/releases/download/compagnon-v0.2.1/kube-compagnon-0.2.1.apk",
+  "sha256": "17e777cb2ea0906b32e7776cf3bc2fdf55662fdc9ea17a280b21e0d2a98ddc4c",
   "size": 967906,
   "min_sdk": 26,
   "notes": {
-    "fr": "Première version publiée. Kūbe Installeur télécharge Kūbe Compagnon depuis ce dépôt et vérifie sa signature ; Kūbe Compagnon se met ensuite à jour tout seul.",
-    "en": "First published release. Kūbe Installer downloads Kūbe Companion from this repository and checks its signature; Kūbe Companion then updates itself.",
-    "id": "Rilis pertama yang diterbitkan. Kūbe Installer mengunduh Kūbe Companion dari repositori ini dan memeriksa tanda tangannya; Kūbe Companion lalu memperbarui dirinya sendiri."
+    "fr": "Textes de l'installateur lisibles (blanc cassé au lieu de noir) ; lecture de la signature plus robuste selon les versions d'Android.",
+    "en": "Installer text is readable again (off-white instead of black); more robust signature reading across Android versions.",
+    "id": "Teks penginstal kembali terbaca (putih pudar, bukan hitam); pembacaan tanda tangan lebih andal di berbagai versi Android."
   },
   "cert_sha256": "46f740691db1000ef560e9404a019ff895772b235bdad09dfc452f69433c20d7",
   "installeur": {
-    "url": "https://github.com/iyotee/kube-releases/releases/download/compagnon-v0.2.0/kube-installeur-0.2.0.apk",
-    "sha256": "a9a17df3d3f71203ea3fffd4389b33c0411c74bcbffcba7f5aff63ebfe9592f7",
+    "url": "https://github.com/iyotee/kube-releases/releases/download/compagnon-v0.2.1/kube-installeur-0.2.1.apk",
+    "sha256": "0edf292bff6b3da16d2c5843d53faf5858a01d23fe1797f99e645565cbbb73ea",
     "size": 807547,
-    "version_name": "0.2.0",
-    "version_code": 2
+    "version_name": "0.2.1",
+    "version_code": 3
   }
 }
