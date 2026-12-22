@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/hero_kube_signature.png" alt="Kūbe OS home screen, Kūbe Signature theme" width="400">
+  <img src="docs/screenshots/hero_sakura_night.png" alt="Kūbe OS home screen, Sakura Night theme" width="400">
 </p>
 
 > **This repository holds the public releases of Kūbe OS**: the Android companion apps, and soon the web
