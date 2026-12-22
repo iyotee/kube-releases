@@ -39,7 +39,7 @@ microSD slot, a real-time clock and a power-management chip, in an aluminium cas
 **[1.75C](https://github.com/waveshareteam/ESP32-S3-Touch-AMOLED-1.75C)** variant is supported by a secondary
 build. Kūbe is meant to be worn **as a badge or as a pendant** on a lanyard.
 
-It is designed like a real watch or phone OS, not as a demo:
+It is designed like a real watch or phone OS:
 
 - a **system UI** built for a round screen and one hand: home screen, watch faces, launchers, quick settings,
   notification center, tiles, round keyboard, dialogs, PIN lock and power menu;
