@@ -1,38 +1,528 @@
-# Kūbe : publications
+<p align="center">
+  <img src="docs/screenshots/kube_logo.png" alt="Kūbe" width="420">
+</p>
 
-Binaires officiels de **Kūbe OS** et de ses apps Android. Le code source est développé à part ; ce dépôt ne
-contient que ce qui est distribué.
+<p align="center">
+  <b>Kūbe OS: a smartwatch-style operating system for a round 466×466 AMOLED badge.</b><br>
+  ESP32-S3 · LVGL 9 · 3 languages · 13 themes · 63 apps · an original virtual pet · a live aircraft radar
+</p>
 
-## Apps Android
+<p align="center">
+  <a href="#overview">Overview</a> ·
+  <a href="#themes-and-watch-faces">Themes</a> ·
+  <a href="#system-ui-and-navigation">Navigation</a> ·
+  <a href="#apps">Apps</a> ·
+  <a href="#kūbelings">Kūbelings</a> ·
+  <a href="#capsule-radar">Radar</a> ·
+  <a href="#connectivity">Connectivity</a> ·
+  <a href="#install">Install</a> ·
+  <a href="#project-status">Status</a> ·
+  <a href="#licensing">Licensing</a>
+</p>
 
-- **Kūbe Installeur** (`kube-installeur-<version>.apk`) : installez-le en premier. Il télécharge Kūbe
-  Compagnon depuis ce dépôt, vérifie son empreinte SHA-256 et sa signature, puis l'installe.
-- **Kūbe Compagnon** (`kube-compagnon-<version>.apk`) : l'app qui relie le téléphone à la montre. Elle se
-  met ensuite à jour seule depuis ce dépôt.
+<p align="center">
+  <img src="docs/screenshots/hero_kube_signature.png" alt="Kūbe OS home screen, Kūbe Signature theme" width="400">
+</p>
 
-Releases : tags `compagnon-v<version>`. Dernière version, lue par les apps :
-[`android/compagnon.json`](android/compagnon.json) (version, lien, SHA-256, taille, Android minimal, notes
-en français, anglais et indonésien, empreinte du certificat de signature).
-
-Vérifier un APK à la main :
-
-- empreinte du fichier : `Get-FileHash .\kube-compagnon-<version>.apk -Algorithm SHA256` (Windows) ou
-  `sha256sum kube-compagnon-<version>.apk` ;
-- certificat : `apksigner verify --print-certs kube-compagnon-<version>.apk`, la ligne
-  `certificate SHA-256 digest` doit égaler `cert_sha256` du manifeste. Il ne change jamais d'une version à
-  l'autre.
-
-## Firmwares
-
-Les firmwares de la montre sont publiés ici sous leurs propres tags ; aucune famille ne dépend de la release
-marquée « Latest ».
+> **This repository holds the public releases of Kūbe OS**: the Android companion apps, and soon the web
+> installer and the firmware. The source code of Kūbe OS is developed in a separate, private repository and is
+> not published.
 
 ---
 
-*English:* official binaries of Kūbe OS and its Android apps. Install **Kūbe Installer** first: it downloads
-Kūbe Companion from this repository, checks its SHA-256 and signature, then installs it. The companion then
-updates itself from here. Latest Android release: `android/compagnon.json`.
+## Overview
 
-*Bahasa Indonesia:* biner resmi Kūbe OS dan aplikasi Android-nya. Pasang **Kūbe Installer** terlebih dahulu:
-aplikasi ini mengunduh Kūbe Pendamping dari repositori ini, memeriksa SHA-256 dan tanda tangannya, lalu
-memasangnya.
+**Kūbe OS** is an operating system written from scratch for the
+**[Waveshare ESP32-S3-Touch-AMOLED-1.75](https://github.com/waveshareteam/ESP32-S3-Touch-AMOLED-1.75)**: an
+ESP32-S3 with a round 466×466 AMOLED display, touch, a motion sensor (IMU), a speaker, two microphones, a
+microSD slot, a real-time clock and a power-management chip, in an aluminium case. The
+**[1.75C](https://github.com/waveshareteam/ESP32-S3-Touch-AMOLED-1.75C)** variant is supported by a secondary
+build. Kūbe is meant to be worn **as a badge or as a pendant** on a lanyard.
+
+It is designed like a real watch or phone OS, not as a demo:
+
+- a **system UI** built for a round screen and one hand: home screen, watch faces, launchers, quick settings,
+  notification center, tiles, round keyboard, dialogs, PIN lock and power menu;
+- an **app model**: manifest, lifecycle, page stack, background services, one app in the foreground;
+- **13 themes**, each with its palette, fonts, tile style, wallpaper, always-on watch face and system sounds;
+- **3 languages**: French (default), English and Indonesian, switchable live;
+- **63 apps**: daily tools, the Waveshare factory apps rebuilt, sound and microphone apps, connected apps and
+  10 original games;
+- the **Kūbelings**, a virtual pet and a small world to explore, with 100 % original creatures;
+- **Capsule Radar**, a live ADS-B aircraft radar, integrated as a native app;
+- a signed **Store** for data packs (new Kūbeling regions, new platformer worlds), and an **Android companion**.
+
+Every screenshot below is rendered by Kūbe's PC simulator in English, at the real 466×466 resolution. The
+device's default language is French.
+
+---
+
+## Themes and watch faces
+
+Kūbe has **13 themes**: five classic watch styles, seven illustrated themes based on the owner's mockups, and
+**Kūbe Signature**, the brand theme. A theme bundles a palette, its fonts, a tile style, a wallpaper, an
+always-on display (AOD) face and its system sounds, generated by Kūbe's own synth. Themes switch live, with a
+long press on the home screen or in *Settings › Theme*, and accept a custom accent colour.
+
+<p align="center">
+  <img src="docs/screenshots/themes_home_screens.png" alt="Home screens of the 13 Kūbe OS themes" width="100%">
+</p>
+
+The five classic themes open on a full watch face with complications (steps, battery, calories, weather,
+date…). The eight illustrated themes open on a home grid with the clock and shortcuts. Every theme has an
+always-on face that redraws once a minute and shifts by a few pixels against AMOLED burn-in.
+
+<p align="center">
+  <img src="docs/screenshots/watch_faces.png" alt="Watch faces: Neon Sport, Classic Chrono, Minimal, Retro Pixel, Cosmos, and an always-on face" width="100%">
+</p>
+
+| Theme | Style | Launcher | Display font |
+|---|---|---|---|
+| Neon Sport (first boot) | sport watch face | honeycomb | Oxanium |
+| Classic Chrono | analogue chronograph | curved list | Cormorant Garamond |
+| Minimal | thin digits | curved list | Inter |
+| Retro Pixel | pixel art | curved list | VT323 and pixel icons |
+| Cosmos | orbits | honeycomb | Exo 2 |
+| Sakura Night | neon outline tiles | home grid | Nunito |
+| Twilight Garden | glossy tiles | home grid | Baloo 2 |
+| Meadow (light) | glossy tiles | home grid | Baloo 2 |
+| Neon Forest | neon bevel tiles | home grid | Oxanium |
+| Pixel Sakura | pixel tiles | home grid | VT323, clock in Press Start 2P |
+| Aurora | glass tiles | home grid | Manrope |
+| Frosted Glass (light) | glass tiles | home grid | Manrope |
+| Kūbe Signature | cube tiles | home grid | Montserrat |
+
+Light themes show a short note when chosen: on AMOLED, they use more power.
+
+---
+
+## System UI and navigation
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/ui_launcher_honeycomb.png" width="200" alt="Honeycomb launcher"><br><sub>Honeycomb launcher</sub></td>
+    <td align="center"><img src="docs/screenshots/ui_quick_settings.png" width="200" alt="Quick settings"><br><sub>Quick settings</sub></td>
+    <td align="center"><img src="docs/screenshots/ui_notifications.png" width="200" alt="Notification center"><br><sub>Notification center</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/ui_keyboard.png" width="200" alt="Round keyboard"><br><sub>Round keyboard</sub></td>
+    <td align="center"><img src="docs/screenshots/ui_lock.png" width="200" alt="PIN lock"><br><sub>PIN lock</sub></td>
+    <td></td>
+  </tr>
+</table>
+
+| Gesture or button | Action |
+|---|---|
+| Swipe down from home | quick settings (Wi-Fi, airplane mode, silent, do not disturb, power saving, flip, brightness) |
+| Swipe up from home | notification center |
+| Swipe left or right from home | tiles (activity, music, weather, radar, Kūbeling…) and app pages |
+| Long press on home | choose a theme and a watch face |
+| **Swipe from the left edge**, anywhere | back. Pages have **no visible back button**, and the gesture works even over dials, arcs and canvases |
+| **PWR** short / long | screen on or off / power menu (power off, restart, eco mode, lock) |
+| **BOOT** short / long (optional) | back / home |
+
+- **Everything works by touch.** Some cases hide the BOOT button, so every BOOT action also exists on screen
+  or on PWR, and a setting tells Kūbe whether BOOT is reachable.
+- Launchers depend on the theme: honeycomb, curved list or home grid.
+- Round keyboard with a magnifier and long-press accents (AZERTY in French, QWERTY otherwise), dialogs, toasts,
+  PIN lock, night mode.
+- **Badge-first**: the screen wakes when the badge is picked up or on a double tap; step counting is tuned for
+  a pendant; the screen orientation is configurable.
+- **Reliability**: A/B firmware partitions with rollback after a failed self-test, **safe mode** after three
+  failed boots, crash attribution to the app that caused it, watchdogs.
+
+### Languages and region
+
+- **French** (default), **English** and **Indonesian**, switched live in *Settings*. No UI text is hard-coded,
+  and the build fails on a missing translation or a string too long for its slot.
+- Date and time formats, 12/24 h, first day of the week, metric or imperial units.
+- IANA time zones and about 1,000 cities for location, weather and the world clock.
+
+---
+
+## Apps
+
+63 apps, grouped as in the launcher.
+
+| Category | Apps |
+|---|---|
+| **Flagship** | Kūbelings · Capsule Radar |
+| **Daily** | Clock (alarms, timers, stopwatch, world clock) · Calendar · Activity · Weather · Notes (with reminders) · Pomodoro · Breathe · Badge · Gallery · Video |
+| **Tools** | Calculator (standard and scientific) · Converter · Counter · QR code · Dice · Draw · Files · Flashlight · Motion (level, horizon, sensors, marble) |
+| **Sound** | Music · Radio · Recorder · Talking clock · Tuner · Spectrum · Sound meter · Metronome · Piano · Theremin · Sampler · Tone generator · Ambient sounds · Voice changer · Morse · Sound share · Clap-clap · Sound timer · Intercom · Kūbeling parrot · Voice notes · Translator |
+| **Connected** | Kūbe AI · Find my phone · Remote · Wi-Fi analyser · BLE scanner · Network tools |
+| **Games** | Kūbeling Adventure · Orbit · Tilt maze · Spiral snake · Echo · Pairs · Meteors · Moles · Tic-tac-toe · Voice Jump |
+| **System** | Settings · Store · System monitor · Diagnostics |
+
+### Daily and tools
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/app_weather.png" width="200" alt="Weather"><br><sub>Weather</sub></td>
+    <td align="center"><img src="docs/screenshots/app_activity.png" width="200" alt="Activity"><br><sub>Activity</sub></td>
+    <td align="center"><img src="docs/screenshots/app_calculator.png" width="200" alt="Calculator"><br><sub>Calculator</sub></td>
+    <td align="center"><img src="docs/screenshots/app_world_clock.png" width="200" alt="World clock"><br><sub>World clock</sub></td>
+  </tr>
+</table>
+
+- **Weather** from [Open-Meteo](https://open-meteo.com) (no API key): now, 24 hours, 3 and 7 days, plus a tile.
+- **Activity**: steps, distance, calories and active minutes from the IMU, with a daily goal.
+- **Badge**: name, role, QR code and logo, usable as an always-on screen when Kūbe is worn as a badge.
+- **Motion**: a spirit level, an artificial horizon, raw sensors and a marble game.
+
+### Sound and microphone
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/audio_music.png" width="200" alt="Music"><br><sub>Music</sub></td>
+    <td align="center"><img src="docs/screenshots/audio_radio.png" width="200" alt="Internet radio"><br><sub>Internet radio</sub></td>
+    <td align="center"><img src="docs/screenshots/audio_tuner.png" width="200" alt="Tuner"><br><sub>Tuner</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/audio_spectrum.png" width="200" alt="Spectrum analyser"><br><sub>Spectrum</sub></td>
+    <td align="center"><img src="docs/screenshots/audio_piano.png" width="200" alt="Round piano"><br><sub>Piano</sub></td>
+    <td align="center"><img src="docs/screenshots/audio_metronome.png" width="200" alt="Metronome"><br><sub>Metronome</sub></td>
+  </tr>
+</table>
+
+The board has a speaker and two microphones. Kūbe drives them through one audio service: a 4-voice mixer, a
+small synth for system sounds and Kūbeling cries, and shared microphone access with signal processing (FFT,
+pitch detection, level metering).
+
+- **Media**: Music (MP3 from the microSD card, or a remote for the phone's player), Internet radio, Recorder,
+  Gallery, Video, Talking clock.
+- **Analysis**: Tuner (chromatic, guitar, ukulele, violin; adjustable A4), Spectrum (bars or waterfall), Sound
+  meter, Metronome with tap tempo and BPM detection, Morse (send, and decode from the microphone), Sound timer.
+- **Playing**: a round Piano with several instruments, a Theremin played by tilting the badge, a Sampler with a
+  step sequencer, a Tone generator, Ambient sounds, a Voice changer, and the Kūbeling parrot that repeats what
+  it hears.
+- **Sound share** sends short data as sound; **Clap-clap** reacts to claps; **Intercom** talks with a browser
+  on the local network.
+
+---
+
+## Kūbelings
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/kub_home.png" width="200" alt="Kūbeling home"><br><sub>Your Kūbeling</sub></td>
+    <td align="center"><img src="docs/screenshots/kub_care.png" width="200" alt="Care menu"><br><sub>Care</sub></td>
+    <td align="center"><img src="docs/screenshots/kub_board.png" width="200" alt="World board"><br><sub>World board</sub></td>
+    <td align="center"><img src="docs/screenshots/kub_evolution.png" width="200" alt="Evolution"><br><sub>Evolution</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/kub_battle_wild.png" width="200" alt="Battle"><br><sub>Battle</sub></td>
+    <td align="center"><img src="docs/screenshots/kub_taming.png" width="200" alt="Taming"><br><sub>Taming</sub></td>
+    <td align="center"><img src="docs/screenshots/kub_league.png" width="200" alt="League"><br><sub>League</sub></td>
+    <td align="center"><img src="docs/screenshots/kub_dex.png" width="200" alt="Kūbédex"><br><sub>Kūbédex</sub></td>
+  </tr>
+</table>
+
+The **Kūbelings** are Kūbe's virtual pet: cube-shaped elemental spirits, a nod to the name *Kūbe*. Creatures,
+names, moves, trainers, music and sprites are **100 % original**, made for Kūbe.
+
+**Raising.**
+
+- **Real-time care**: hunger, joy, energy, hygiene, weight and health keep running in the background, with a
+  capped catch-up while the badge is off. Feed, bathe (rub the screen), heal, turn off the light.
+- **Training** through motion mini-games: shake, tilt to parry, tap targets, catch fruit.
+- Every Kūbeling is born with **unique genes**.
+- **Walking**: real steps give experience, items and moves on the world board.
+- **Evolution** is never automatic: you choose when.
+- **Three endings**: a farewell that blesses the next egg, running away after long neglect, which curses it,
+  or release.
+
+**The world.**
+
+- **39 species**: 12 lineages of 3 stages, plus 3 legendaries. The starters are Splubby (Tide), Mossbit (Sap)
+  and Smoldi (Ember).
+- **Six elements in a circle** (Tide, Echo, Ember, Frost, Sap, Prism): each beats the next two.
+- **Three regions** (Reef, Forest, Volcano), with weather- and time-dependent wild encounters, and eggs found by
+  walking.
+- **Turn-based battles**: 40 moves and 6 status effects. Deterministic: a battle is fixed by its seed and the
+  players' actions.
+- **Taming** is a rhythm game played to the creature's cry.
+- **The league**: 16 original trainers, three regional champions and a grand champion, medals, and easy or
+  hard mode.
+- **Kūbédex**, a team of 6 and a box of 60, and 5 original chiptune tracks.
+- **Board-to-board battles and trades** between two Kūbe badges over ESP-NOW, with no router.
+
+**Region packs.** New regions (species, moves, trainers, medals) arrive as signed data packs, without a
+firmware update. Pack creatures keep stable identifiers, so a save never breaks when a pack is removed.
+
+---
+
+## Capsule Radar
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/radar_scope.png" width="260" alt="Radar scope"><br><sub>Radar scope</sub></td>
+    <td align="center"><img src="docs/screenshots/radar_detail.png" width="260" alt="Aircraft details"><br><sub>Aircraft details</sub></td>
+  </tr>
+</table>
+
+[Capsule Radar](https://github.com/socquique/capsule-radar), by Quique Tortosa (socquique) and contributors, is
+a live ADS-B aircraft radar. Kūbe reuses it under **its own licence, the PolyForm Noncommercial License 1.0.0**
+(see [Licensing](#licensing)). Its interface is ported from LVGL 8 to LVGL 9 and plugged into Kūbe's services:
+Wi-Fi, settings, audio alerts, sensors, and a page in the web companion. It has several scope styles (phosphor,
+amber, military, orb), an aircraft list, details with photos, statistics and a weather overlay. It runs only
+while its app is open. An optional radar standby, on USB power only, turns alerts (emergency, military,
+proximity) into notifications. The radar is translated into Kūbe's three languages.
+
+---
+
+## Games
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/game_platformer.png" width="200" alt="Kūbeling Adventure"><br><sub>Kūbeling Adventure</sub></td>
+    <td align="center"><img src="docs/screenshots/game_tictactoe.png" width="200" alt="Tic-tac-toe"><br><sub>Tic-tac-toe</sub></td>
+  </tr>
+</table>
+
+Ten original games, designed for a round touch screen and the motion sensor (genres, not clones):
+
+- **Kūbeling Adventure**: a side-scrolling platformer whose hero is your Kūbeling, played by touch or by tilt.
+  It has 3 worlds (Reef, Forest, Volcano) of 3 levels each, plus a boss. Each world is a data pack, so new worlds
+  can be added through the Store.
+- **Orbit** (circular pong), **Tilt maze**, **Spiral snake**, **Echo** (sound and colour memory), **Pairs**,
+  **Meteors**, **Moles** (reflexes), **Tic-tac-toe** against a 3-level AI, and **Voice Jump**, a jumping game
+  steered by the pitch of your voice.
+
+Games keep a record, and most offer several difficulty levels.
+
+---
+
+## Connectivity
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/app_kube_ai.png" width="200" alt="Kūbe AI"><br><sub>Kūbe AI</sub></td>
+    <td align="center"><img src="docs/screenshots/app_store.png" width="200" alt="Store"><br><sub>Store</sub></td>
+  </tr>
+</table>
+
+- **Wi-Fi**, set up on the badge, from the web companion or over Bluetooth. Time is
+  synchronised by **NTP** and kept by the board's RTC.
+- **Android**: **Kūbe Companion**, our own app (see [Install](#install)), speaks to the badge over Bluetooth
+  LE, with no third-party app:
+  - notifications (dismissing on one side dismisses on the other);
+  - calls (answer or decline from the badge);
+  - music remote, time and time zone;
+  - find my watch and find my phone;
+  - battery levels both ways;
+  - your Kūbeling on the phone's home screen;
+  - a **Store** tab that sends packs to the badge.
+
+  It also updates itself from this repository. Gadgetbridge still works with the badge.
+- **iPhone**: notifications, media control and time over Bluetooth (Apple ANCS and AMS, and the Bluetooth
+  Current Time Service), with **no app to install**.
+- **Remote**: the badge becomes a Bluetooth keyboard for slides and media.
+- **Web companion** at `kube.local` on your local network, protected by a token shown on the badge:
+  - settings, Wi-Fi, alarms, notes, files;
+  - firmware updates, backup and restore;
+  - screenshots and logs;
+  - a gallery, the intercom and a radar page.
+- **Firmware updates**: Kūbe can check this repository for new firmware. Update manifests are signed with an
+  Ed25519 key that never leaves the developer's PC. The badge checks the signature and the SHA-256 hash, refuses
+  older versions, and keeps the previous version for rollback.
+- **Store and signed packs**: Kūbeling regions, platformer worlds and other data packs, signed with Ed25519 and
+  checked before they are installed. Packs contain data only, never code.
+- **Kūbe AI**: a voice assistant played by one of the three starter Kūbelings, push-to-talk, with subtitles and an
+  animated sprite. It can use the badge's own tools: time, battery, timer, volume, brightness, your Kūbeling.
+  It speaks the XiaoZhi protocol and works with one of two servers:
+  - the free **xiaozhi.me** cloud: your voice and the conversation text go to a server located in China, and
+    the badge asks for your consent before the first session;
+  - a self-hosted server on your own PC (setup not published yet).
+
+  The **Translator** app uses the same protocol, with an interpreter server.
+- **Network tools**: Wi-Fi analyser with channel advice, BLE scanner, ping and DNS lookups.
+
+---
+
+## Install
+
+### Web installer (coming soon)
+
+The web installer will live at **https://iyotee.github.io/kube-releases/** (**coming soon**: not online yet).
+
+- It will run in **Chrome or Edge on a computer**, with the board connected by a USB data cable: the browser
+  talks to the board through Web Serial.
+- It will write the bootloader, the partition table, the firmware and the assets (fonts, images, sounds).
+- It will also offer the Android companion through a QR code.
+- Installing Kūbe OS **replaces the board's factory firmware**.
+
+### Android companion
+
+Two apps are published in this repository's [releases](https://github.com/iyotee/kube-releases/releases), under
+tags `compagnon-v<version>` (latest:
+[`compagnon-v0.2.1`](https://github.com/iyotee/kube-releases/releases/tag/compagnon-v0.2.1)). They are not on the
+Play Store.
+
+1. **Kūbe Installer** (`kube-installeur-<version>.apk`): install it first. It downloads Kūbe Companion from this
+   repository, checks its SHA-256 hash and its signature, then installs it.
+2. **Kūbe Companion** (`kube-compagnon-<version>.apk`): the app that links the phone to the badge. It then
+   updates itself from this repository.
+
+Kūbe Companion requires Android 8.0 or later. The latest version is described by
+[`android/compagnon.json`](android/compagnon.json): version, download link, SHA-256, size, minimum Android
+version, release notes in French, English and Indonesian, and the fingerprint of the signing certificate. The
+apps read this file.
+
+To check an APK by hand:
+
+- file hash: `Get-FileHash .\kube-compagnon-<version>.apk -Algorithm SHA256` (Windows) or
+  `sha256sum kube-compagnon-<version>.apk`, to compare with `sha256` in the manifest;
+- certificate: `apksigner verify --print-certs kube-compagnon-<version>.apk`. The `certificate SHA-256 digest`
+  line must equal `cert_sha256` in the manifest. The certificate never changes from one version to the next.
+
+The companion sends your data only to the badge, over Bluetooth. It uses the Internet only to read this public
+repository (updates, Store index and packs), and sends nothing.
+
+### Firmware and packs
+
+Firmware releases and the Store's pack index will also be published here, each family under its own tag
+prefix (**coming soon**). No family depends on the release marked *Latest*.
+
+---
+
+## Project status
+
+Kūbe OS is **in active development**: it is not a finished product, and no firmware release has been published
+yet. Development goes phase by phase, and each phase is checked on the real board.
+
+- **Tested on a PC**: logic without hardware dependencies is unit-tested on the PC (more than 2,200 test cases),
+  and a headless simulator renders every screen in the three languages; the screenshots above come from it.
+- **Checked on the board**: the system UI and navigation; the 13 themes, watch faces and always-on mode;
+  settings; most daily apps and tools; Kūbeling care, the world, encounters, eggs and the league; storage and
+  the microSD card; Wi-Fi and network time; and part of the audio apps.
+- **Coded, not working on the board yet**: Bluetooth and Wi-Fi together, HTTPS, Internet radio, board-to-board
+  links, the intercom, and some microphone apps (Tuner, Morse decoding, Theremin). Most of these lack internal
+  RAM, and that is being worked on.
+- **Not measured yet**: battery life, 48-hour endurance and clock drift.
+- **As things stand, the first web-installer build will have no update signing key.** Until a key is in place, online firmware
+  updates and packs are refused by design. To update, install again from the page without erasing.
+- **The Kūbeling sprites are still being drawn**: some creatures still use a placeholder cube.
+
+---
+
+## Hardware
+
+**Board**: Waveshare **ESP32-S3-Touch-AMOLED-1.75**, with the **1.75C** as a secondary target. The board
+model is fixed at build time, never guessed from the flash size.
+
+| Part | Details |
+|---|---|
+| SoC | ESP32-S3R8, dual core at 240 MHz, 8 MB octal PSRAM, 16 MB flash |
+| Display | 466×466 round AMOLED, CO5300 over QSPI at 80 MHz, tearing-effect sync |
+| Touch | CST9217, 99 Hz, 0.7 ms latency (measured) |
+| Power | AXP2101 power-management chip (battery, PWR key) |
+| Motion | QMI8658 accelerometer and gyroscope |
+| Audio | ES8311 codec, NS4150B amplifier and speaker; ES7210 with 2 microphones |
+| Clock | PCF85063 real-time clock |
+| I/O expander | TCA9554 (PWR key, interrupts) |
+| Storage | microSD (1.75), FAT mounted at `/sd` |
+| Buttons | PWR, BOOT (may be hidden by the case) |
+| Not present | vibration motor, heart-rate sensor |
+
+### Software architecture
+
+```
+Apps         Settings, Clock, Kūbelings, Radar, sound and microphone apps, games…
+System UI    home, watch faces, launchers, quick settings, notifications, tiles,
+             round keyboard, dialogs, lock screen, power menu
+Services     power, time, battery, activity, motion, alarms, notifications, location, weather,
+             audio (mixer and synth), Wi-Fi, Bluetooth, web companion, updates, packs
+Core         event bus, app manager, settings, i18n, themes, assets
+HAL          CO5300, CST9217, QMI8658, AXP2101, ES8311/ES7210, PCF85063, TCA9554, microSD, buttons
+```
+
+- **Built on** ESP-IDF 5.5 and arduino-esp32 3.3 (pioarduino), LVGL 9.5 and FreeRTOS.
+- **One task owns the UI** on core 1. Network, Bluetooth, audio and sensors run on core 0 and talk to it
+  through a message queue.
+- **Display**: a custom CO5300 driver with DMA. A full-screen canvas mode serves the games, the radar and the
+  visualisers.
+- **Memory**: UI objects and large buffers live in PSRAM; only one app is in the foreground and it is destroyed
+  when closed.
+- **Flash**: A/B firmware partitions, a separate assets partition (fonts, wallpapers, sprites, sounds), a
+  LittleFS storage partition and a crash-dump partition.
+
+---
+
+## Licensing
+
+### Kūbe OS
+
+- The code of Kūbe OS is released under the **MIT License** (Copyright (c) 2026 iyotee). Its source code is not
+  published at this time.
+- The Kūbelings (creatures, names, moves, trainers, music, sprites) are original works made for Kūbe.
+
+### Capsule Radar: noncommercial use only
+
+Capsule Radar is reused under the **PolyForm Noncommercial License 1.0.0**
+(<https://polyformproject.org/licenses/noncommercial/1.0.0>), with this notice:
+
+> Required Notice: Copyright (c) 2026 Quique Tortosa (socquique) and the Capsule Radar contributors (https://github.com/socquique/capsule-radar)
+
+**The Kūbe OS firmware image includes Capsule Radar, so the firmware image may be used for noncommercial
+purposes only.** The notice is also shown on the badge in *Settings › About*.
+
+### arduino-esp32 (LGPL-2.1)
+
+The firmware is statically linked with **arduino-esp32** 3.3.13, whose core and libraries are licensed under the
+**GNU Lesser General Public License v2.1**.
+
+- To let you relink the firmware with a modified version of arduino-esp32, each firmware version published by
+  the web installer will come with a **relink kit**: `lgpl/kube-os-<version>-relink.zip`, **coming soon** with
+  the installer.
+- The kit holds:
+  - the application's object files and the non-LGPL libraries;
+  - the exact link arguments;
+  - the ESP-IDF configuration;
+  - the list of the pinned toolchain packages, with their SHA-256 hashes.
+- The full LGPL-2.1 text and a `NOTICE.txt` will be published with the installer.
+
+### Third-party components
+
+| Component | Licence |
+|---|---|
+| ESP-IDF (including NimBLE, mbedTLS, FatFs, Wi-Fi and HTTP components), `mdns`, `network_provisioning`, `esp-dsp` | Apache-2.0 (lwIP: BSD-3-Clause; FatFs: ChaN's BSD-style licence) |
+| arduino-esp32 | LGPL-2.1 |
+| LVGL 9.5.0 | MIT |
+| TJpgDec (in LVGL) | ChaN's free licence |
+| LodePNG (in LVGL) | zlib |
+| XPowersLib, ArduinoJson | MIT |
+| libopus 1.5.2 (Kūbe AI voice codec) | BSD-3-Clause |
+| ggwave (sound share) | MIT |
+| minimp3 (MP3 decoding) | CC0 1.0 |
+| TJpg_Decoder (Capsule Radar) | BSD-2-Clause |
+| PNGdec (Capsule Radar) | Apache-2.0 |
+| Fonts: Montserrat, Oxanium, Cormorant Garamond, Inter, VT323, Press Start 2P, Exo 2, Nunito, Baloo 2, Manrope | SIL Open Font License 1.1 |
+| Icons: Tabler Icons, pixelarticons | MIT |
+| City data: GeoNames | CC BY 4.0 |
+| Weather data: [Open-Meteo.com](https://open-meteo.com) | CC BY 4.0 |
+| Time zones: IANA tz database | public domain |
+
+Pin assignments and register values for the display, audio codecs, touch and IMU were taken as hardware facts
+from the Waveshare examples (Apache-2.0) and SensorLib (MIT). The drivers are rewritten, with no code copied.
+
+---
+
+## Acknowledgements
+
+- [Waveshare](https://github.com/waveshareteam/ESP32-S3-Touch-AMOLED-1.75) for the board, its schematics and
+  examples.
+- [Capsule Radar](https://github.com/socquique/capsule-radar) for the radar app and its hardware notes, one of
+  which led to finding the real audio clock pin.
+- [LVGL](https://lvgl.io), [pioarduino](https://github.com/pioarduino/platform-espressif32),
+  [XPowersLib](https://github.com/lewisxhe/XPowersLib), [Open-Meteo](https://open-meteo.com) and
+  [GeoNames](https://www.geonames.org).
+
+---
+
+<sub>*Français* : publications officielles de Kūbe OS. Installez d'abord **Kūbe Installeur** : il télécharge Kūbe
+Compagnon depuis ce dépôt, vérifie son empreinte SHA-256 et sa signature, puis l'installe. L'installateur web
+(https://iyotee.github.io/kube-releases/) arrive bientôt.<br>
+*Bahasa Indonesia*: rilis resmi Kūbe OS. Pasang **Kūbe Installer** terlebih dahulu: aplikasi ini mengunduh Kūbe
+Pendamping dari repositori ini, memeriksa SHA-256 dan tanda tangannya, lalu memasangnya. Penginstal web segera
+hadir.</sub>
