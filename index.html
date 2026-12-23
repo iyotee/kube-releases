@@ -21,12 +21,12 @@
 
   <header class="topbar">
     <a class="brand" href="#top">
-      <span class="brand-cube" aria-hidden="true"></span>
-      <span class="brand-name">Kūbe</span><span class="brand-os">OS</span>
+      <img class="brand-logo" src="art/logo.webp" width="720" height="222" alt="Kūbe">
     </a>
     <nav class="nav" aria-label="Page sections" data-i18n-aria="nav_label">
       <a href="#install" data-i18n="nav_install">Install</a>
-      <a href="#features" data-i18n="nav_features">The watch</a>
+      <a href="#kubelings">Kūbelings</a>
+      <a href="#apps" data-i18n="nav_apps">Apps</a>
       <a href="#android" data-i18n="nav_companion">Companion</a>
       <a href="#case" data-i18n="nav_case">Case</a>
       <a href="#licences" data-i18n="nav_licences">Licences</a>
@@ -54,29 +54,23 @@
 
       <div class="hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="pulse" aria-hidden="true"></span><span data-i18n="hero_eyebrow">Web installer</span><span class="sep" aria-hidden="true">·</span><span>Kūbe OS <span data-fw-version>0.1</span></span></p>
+          <img class="hero-logo" src="art/logo.webp" width="720" height="222" alt="Kūbe">
           <h1 id="hero-title"><span class="h1-a" data-i18n="hero_title_a">Wake up your</span> <span class="h1-b" data-i18n="hero_title_b">Kūbelings.</span></h1>
-          <p class="lead" data-i18n="hero_lead">Kūbe OS turns the Waveshare ESP32-S3-Touch-AMOLED-1.75 into a little round watch full of life: cube-shaped spirits to raise, games, themes and about 65 apps. It all installs right here, from your browser.</p>
+          <p class="lead" data-i18n="hero_lead">Kūbe OS turns the Waveshare ESP32-S3-Touch-AMOLED-1.75 into a little round watch full of life: cube-shaped spirits to raise, games, themes and more than 60 apps. It all installs right here, from your browser.</p>
           <div class="cta-row">
             <a class="btn btn-primary" href="#firmware"><span data-i18n="hero_cta">Install Kūbe OS</span><span class="btn-arrow" aria-hidden="true"></span></a>
-            <a class="btn btn-ghost" href="#features" data-i18n="hero_more">Explore the watch</a>
+            <a class="btn btn-ghost" href="#kubelings" data-i18n="hero_more">Meet the Kūbelings</a>
           </div>
-          <ul class="chips">
-            <li><span class="chip-ico ico-browser" aria-hidden="true"></span><span data-i18n="chip_browser">Chrome or Edge on a computer</span></li>
-            <li><span class="chip-ico ico-cable" aria-hidden="true"></span><span data-i18n="chip_cable">USB-C data cable</span></li>
-            <li><span class="chip-ico ico-board" aria-hidden="true"></span><span data-i18n="chip_board">AMOLED 1.75 board, 16 MB</span></li>
-          </ul>
           <div class="nosupport" id="nosupport" role="note" hidden>
             <span class="kub kub-brumi blinks" aria-hidden="true"></span>
             <div>
               <p class="nosupport-title"><strong data-i18n="nosupport_title">This browser doesn't speak Web Serial</strong></p>
-              <p data-i18n="nosupport_text">Firefox, Safari and phone browsers can't write to the watch. Open this page in Chrome or Edge on a computer. From here, you can still get the Android app and download the case.</p>
+              <p data-i18n="nosupport_text">Firefox and Safari can't write to the watch. Open this page in Chrome or Edge on a computer. From here, you can still get the Android app and download the cases.</p>
             </div>
           </div>
         </div>
 
         <div class="scene">
-          <span class="halo" aria-hidden="true"></span>
           <span class="orbit" aria-hidden="true"></span>
           <div class="pendant">
             <svg class="cord" viewBox="0 0 200 150" aria-hidden="true" focusable="false">
@@ -146,17 +140,16 @@
     <section class="journey" id="install" aria-labelledby="journey-title">
       <div class="wrap">
         <header class="section-head">
-          <p class="kicker" data-i18n="steps_kicker">The journey</p>
-          <h2 id="journey-title" data-i18n="steps_title">Four levels, four guides</h2>
+          <h2 id="journey-title" data-i18n="steps_title">Installation in four levels</h2>
           <p class="section-lead" data-i18n="steps_lead">Each level has a Kūbeling to show you the way. Keep the watch plugged in until the end.</p>
         </header>
 
         <aside class="checklist" aria-labelledby="req-title">
           <h3 id="req-title" data-i18n="req_title">Before you start</h3>
           <ul>
-            <li><span class="check" aria-hidden="true"></span><span data-i18n="req_board">Waveshare ESP32-S3-Touch-AMOLED-1.75 board with 16 MB flash only (not the 1.75C).</span></li>
-            <li><span class="check" aria-hidden="true"></span><span data-i18n="req_browser">Chrome or Edge on a computer (Web Serial).</span></li>
-            <li><span class="check" aria-hidden="true"></span><span data-i18n="req_cable">A USB data cable. The board is usually detected as is. If not: try another cable or port, or plug it in again while holding BOOT if your case gives access to it.</span></li>
+            <li><span data-i18n="req_board">Waveshare ESP32-S3-Touch-AMOLED-1.75 board with 16 MB flash only (not the 1.75C).</span></li>
+            <li><span data-i18n="req_browser">Chrome or Edge on a computer (Web Serial).</span></li>
+            <li><span data-i18n="req_cable">A USB data cable. The board is usually detected as is. If not: try another cable or port, or plug it in again while holding BOOT if your case gives access to it.</span></li>
           </ul>
         </aside>
 
@@ -227,13 +220,14 @@
               <h3 data-i18n="s3_title">Install Kūbe OS</h3>
               <p data-i18n="s3_text">Press the button, pick the port, then Install. For a first installation, tick “Erase device”; for an update, leave it unticked. Then install the assets.</p>
               <div class="install-box">
-                <p class="install-head"><span class="install-step" aria-hidden="true">A</span><strong data-i18n="fw_title">Kūbe OS firmware</strong><span class="version-tag"><span data-i18n="fw_version">Version</span> <span id="fw-version" data-fw-version>…</span></span></p>
+                <p class="install-head"><strong data-i18n="fw_title">Kūbe OS firmware</strong></p>
                 <p class="install-text" data-i18n="fw_text">Writes the bootloader, the partition table and the firmware.</p>
                 <esp-web-install-button manifest="manifest_firmware.json">
                   <button slot="activate" class="install-btn" data-i18n="fw_button">Install Kūbe OS</button>
                   <span slot="unsupported" class="slot-note" data-i18n="unsupported">This browser does not support Web Serial: use Chrome or Edge on a computer.</span>
                   <span slot="not-allowed" class="slot-note" data-i18n="not_allowed">Web Serial requires an HTTPS page (or localhost).</span>
                 </esp-web-install-button>
+                <p class="install-version"><span data-i18n="fw_version">Version</span> <span id="fw-version" data-fw-version>…</span></p>
                 <p class="warning" data-i18n="fw_erase">Erasing the device deletes the settings and the Kūbelings: export the backup first from the watch's web companion. For an update, do not erase.</p>
                 <p class="note" id="nokey-note" data-i18n="nokey_note" hidden>This version has no release key: the watch does not update itself over the air and does not install packs. To update it, come back to this page and install without erasing.</p>
               </div>
@@ -244,7 +238,7 @@
             </article>
             <article class="card step install install-assets" id="assets">
               <div class="install-box">
-                <p class="install-head"><span class="install-step" aria-hidden="true">B</span><strong data-i18n="assets_title">Assets: fonts, images and sounds</strong></p>
+                <p class="install-head"><strong data-i18n="assets_title">Assets: fonts, images and sounds</strong></p>
                 <p class="install-text" data-i18n="assets_text">Writes only assets.bin (fonts, images, sounds) to the assets partition. The firmware, settings and Kūbelings are left untouched: do not erase the device. After an install with erase, install the assets too.</p>
                 <esp-web-install-button manifest="manifest_assets.json">
                   <button slot="activate" class="install-btn install-btn-alt" data-i18n="assets_button">Install the assets</button>
@@ -252,7 +246,6 @@
                   <span slot="not-allowed" class="slot-note" data-i18n="not_allowed">Web Serial requires an HTTPS page (or localhost).</span>
                 </esp-web-install-button>
               </div>
-              <div class="sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
             </article>
           </li>
 
@@ -295,64 +288,127 @@
       </div>
     </section>
 
-    <!-- Fonctions de la montre, avec de vraies captures du simulateur. -->
+    <!-- Les Kūbelings, l'app phare : vraies captures du simulateur et vrais sprites. -->
+    <section class="kubelings" id="kubelings" aria-labelledby="kub-title">
+      <div class="wrap">
+        <div class="kub-intro">
+          <div class="kub-copy">
+            <h2 id="kub-title" data-i18n="kub_title">The Kūbelings, the flagship app</h2>
+            <p class="section-lead" data-i18n="kub_lead">A virtual pet to raise, 100 % original: pick an egg, watch it hatch, then look after your Kūbeling every day. It lives on the watch, following your steps, the weather and the night.</p>
+            <p class="kub-facts" data-i18n="kub_facts">39 species: 12 lineages of three stages and 3 legendaries, spread over three regions, the Reef, the Forest and the Volcano. Creatures, moves, trainers and music are all original.</p>
+            <figure class="evo">
+              <figcaption data-i18n="evo_label">One lineage, three stages</figcaption>
+              <ol>
+                <li><span class="kub kub-ploufi blinks" aria-hidden="true"></span><span data-i18n="kub_ploufi">Splubby</span></li>
+                <li><span class="kub kub-marelis blinks" aria-hidden="true"></span><span data-i18n="kub_marelis">Splubtide</span></li>
+                <li><span class="kub kub-abyssor blinks" aria-hidden="true"></span><span data-i18n="kub_abyssor">Splubyss</span></li>
+              </ol>
+            </figure>
+          </div>
+          <div class="kub-home">
+            <figure class="mini-watch big"><img class="shot" data-shot="kub_home" src="art/shot/kub_home_en.webp" width="220" height="220" alt="Your Kūbeling on the watch, surrounded by its four gauges" data-i18n-alt="alt_kub_home" loading="lazy"></figure>
+            <span class="kub kub-braizi kub-guest blinks" aria-hidden="true"></span>
+            <span class="isle isle-lava kub-guest-isle" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <ol class="acts">
+          <li class="act">
+            <figure class="mini-watch"><img class="shot" data-shot="kub_hatch" src="art/shot/kub_hatch_en.webp" width="220" height="220" alt="The Pick your egg screen, with the Tide, Sap and Ember eggs" data-i18n-alt="alt_kub_hatch" loading="lazy"></figure>
+            <h3 data-i18n="act_hatch_title">Pick your egg</h3>
+            <p data-i18n="act_hatch_text">Three eggs, three elements: Tide, Sap or Ember. Tap the one you want to adopt, then watch it hatch.</p>
+          </li>
+          <li class="act">
+            <figure class="mini-watch"><img class="shot" data-shot="kub_care" src="art/shot/kub_care_en.webp" width="220" height="220" alt="The Care menu: feed, bath, light, heal, train and status" data-i18n-alt="alt_kub_care" loading="lazy"></figure>
+            <h3 data-i18n="act_care_title">Look after it</h3>
+            <p data-i18n="act_care_text">Feed it fruit, wash it by rubbing the screen, cuddle it, treat it when it falls ill and turn off the light when it sleeps.</p>
+          </li>
+          <li class="act">
+            <figure class="mini-watch"><img class="shot" data-shot="kub_training" src="art/shot/kub_training_en.webp" width="220" height="220" alt="The four trainings: Shake, Parry, Targets and Fruits" data-i18n-alt="alt_kub_training" loading="lazy"></figure>
+            <h3 data-i18n="act_training_title">Train it</h3>
+            <p data-i18n="act_training_text">Four 20-second mini-games: shake the watch, parry by tilting it, tap the targets, catch the fruits.</p>
+          </li>
+          <li class="act">
+            <figure class="mini-watch"><img class="shot" data-shot="kub_board" src="art/shot/kub_board_en.webp" width="220" height="220" alt="The Neon Forest board, to explore with your Kūbeling" data-i18n-alt="alt_kub_board" loading="lazy"></figure>
+            <h3 data-i18n="act_walk_title">Take it for a walk</h3>
+            <p data-i18n="act_walk_text">Your steps move it along the boards: 100 steps earn 10 experience points, with fruit and eggs to find on the way.</p>
+          </li>
+          <li class="act">
+            <figure class="mini-watch"><img class="shot" data-shot="kub_evolution" src="art/shot/kub_evolution_en.webp" width="220" height="220" alt="Splubby is ready to evolve" data-i18n-alt="alt_kub_evolution" loading="lazy"></figure>
+            <h3 data-i18n="act_evolution_title">Help it evolve</h3>
+            <p data-i18n="act_evolution_text">Well looked after, it can evolve at level 18, then at level 40. Evolution is offered, never forced: you pick the moment.</p>
+          </li>
+          <li class="act">
+            <figure class="mini-watch"><img class="shot" data-shot="kub_battle" src="art/shot/kub_battle_en.webp" width="220" height="220" alt="A battle between Splubtide and Mossbit" data-i18n-alt="alt_kub_battle" loading="lazy"></figure>
+            <h3 data-i18n="act_battle_title">Battle and tame</h3>
+            <p data-i18n="act_battle_text">On your walks, you meet wild Kūbelings. Battle them, then tame them to the rhythm of their call.</p>
+          </li>
+          <li class="act">
+            <figure class="mini-watch"><img class="shot" data-shot="kub_league" src="art/shot/kub_league_en.webp" width="220" height="220" alt="The Reef league: the trainers around their ring path" data-i18n-alt="alt_kub_league" loading="lazy"></figure>
+            <h3 data-i18n="act_league_title">Take on the league</h3>
+            <p data-i18n="act_league_text">16 original trainers across three regions, 8 medals and a grand champion. You can also battle a friend who has a Kūbe watch.</p>
+          </li>
+          <li class="act">
+            <figure class="mini-watch"><img class="shot" data-shot="kub_dex" src="art/shot/kub_dex_en.webp" width="220" height="220" alt="The Kūbédex: creatures already met and still to find" data-i18n-alt="alt_kub_dex" loading="lazy"></figure>
+            <h3 data-i18n="act_dex_title">Fill the Kūbédex</h3>
+            <p data-i18n="act_dex_text">39 species to catch, a team of 6 and a box of 60. Trade your Kūbelings with another watch.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Catalogue des apps : art/apps.json (tools/installer_art.py), rendu par installer.js dans la langue de la page. -->
+    <section class="apps" id="apps" aria-labelledby="apps-title">
+      <div class="wrap">
+        <div class="apps-intro">
+          <div>
+            <h2 id="apps-title" data-i18n="apps_title">All the apps</h2>
+            <p class="section-lead" id="apps-lead" data-i18n="apps_lead_plain">The apps of the launcher, sorted by category, all designed for the round screen.</p>
+          </div>
+          <figure class="mini-watch launcher"><img class="shot" data-shot="apps" src="art/shot/apps_en.webp" width="220" height="220" alt="The honeycomb launcher" data-i18n-alt="alt_apps" loading="lazy"></figure>
+        </div>
+
+        <ul class="app-shots">
+          <li><figure><span class="mini-watch"><img class="shot" data-shot="app_weather" src="art/shot/app_weather_en.webp" width="220" height="220" alt="" loading="lazy"></span><figcaption data-i18n="shot_weather">Weather</figcaption></figure></li>
+          <li><figure><span class="mini-watch"><img class="shot" data-shot="app_activity" src="art/shot/app_activity_en.webp" width="220" height="220" alt="" loading="lazy"></span><figcaption data-i18n="shot_activity">Activity</figcaption></figure></li>
+          <li><figure><span class="mini-watch"><img class="shot" data-shot="app_music" src="art/shot/app_music_en.webp" width="220" height="220" alt="" loading="lazy"></span><figcaption data-i18n="shot_music">Music</figcaption></figure></li>
+          <li><figure><span class="mini-watch"><img class="shot" data-shot="app_clock" src="art/shot/app_clock_en.webp" width="220" height="220" alt="" loading="lazy"></span><figcaption data-i18n="shot_clock">Clock, world cities</figcaption></figure></li>
+          <li><figure><span class="mini-watch"><img class="shot" data-shot="app_radio" src="art/shot/app_radio_en.webp" width="220" height="220" alt="" loading="lazy"></span><figcaption data-i18n="shot_radio">Radio</figcaption></figure></li>
+          <li><figure><span class="mini-watch"><img class="shot" data-shot="app_piano" src="art/shot/app_piano_en.webp" width="220" height="220" alt="" loading="lazy"></span><figcaption data-i18n="shot_piano">Piano</figcaption></figure></li>
+          <li><figure><span class="mini-watch"><img class="shot" data-shot="app_tuner" src="art/shot/app_tuner_en.webp" width="220" height="220" alt="" loading="lazy"></span><figcaption data-i18n="shot_tuner">Tuner</figcaption></figure></li>
+          <li><figure><span class="mini-watch"><img class="shot" data-shot="app_recorder" src="art/shot/app_recorder_en.webp" width="220" height="220" alt="" loading="lazy"></span><figcaption data-i18n="shot_recorder">Recorder</figcaption></figure></li>
+        </ul>
+
+        <div class="catalog" id="apps-catalog"></div>
+        <p class="status" id="apps-status" hidden></p>
+      </div>
+    </section>
+
+    <!-- Le reste de la montre, avec de vraies captures du simulateur. -->
     <section class="features" id="features" aria-labelledby="features-title">
       <div class="wrap">
         <header class="section-head">
-          <p class="kicker" data-i18n="feat_kicker">Inside the watch</p>
-          <h2 id="features-title" data-i18n="feat_title">A tiny watch, a whole world</h2>
+          <h2 id="features-title" data-i18n="feat_title">Games, themes, radar and Store</h2>
           <p class="section-lead" data-i18n="feat_lead">Written from scratch for the round 466 × 466 screen and designed like a real watch: gestures, tiles, watch faces, three languages. Wear it as a badge or a pendant.</p>
         </header>
 
         <div class="bento">
-          <article class="tile tile-kub">
-            <div class="tile-shots">
-              <figure class="mini-watch big"><img class="shot" data-shot="kub_home" src="art/shot/kub_home_en.webp" width="220" height="220" alt="Your Kūbeling on the watch, surrounded by its four gauges" data-i18n-alt="alt_kub_home" loading="lazy"></figure>
-              <figure class="mini-watch"><img class="shot" data-shot="kub_board" src="art/shot/kub_board_en.webp" width="220" height="220" alt="The Neon Forest board, to explore with your Kūbeling" data-i18n-alt="alt_kub_board" loading="lazy"></figure>
-            </div>
-            <div class="tile-body">
-              <h3 data-i18n="feat_kub_title">The Kūbelings</h3>
-              <p data-i18n="feat_kub_text">Cube-shaped elemental spirits, 100 % original. Feed yours, play with it, help it evolve, then set off to explore the Reef, the Forest and the Volcano.</p>
-              <div class="stats">
-                <p class="stat"><b>39</b><span data-i18n="stat_species">species</span></p>
-                <p class="stat"><b>12</b><span data-i18n="stat_lineages">lineages</span></p>
-              </div>
-              <figure class="evo">
-                <figcaption data-i18n="evo_label">One lineage, three stages</figcaption>
-                <ol>
-                  <li><span class="kub kub-ploufi blinks" aria-hidden="true"></span><span data-i18n="kub_ploufi">Splubby</span></li>
-                  <li><span class="kub kub-marelis blinks" aria-hidden="true"></span><span data-i18n="kub_marelis">Splubtide</span></li>
-                  <li><span class="kub kub-abyssor blinks" aria-hidden="true"></span><span data-i18n="kub_abyssor">Splubyss</span></li>
-                </ol>
-              </figure>
-            </div>
-          </article>
-
           <article class="tile tile-game">
             <figure class="mini-watch"><img class="shot" data-shot="platformer" src="art/shot/platformer_en.webp" width="220" height="220" alt="Kūbeling Adventure, forest world" data-i18n-alt="alt_platformer" loading="lazy"></figure>
-            <p class="stat"><b>20</b><span data-i18n="stat_levels">levels</span></p>
             <h3 data-i18n="feat_game_title">Kūbeling Adventure</h3>
             <p data-i18n="feat_game_text">A 20-level platformer starring your Kūbeling, plus 10 original mini-games.</p>
           </article>
 
           <article class="tile tile-themes">
             <figure class="mini-watch"><img class="shot" data-shot="themes" src="art/shot/themes_en.webp" width="220" height="220" alt="The Meadow theme home screen" data-i18n-alt="alt_themes" loading="lazy"></figure>
-            <p class="stat"><b>13</b><span data-i18n="stat_themes">themes</span></p>
             <h3 data-i18n="feat_themes_title">Themes</h3>
             <p data-i18n="feat_themes_text">Wallpaper, palette, fonts, sounds and always-on face: 3 built in, 10 more from the Store.</p>
-          </article>
-
-          <article class="tile tile-apps">
-            <figure class="mini-watch"><img class="shot" data-shot="apps" src="art/shot/apps_en.webp" width="220" height="220" alt="The honeycomb launcher" data-i18n-alt="alt_apps" loading="lazy"></figure>
-            <p class="stat"><b>65</b><span data-i18n="stat_apps">apps or so</span></p>
-            <h3 data-i18n="feat_apps_title">The apps</h3>
-            <p data-i18n="feat_apps_text">Weather, alarms, music, radio, recorder, calculator, sound and microphone tools… in launchers made for a round screen.</p>
           </article>
 
           <article class="tile tile-radar">
             <figure class="mini-watch"><img class="shot" data-shot="radar" src="art/shot/radar_en.webp" width="220" height="220" alt="Capsule Radar, phosphor scope" data-i18n-alt="alt_radar" loading="lazy"></figure>
             <h3 data-i18n="feat_radar_title">Capsule Radar</h3>
-            <p data-i18n="feat_radar_text">The aircraft around you, live (ADS-B), on a radar scope.</p>
+            <p data-i18n="feat_radar_text">The aircraft around you, live (ADS‑B), on a radar scope.</p>
           </article>
 
           <article class="tile tile-store">
@@ -394,8 +450,7 @@
     <section class="companion" id="android" aria-labelledby="android-title">
       <div class="wrap companion-grid">
         <div class="companion-copy">
-          <p class="kicker" data-i18n="android_kicker">Kūbe Companion</p>
-          <h2 id="android-title" data-i18n="android_title">Your watch and your phone, best friends</h2>
+          <h2 id="android-title" data-i18n="android_title">Kūbe Companion for Android</h2>
           <p class="section-lead" data-i18n="android_features">Notifications and calls on the watch, music, weather, Find my phone, your Kūbeling on the phone's screen and a Store tab that sends packs to the watch.</p>
           <p data-i18n="android_text">No Play Store. First install Kūbe Installer on your Android phone: it downloads Kūbe Companion, checks its signature, installs it and keeps it up to date.</p>
           <h3 data-i18n="android_steps_title">On the phone</h3>
@@ -425,29 +480,42 @@
       </div>
     </section>
 
-    <!-- Boîtier imprimable : STL publié dans kube-releases (case/), licence CC BY 4.0. -->
+    <!-- Boîtiers imprimables : STL publiés dans kube-releases (case/), licence CC BY 4.0. -->
     <section class="case" id="case" aria-labelledby="case-title">
-      <div class="wrap case-grid">
-        <figure class="case-art">
-          <span class="case-glow" aria-hidden="true"></span>
-          <img src="art/case_front.webp" width="800" height="835" alt="The Kūbe printable case in three-quarter view, with the watch switched on" data-i18n-alt="case_alt" loading="lazy">
-          <span class="kub kub-moussi case-buddy" aria-hidden="true"></span>
-        </figure>
-        <div class="case-copy">
-          <p class="kicker" data-i18n="case_kicker">Printable case</p>
-          <h2 id="case-title" data-i18n="case_title">Print it a home</h2>
-          <p class="section-lead" data-i18n="case_text">A 60 × 60 × 32.9 mm rounded square: a round window for the display, access to the BOOT and PWR keys and the USB-C port, room for a battery and a speaker.</p>
-          <ul class="specs">
-            <li data-i18n="case_spec1">5 parts in PETG, no supports</li>
-            <li data-i18n="case_spec2">503450 LiPo battery and a speaker</li>
-            <li data-i18n="case_spec3">4 M2 × 20 and 3 M2 × 6 screws</li>
-          </ul>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="https://raw.githubusercontent.com/iyotee/kube-releases/main/case/kube-case-to-print.stl" download><span data-i18n="case_download">Download the STL</span><span class="btn-arrow down" aria-hidden="true"></span></a>
-            <a class="btn btn-ghost" href="https://github.com/iyotee/kube-releases#printable-case" rel="noopener" data-i18n="case_guide">Printing and assembly guide</a>
+      <div class="wrap">
+        <header class="section-head">
+          <h2 id="case-title" data-i18n="case_title">Printable cases</h2>
+          <p class="section-lead" data-i18n="case_text">Three models to print, each in a single STL file that holds its 5 parts: a square case to stand on a desk or wear as a badge, and a round pendant, with screws or with a bayonet back.</p>
+        </header>
+        <ul class="models">
+          <li class="model">
+            <img data-case="square" src="art/case/square_en.webp" width="400" height="418" alt="The Kūbe square case, front three-quarter view, with the watch switched on" data-i18n-alt="case_square_alt" loading="lazy">
+            <h3 data-i18n="case_square_name">Square case</h3>
+            <p data-i18n="case_square_text">60 × 60 × 32.9 mm, to stand on a desk or wear as a badge; back closed with 4 screws.</p>
+            <a class="btn btn-small btn-ghost" href="https://raw.githubusercontent.com/iyotee/kube-releases/main/case/kube-case-square-to-print.stl" download><span data-i18n="case_download">Download the STL</span><span class="btn-arrow down" aria-hidden="true"></span></a>
+            <p class="note" data-i18n="case_square_file">Binary STL in millimetres, 0.6 MB</p>
+          </li>
+          <li class="model">
+            <img data-case="pendant_screws" src="art/case/pendant_screws_en.webp" width="400" height="412" alt="The Kūbe round pendant with screws on its cord, front three-quarter view" data-i18n-alt="case_pendant_screws_alt" loading="lazy">
+            <h3 data-i18n="case_pendant_screws_name">Pendant with screws</h3>
+            <p data-i18n="case_pendant_screws_text">Ø 58 × 29.8 mm, worn around the neck; back closed with 4 screws. The latest model, with an assembly video in the guide.</p>
+            <a class="btn btn-small btn-ghost" href="https://raw.githubusercontent.com/iyotee/kube-releases/main/case/kube-pendant-round-screws-to-print.stl" download><span data-i18n="case_download">Download the STL</span><span class="btn-arrow down" aria-hidden="true"></span></a>
+            <p class="note" data-i18n="case_pendant_screws_file">Binary STL in millimetres, 1.0 MB</p>
+          </li>
+          <li class="model">
+            <img data-case="pendant_bayonet" src="art/case/pendant_bayonet_en.webp" width="400" height="414" alt="The Kūbe bayonet round pendant on its cord, front three-quarter view" data-i18n-alt="case_pendant_bayonet_alt" loading="lazy">
+            <h3 data-i18n="case_pendant_bayonet_name">Bayonet pendant</h3>
+            <p data-i18n="case_pendant_bayonet_text">Ø 55 × 30.1 mm, worn around the neck; twist-lock back, no screws.</p>
+            <a class="btn btn-small btn-ghost" href="https://raw.githubusercontent.com/iyotee/kube-releases/main/case/kube-pendant-round-bayonet-to-print.stl" download><span data-i18n="case_download">Download the STL</span><span class="btn-arrow down" aria-hidden="true"></span></a>
+            <p class="note" data-i18n="case_pendant_bayonet_file">Binary STL in millimetres, 1.1 MB</p>
+          </li>
+        </ul>
+        <div class="case-foot">
+          <span class="kub kub-frimi case-buddy blinks" aria-hidden="true"></span>
+          <div>
+            <p><a href="https://github.com/iyotee/kube-releases#printable-case" rel="noopener" data-i18n="case_guide">Printing and assembly guide: parts, battery, speaker, screws</a></p>
+            <p class="note"><span data-i18n="case_licence_a">Licence</span> <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a><span data-i18n="case_licence_b">: print them, remix them and share them, even commercially, as long as you credit Kūbe.</span></p>
           </div>
-          <p class="note" data-i18n="case_file">Binary STL in millimetres, 0.6 MB</p>
-          <p class="licence-chip"><a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a> <span data-i18n="case_licence">CC BY 4.0 licence: print it, remix it and share it, even commercially, as long as you credit Kūbe.</span></p>
         </div>
       </div>
     </section>
@@ -455,8 +523,7 @@
     <!-- Remplie depuis site.json (tools/publish_pages.py) ; cachée sans lui (essai local de make_installer). -->
     <section class="sums-section" id="sums" aria-labelledby="sums-title" hidden>
       <div class="wrap">
-        <div class="terminal">
-          <p class="terminal-bar" aria-hidden="true"><i></i><i></i><i></i><span>sha256sum -c SHA256SUMS</span></p>
+        <div class="sums-box">
           <h2 id="sums-title" data-i18n="sums_title">SHA-256 checksums</h2>
           <p data-i18n="sums_text">Checksums of the files written to the board, to check a download.</p>
           <ul id="sums-list" class="sums"></ul>
@@ -478,8 +545,9 @@
           <!-- Selon le choix fait pour la LGPL-2.1 (site.json « lgpl », docs/PUBLICATION.md) : kit d'objets ou offre écrite. -->
           <li id="lgpl-objects" hidden><a id="lgpl-objects-link" href="NOTICE.txt" data-i18n="lic_lgpl_objects">Object files to relink the firmware with a modified arduino-esp32</a></li>
           <li id="lgpl-offer" hidden><a href="NOTICE.txt" data-i18n="lic_lgpl_offer">Written offer for the arduino-esp32 source (NOTICE.txt)</a></li>
-          <li><a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license" data-i18n="lic_case">Printable case: CC BY 4.0</a></li>
-          <li><span data-i18n="lic_fonts">Fonts of this page, SIL OFL 1.1:</span> <a href="LICENSES/OFL-Baloo2.txt">Baloo 2</a>, <a href="LICENSES/OFL-Manrope.txt">Manrope</a>, <a href="LICENSES/OFL-VT323.txt">VT323</a></li>
+          <li><a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license" data-i18n="lic_case">Printable cases: CC BY 4.0</a></li>
+          <li><span data-i18n="lic_fonts">Fonts of this page, SIL OFL 1.1:</span> <a href="LICENSES/OFL-Baloo2.txt">Baloo 2</a>, <a href="LICENSES/OFL-Manrope.txt">Manrope</a></li>
+          <li><a href="LICENSES/MIT-Tabler-Icons.txt" data-i18n="lic_icons">App icons: Tabler Icons, MIT licence</a></li>
         </ul>
         <!-- Mention exigée par la licence de Capsule Radar, reproduite telle quelle (contrôlée par tools/publish_pages.py). -->
         <p class="note required-notice" lang="en">Required Notice: Copyright (c) 2026 Quique Tortosa (socquique) and the Capsule Radar contributors (https://github.com/socquique/capsule-radar)</p>

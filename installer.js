@@ -1,5 +1,6 @@
-// Installateur web de Kūbe OS : langue de la page, app Android (android.json), liste des packs du Magasin,
-// empreintes du site public (site.json) et petits effets (captures par langue, apparition au défilement).
+// Installateur web de Kūbe OS : langue de la page, catalogue des apps (art/apps.json), app Android (android.json),
+// liste des packs du Magasin, empreintes du site public (site.json) et petits effets (captures et rendus par
+// langue, apparition au défilement).
 // Sans framework. La signature des packs n'est pas vérifiée ici : la montre le fait (docs/PACKS_ET_MAGASIN.md).
 'use strict';
 
@@ -80,9 +81,14 @@ function applyLanguage() {
     const name = img.getAttribute('data-shot');
     if (/^[a-z_]+$/.test(name)) img.src = 'art/shot/' + name + '_' + shotLang() + '.webp';
   });
+  document.querySelectorAll('img[data-case]').forEach((img) => {
+    const name = img.getAttribute('data-case');
+    if (/^[a-z_]+$/.test(name)) img.src = 'art/case/' + name + '_' + shotLang() + '.webp';
+  });
   document.querySelectorAll('.lang [data-lang]').forEach((button) => {
     button.setAttribute('aria-pressed', String(button.getAttribute('data-lang') === lang));
   });
+  renderApps();
   renderAndroid();
   renderPacks();
   renderSums();
@@ -144,6 +150,84 @@ function renderPacks() {
     }
     list.appendChild(item);
   }
+}
+
+let appsCatalog = null;   // art/apps.json (tools/installer_art.py), ou 'error'
+
+// Catégories du lanceur (enum apps::Category) et leur nom dans i18n.json.
+const APP_CATEGORIES = {
+  flagship: 'appcat_flagship', daily: 'appcat_daily', games: 'appcat_games', audio: 'appcat_audio',
+  tools: 'appcat_tools', connected: 'appcat_connected', system: 'appcat_system',
+};
+
+function appName(app) {
+  return pick(app && app.name) || String((app && app.id) || '');
+}
+
+// Catalogue des apps du lanceur, par catégorie, dans la langue de la page. Pastilles aux couleurs du thème
+// Nuit Sakura et pictogrammes Tabler (police art/fonts/icons.woff), comme sur la montre.
+function renderApps() {
+  const root = document.getElementById('apps-catalog');
+  const status = document.getElementById('apps-status');
+  const lead = document.getElementById('apps-lead');
+  if (!root) return;
+  root.textContent = '';
+  if (appsCatalog === null || appsCatalog === 'error') {
+    if (status) {
+      status.textContent = appsCatalog === 'error' ? t('apps_error') : '';
+      status.hidden = appsCatalog === null;
+    }
+    return;
+  }
+  if (status) status.hidden = true;
+  if (lead && Number.isInteger(appsCatalog.count) && t('apps_lead')) {
+    lead.textContent = t('apps_lead').replace('{n}', String(appsCatalog.count));
+  }
+  const loc = lang === 'id' ? 'id-ID' : lang === 'en' ? 'en-GB' : 'fr-FR';
+  const color = /^#[0-9a-f]{6}$/;
+  for (const cat of Array.isArray(appsCatalog.categories) ? appsCatalog.categories : []) {
+    const apps = Array.isArray(cat.apps) ? cat.apps.slice() : [];
+    if (apps.length === 0 || !Object.prototype.hasOwnProperty.call(APP_CATEGORIES, cat.id)) continue;
+    // L'app phare, les Kūbelings, en tête ; puis l'ordre alphabétique de la langue.
+    apps.sort((a, b) => (a.id !== 'kubelings') - (b.id !== 'kubelings') ||
+      appName(a).localeCompare(appName(b), loc, { sensitivity: 'base' }));
+    const block = el('div', 'cat');
+    const title = el('h3', 'cat-title', t(APP_CATEGORIES[cat.id]) || cat.id);
+    title.appendChild(el('span', 'cat-count', String(apps.length)));
+    block.appendChild(title);
+    const list = el('ul', 'cat-apps');
+    for (const app of apps) {
+      const item = el('li', 'app');
+      const icon = el('span', 'app-ico');
+      icon.setAttribute('aria-hidden', 'true');
+      if (typeof app.icon === 'string' && /^[0-9a-f]{4,5}$/.test(app.icon)) {
+        icon.textContent = String.fromCodePoint(parseInt(app.icon, 16));
+      } else {
+        icon.textContent = appName(app).charAt(0);
+      }
+      const bg = Array.isArray(app.bg) ? app.bg : [];
+      if (bg.length === 2 && color.test(bg[0]) && color.test(bg[1])) {
+        icon.style.background = 'linear-gradient(180deg, ' + bg[0] + ', ' + bg[1] + ')';
+      }
+      if (color.test(String(app.fg || ''))) icon.style.color = app.fg;
+      item.appendChild(icon);
+      item.appendChild(el('span', 'app-name', appName(app)));
+      list.appendChild(item);
+    }
+    block.appendChild(list);
+    root.appendChild(block);
+  }
+}
+
+async function loadApps() {
+  try {
+    const r = await fetch('art/apps.json');
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    appsCatalog = await r.json();
+  } catch (e) {
+    appsCatalog = 'error';
+  }
+  renderApps();
 }
 
 let android = null;   // liens de android.json (générés depuis le manifeste public), ou 'error'
@@ -304,7 +388,8 @@ function showSupport() {
 
 // Apparition douce des blocs au défilement (sans IntersectionObserver ou en mouvement réduit : tout est visible).
 function setupReveal() {
-  const nodes = document.querySelectorAll('.section-head, .checklist, .level, .tile, .packs-head, .companion-grid > *, .case-grid > *, .terminal');
+  const nodes = document.querySelectorAll('.section-head, .checklist, .level, .kub-intro > *, .act, .apps-intro, ' +
+    '.app-shots, .tile, .packs-head, .companion-grid > *, .model, .sums-box');
   const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (still || !('IntersectionObserver' in window)) return;
   const io = new IntersectionObserver((entries) => {
@@ -336,6 +421,7 @@ async function init() {
   await loadStrings();
   applyLanguage();
   loadFirmwareVersion();
+  loadApps();
   loadAndroid();
   loadPacks();
   loadSite();
