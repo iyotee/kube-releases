@@ -934,6 +934,8 @@ HAL          CO5300, CST9217, QMI8658, AXP2101, ES8311/ES7210, PCF85063, TCA9554
   [`case/kube-pendant-round-bayonet-to-print.stl`](case/kube-pendant-round-bayonet-to-print.stl), also published
   as [`case/kube-pendant-round-to-print.stl`](case/kube-pendant-round-to-print.stl)) are released under
   **CC BY 4.0** (<https://creativecommons.org/licenses/by/4.0/>), © 2026 iyotee.
+- The headings of the web installer use the Kūbe brand font: all rights reserved, © 2026 iyotee. It is not
+  released under an open licence.
 
 ### Capsule Radar: noncommercial use only
 
