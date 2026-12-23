@@ -125,6 +125,181 @@
       "sha256": "273ad6391c507fba860034fa308d0d125767178664df433731702307df5d28dc"
     },
     {
+      "path": "art/case_front.webp",
+      "size": 59048,
+      "sha256": "81c5a659ff5dfd287ee3c8c1a73dbb4e99b10ffdcab2c9d0fb1e0b1f070f79ab"
+    },
+    {
+      "path": "art/fonts/baloo2.woff",
+      "size": 28092,
+      "sha256": "bdd14863c3be08c9b961431baeb799bf532be156d297b12a5ef5ce7b63ff069d"
+    },
+    {
+      "path": "art/fonts/manrope.woff",
+      "size": 20556,
+      "sha256": "6b00ac0d6759720b2beab7452106caa06b8dbc2e4068e72839a5df1e8dbb393d"
+    },
+    {
+      "path": "art/fonts/vt323.woff",
+      "size": 11412,
+      "sha256": "cabe78b3f34a849104b4be0e321080724a23584ce1554b3e1bc0f57cc05bed6c"
+    },
+    {
+      "path": "art/icon.png",
+      "size": 1706,
+      "sha256": "92e337e081c8992fb595741c1547c7af96d71e654f3356ea7b1c5d3432b846a1"
+    },
+    {
+      "path": "art/kub/abyssor.png",
+      "size": 8660,
+      "sha256": "ca87c78695120d6a3bebcabbf719c3f949b69149f3ca8ff544ff53c3a541b82d"
+    },
+    {
+      "path": "art/kub/astri.png",
+      "size": 4400,
+      "sha256": "e021ac06cbfcdf0d8cb058bc6dd467968bf63c15d12a5f9cecf8b7909bded2ea"
+    },
+    {
+      "path": "art/kub/bobinou.png",
+      "size": 4823,
+      "sha256": "2d14bed6a914c93ec3239a700f3354733669bde94c1db79b03d5f1084ce1c9f1"
+    },
+    {
+      "path": "art/kub/braizi.png",
+      "size": 4215,
+      "sha256": "fe21a29f13623f1af8eba3543efcc3ab4fad4908205ed5925034ae2c33695e73"
+    },
+    {
+      "path": "art/kub/brumi.png",
+      "size": 4333,
+      "sha256": "5b4603e9a951bf90e572d5875dd036ff7eca44d4dd46b529b57cf9d8a2b72830"
+    },
+    {
+      "path": "art/kub/cailli.png",
+      "size": 4359,
+      "sha256": "6106c69c4d5d21b02b8a438f9be0a83a6664562161143b5a80a551b865aad7a9"
+    },
+    {
+      "path": "art/kub/frimi.png",
+      "size": 4848,
+      "sha256": "185e2f1b39d21464f5a555b11b83461ff1052d9130aca183c6889cb55222c203"
+    },
+    {
+      "path": "art/kub/guimi.png",
+      "size": 4460,
+      "sha256": "cd99cd10c3e87e1ee6aaa658219e3a44bd84b414fd727926e4ad6698a1b3868a"
+    },
+    {
+      "path": "art/kub/lueuri.png",
+      "size": 5108,
+      "sha256": "e82a20f03e5618bac687b30ee1881df816b245e79754f9de0a3e952c767107e6"
+    },
+    {
+      "path": "art/kub/marelis.png",
+      "size": 8253,
+      "sha256": "c4c2f3b4fb1895ab15dba432e9578d64e12ba50202da4e32742c6095d69515b5"
+    },
+    {
+      "path": "art/kub/moussi.png",
+      "size": 3763,
+      "sha256": "f9e6152ee73a0fe0caf06e7e072dcf984cfb58a467eadaa0f9521b2281c48ba1"
+    },
+    {
+      "path": "art/kub/ploufi.png",
+      "size": 4924,
+      "sha256": "a216ba782d959383d47bc4bbd705afa7a22cffc7100a56fcb9c5e60faea6f91d"
+    },
+    {
+      "path": "art/kub/rivi.png",
+      "size": 2212,
+      "sha256": "72bc6ddc50a7131ba57926f4974f84bd2ff1bc431bda4ad7e1fb10316f02bf24"
+    },
+    {
+      "path": "art/kub/spori.png",
+      "size": 4407,
+      "sha256": "5e552d828fc9168c4b65714f61db97f93058a6ab3ec5ccbdbf2b69e536d9dfc3"
+    },
+    {
+      "path": "art/shot/apps_en.webp",
+      "size": 8712,
+      "sha256": "851a0818fdc44994e8554616a17f8bb0785ee4791f6f677b1d3cdae1878188a2"
+    },
+    {
+      "path": "art/shot/apps_fr.webp",
+      "size": 7400,
+      "sha256": "af24104346caa236669796b7f4d4d9f239f0de7aa1cf043d23fa60cfd56db595"
+    },
+    {
+      "path": "art/shot/hero_en.webp",
+      "size": 49818,
+      "sha256": "8b8b0b1a85572a7464859c2ca932d6f230817a6e823d5448ce15d887436e4e92"
+    },
+    {
+      "path": "art/shot/hero_fr.webp",
+      "size": 38574,
+      "sha256": "d1851a374b5d1d1d37f4d382ffe0783b3803f20ef828036c7973134fe5583528"
+    },
+    {
+      "path": "art/shot/kub_board_en.webp",
+      "size": 24612,
+      "sha256": "9a03636fadb13d4b301e6a9214d49a7e707f9b43a6c91b139913161d92ed8ab6"
+    },
+    {
+      "path": "art/shot/kub_board_fr.webp",
+      "size": 12810,
+      "sha256": "0f9d24c20d8f70d6d9e6ac646fcf37d125f79ae280100df10dc55894b715e031"
+    },
+    {
+      "path": "art/shot/kub_home_en.webp",
+      "size": 10666,
+      "sha256": "9bb6d9472ae044bf3d4408e7dc9de4882114f93e95a29d6353d168ccbca82725"
+    },
+    {
+      "path": "art/shot/kub_home_fr.webp",
+      "size": 9460,
+      "sha256": "fb7fd4483b1af2fa12a8b7768f10545fe6f096bab9e325375c4ca7b629db9a8a"
+    },
+    {
+      "path": "art/shot/platformer_en.webp",
+      "size": 4356,
+      "sha256": "948a34999a798530990a60904ddcb54a2709a4d24188612f65ecac3854df9b73"
+    },
+    {
+      "path": "art/shot/platformer_fr.webp",
+      "size": 3838,
+      "sha256": "0a2201c2387fefa7bb35c6dd79eac4bcc42854f7bb31998acc9377b395298267"
+    },
+    {
+      "path": "art/shot/radar_en.webp",
+      "size": 5862,
+      "sha256": "0d5790ea898ce70d593a617dd13c3b67168d4cbcd89afcc8559e3e2110616677"
+    },
+    {
+      "path": "art/shot/radar_fr.webp",
+      "size": 5550,
+      "sha256": "a9a39c565b89c26e97f7bf1bb8cc88a225a988f63154fdcac64a6274123b4d07"
+    },
+    {
+      "path": "art/shot/store_en.webp",
+      "size": 6358,
+      "sha256": "a95746f8a624a2cf3d05879ecc3d14534a540188646160f7061bf09b4c409025"
+    },
+    {
+      "path": "art/shot/store_fr.webp",
+      "size": 5894,
+      "sha256": "67ccb6f7c48066c32fed6b8516a529f6ceb2fb314b9f3f53df19a7aa9c630501"
+    },
+    {
+      "path": "art/shot/themes_en.webp",
+      "size": 14578,
+      "sha256": "6c7cc9b9c7a85fac4f0964228bfcc3f1834bcdcd26183f2f846f1cf6f53e3239"
+    },
+    {
+      "path": "art/shot/themes_fr.webp",
+      "size": 9294,
+      "sha256": "252ef2501f934147059e8b4800eedaa85f331476dab137817fc4ee742ce25249"
+    },
+    {
       "path": "assets/assets.bin",
       "size": 3735824,
       "sha256": "5962352b6a78b05118a2f9b40e01af77253ef57a56692ffb63e16e94b89efb86"
@@ -256,18 +431,18 @@
     },
     {
       "path": "i18n.json",
-      "size": 14054,
-      "sha256": "dd0d99c4cc77e501f0c81202ab06e1c98ecd49c636e17ea58b5f252c1848c626"
+      "size": 34839,
+      "sha256": "bcb0de43c5fcf46e068d9feafd4142dda99fd36337690ec6e233cd279c3d3c8c"
     },
     {
       "path": "index.html",
-      "size": 8719,
-      "sha256": "f4b825d2a0b7120a6bf2c911586713df633a4a95a2a61ea21e141622a2652238"
+      "size": 35620,
+      "sha256": "5ad478db4e7cffa75176fb533463a3d65400677895a7dc5d9e7af7f1dde4fd95"
     },
     {
       "path": "installer.js",
-      "size": 9728,
-      "sha256": "9c8953ac565423781d4770d139c8f882ec69c6f16d812d82db020afcd80cfea2"
+      "size": 13154,
+      "sha256": "df8c5f6bd668dbff25e82af5621f1972003380aa8c8cf3a0c8d772f832a5289b"
     },
     {
       "path": "installeur_qr.svg",
@@ -291,8 +466,8 @@
     },
     {
       "path": "style.css",
-      "size": 3371,
-      "sha256": "3c8eb4696e9007015cfb7e14ae84d22efe8a8112a3e24956e3f066d9dfadbbf6"
+      "size": 59518,
+      "sha256": "bfa1c687b85a42a8a0fc8e879ebf321ce2ca00edafde288c7ea4909ad6c900f7"
     }
   ]
 }

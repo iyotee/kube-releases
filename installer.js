@@ -1,25 +1,33 @@
-// Installateur web de Kūbe OS : langue de la page, app Android (android.json), liste des packs du Magasin et
-// empreintes du site public (site.json).
+// Installateur web de Kūbe OS : langue de la page, app Android (android.json), liste des packs du Magasin,
+// empreintes du site public (site.json) et petits effets (captures par langue, apparition au défilement).
 // Sans framework. La signature des packs n'est pas vérifiée ici : la montre le fait (docs/PACKS_ET_MAGASIN.md).
 'use strict';
 
 const INDEX_URL = 'https://raw.githubusercontent.com/iyotee/kube-releases/main/packs/index.json';
 const LANGS = ['fr', 'en', 'id'];
+const DEFAULT_LANG = 'en';   // page publique : langue du navigateur, sinon l'anglais
 
-// Textes des trois langues : i18n.json (tools/make_installer.py le copie à côté de la page). Le HTML garde le
-// français en dur, affiché si le fichier ne se charge pas.
+// Textes des trois langues : i18n.json (tools/make_installer.py le copie à côté de la page). Le HTML garde
+// l'anglais en dur, affiché si le fichier ne se charge pas.
 let STRINGS = { fr: {}, en: {}, id: {} };
 
-let lang = 'fr';
+let lang = DEFAULT_LANG;
 let packsIndex = null;   // manifeste kube-store, ou 'error'
 
+// Français : l'espace fine (U+2009) des textes devient insécable (U+202F) devant ; : ! ? pour ne jamais être
+// coupée en fin de ligne.
+function typo(text) {
+  return lang === 'fr' ? text.replace(/\u2009(?=[;:!?])/g, '\u202f') : text;
+}
+
 function t(key) {
-  return (STRINGS[lang] && STRINGS[lang][key]) || (STRINGS.fr && STRINGS.fr[key]) || '';
+  const text = (STRINGS[lang] && STRINGS[lang][key]) || (STRINGS[DEFAULT_LANG] && STRINGS[DEFAULT_LANG][key]) || '';
+  return typo(text);
 }
 
 function pick(texts) {
   if (!texts || typeof texts !== 'object') return '';
-  return texts[lang] || texts.fr || '';
+  return texts[lang] || texts[DEFAULT_LANG] || texts.fr || '';
 }
 
 function formatSize(bytes) {
@@ -34,12 +42,46 @@ function versionOfCode(code) {
   return Math.floor(code / 10000) + '.' + Math.floor((code % 10000) / 100) + '.' + (code % 100);
 }
 
+// Langue de départ : choix enregistré, sinon la première langue du navigateur connue, sinon l'anglais.
+function detectLanguage() {
+  let saved = null;
+  try { saved = localStorage.getItem('kube_lang'); } catch (e) { /* stockage indisponible */ }
+  if (LANGS.includes(saved)) return saved;
+  const wanted = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language];
+  for (const tag of wanted) {
+    const base = String(tag || '').toLowerCase().split('-')[0];
+    if (base === 'in') return 'id';   // ancien code de l'indonésien
+    if (LANGS.includes(base)) return base;
+  }
+  return DEFAULT_LANG;
+}
+
+// Captures du simulateur : version française pour le français, anglaise sinon (installer/art/shot).
+function shotLang() {
+  return lang === 'fr' ? 'fr' : 'en';
+}
+
 function applyLanguage() {
   document.documentElement.lang = lang;
   if (t('title')) document.title = t('title');
   document.querySelectorAll('[data-i18n]').forEach((node) => {
     const text = t(node.getAttribute('data-i18n'));
-    if (text) node.textContent = text;   // sinon le texte français du HTML reste
+    if (text) node.textContent = text;   // sinon le texte anglais du HTML reste
+  });
+  document.querySelectorAll('[data-i18n-alt]').forEach((node) => {
+    const text = t(node.getAttribute('data-i18n-alt'));
+    if (text) node.setAttribute('alt', text);
+  });
+  document.querySelectorAll('[data-i18n-aria]').forEach((node) => {
+    const text = t(node.getAttribute('data-i18n-aria'));
+    if (text) node.setAttribute('aria-label', text);
+  });
+  document.querySelectorAll('img[data-shot]').forEach((img) => {
+    const name = img.getAttribute('data-shot');
+    if (/^[a-z_]+$/.test(name)) img.src = 'art/shot/' + name + '_' + shotLang() + '.webp';
+  });
+  document.querySelectorAll('.lang [data-lang]').forEach((button) => {
+    button.setAttribute('aria-pressed', String(button.getAttribute('data-lang') === lang));
   });
   renderAndroid();
   renderPacks();
@@ -109,7 +151,7 @@ let android = null;   // liens de android.json (générés depuis le manifeste p
 function linkRow(list, label, info) {
   const item = el('li', 'apk');
   item.appendChild(el('strong', null, label));
-  item.appendChild(el('span', 'pack-version', ' v' + String(info.version_name || '')));
+  item.appendChild(el('span', 'pack-version', 'v' + String(info.version_name || '')));
   if (typeof info.url === 'string' && info.url.startsWith('https://')) {
     const a = el('a', 'download', t('android_download') || 'APK');
     a.href = info.url;
@@ -129,6 +171,7 @@ function renderAndroid() {
   const list = document.getElementById('android-links');
   const status = document.getElementById('android-status');
   const cert = document.getElementById('android-cert');
+  const release = document.getElementById('android-release');
   if (!list || !status) return;
   list.textContent = '';
   if (android === null) return;
@@ -138,9 +181,16 @@ function renderAndroid() {
     return;
   }
   status.hidden = true;
-  linkRow(list, t('android_installeur') || 'Kūbe Installeur', android.installeur || {});
-  linkRow(list, t('android_direct') || 'Kūbe Compagnon', android.compagnon || {});
+  linkRow(list, t('android_installeur') || 'Kūbe Installer', android.installeur || {});
+  linkRow(list, t('android_direct') || 'Kūbe Companion', android.compagnon || {});
   if (cert) cert.textContent = String(android.cert_sha256 || '');
+  // Page de la release du compagnon (compagnon-v<version>), lien https du dépôt public seulement.
+  const url = String(android.release_url || '');
+  if (release && /^https:\/\/github\.com\/iyotee\/kube-releases\/releases\/tag\/compagnon-v[\w.]+$/.test(url)) {
+    document.getElementById('android-release-link').href = url;
+    document.getElementById('android-release-tag').textContent = url.split('/').pop();
+    release.hidden = false;
+  }
 }
 
 async function loadAndroid() {
@@ -213,19 +263,21 @@ async function loadStrings() {
     const r = await fetch('i18n.json', { cache: 'no-store' });
     if (r.ok) STRINGS = await r.json();
   } catch (e) {
-    /* page servie sans i18n.json : français du HTML */
+    /* page servie sans i18n.json : anglais du HTML */
   }
 }
 
 async function loadFirmwareVersion() {
-  const target = document.getElementById('fw-version');
+  const targets = document.querySelectorAll('[data-fw-version]');
+  let version = '?';
   try {
     const r = await fetch('manifest_firmware.json', { cache: 'no-store' });
     const m = await r.json();
-    target.textContent = String(m.version || '?');
+    version = String(m.version || '?');
   } catch (e) {
-    target.textContent = '?';
+    /* version inconnue */
   }
+  targets.forEach((node) => { node.textContent = version; });
 }
 
 async function loadPacks() {
@@ -243,17 +295,44 @@ async function loadPacks() {
   renderPacks();
 }
 
-async function init() {
-  let saved = null;
-  try { saved = localStorage.getItem('kube_lang'); } catch (e) { /* stockage indisponible */ }
-  lang = LANGS.includes(saved) ? saved : 'fr';
-  const select = document.getElementById('lang');
-  select.value = lang;
-  select.addEventListener('change', () => {
-    lang = LANGS.includes(select.value) ? select.value : 'fr';
-    try { localStorage.setItem('kube_lang', lang); } catch (e) { /* stockage indisponible */ }
-    applyLanguage();
+// Navigateur sans Web Serial (Firefox, Safari, téléphones) : bandeau d'explication dans le héros. ESP Web Tools
+// affiche aussi son propre message à la place des boutons.
+function showSupport() {
+  const banner = document.getElementById('nosupport');
+  if (banner) banner.hidden = 'serial' in navigator;
+}
+
+// Apparition douce des blocs au défilement (sans IntersectionObserver ou en mouvement réduit : tout est visible).
+function setupReveal() {
+  const nodes = document.querySelectorAll('.section-head, .checklist, .level, .tile, .packs-head, .companion-grid > *, .case-grid > *, .terminal');
+  const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (still || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    }
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  nodes.forEach((node) => {
+    node.classList.add('reveal');
+    io.observe(node);
   });
+}
+
+async function init() {
+  lang = detectLanguage();
+  document.querySelectorAll('.lang [data-lang]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const wanted = button.getAttribute('data-lang');
+      lang = LANGS.includes(wanted) ? wanted : DEFAULT_LANG;
+      try { localStorage.setItem('kube_lang', lang); } catch (e) { /* stockage indisponible */ }
+      applyLanguage();
+    });
+  });
+  showSupport();
+  setupReveal();
   await loadStrings();
   applyLanguage();
   loadFirmwareVersion();
