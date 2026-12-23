@@ -12,7 +12,7 @@
   <a href="https://iyotee.github.io/kube-releases/"><b>Web installer</b></a> ·
   <a href="https://github.com/iyotee/kube-releases/releases/tag/compagnon-v0.2.1"><b>Android companion</b></a> ·
   <a href="https://iyotee.github.io/kube-releases/compagnon/"><b>Web companion (Bluetooth)</b></a> ·
-  <a href="#printable-case"><b>Printable case</b></a>
+  <a href="#printable-case"><b>Printable cases</b></a>
 </p>
 
 <p align="center">
@@ -26,7 +26,7 @@
   <a href="#store-packs-and-updates">Store and updates</a> ·
   <a href="#connectivity">Connectivity</a> ·
   <a href="#install">Install</a> ·
-  <a href="#printable-case">Case</a> ·
+  <a href="#printable-case">Cases</a> ·
   <a href="#project-status">Status</a> ·
   <a href="#licensing">Licensing</a>
 </p>
@@ -36,7 +36,7 @@
 </p>
 
 > **This repository holds the public releases of Kūbe OS**: the [web installer](https://iyotee.github.io/kube-releases/)
-> (firmware and assets), the Android companion apps, the STL of the printable case and, as they are published,
+> (firmware and assets), the Android companion apps, the STL files of the printable cases and, as they are published,
 > the signed firmware updates and Store packs that the badge downloads by itself. The source code of Kūbe OS is
 > developed in a separate, private repository and is not published.
 
@@ -47,8 +47,8 @@
 **Kūbe OS** is an operating system written from scratch for the
 **[Waveshare ESP32-S3-Touch-AMOLED-1.75](https://github.com/waveshareteam/ESP32-S3-Touch-AMOLED-1.75)**: an
 ESP32-S3 with a round 466×466 AMOLED display, touch, a motion sensor (IMU), a speaker, two microphones, a
-microSD slot, a real-time clock and a power-management chip, in an aluminium case; a
-[3D-printable case](#printable-case) is also available. The
+microSD slot, a real-time clock and a power-management chip, in an aluminium case; two
+[3D-printable cases](#printable-case), a square case and a round pendant, are also available. The
 **[1.75C](https://github.com/waveshareteam/ESP32-S3-Touch-AMOLED-1.75C)** variant is supported by a secondary
 build (not offered by the web installer). Kūbe is meant to be worn **as a badge or as a pendant** on a lanyard, or
 to stand on a desk.
@@ -691,27 +691,33 @@ The web installer itself is served by GitHub Pages from this repository.
 
 ## Printable case
 
-<p align="center">
-  <a href="docs/screenshots/case_front_hd.png"><img src="docs/screenshots/case_front.png" alt="Kūbe printable case, front three-quarter view" width="400"></a>
-  <img src="docs/screenshots/case_back.png" alt="Kūbe printable case, back three-quarter view: speaker grille and USB-C opening" width="400">
-</p>
+Two 3D-printable cases for the board, released under the
+**[Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/)** licence (CC BY 4.0): print
+them, remix them and share them, also commercially, as long as you credit Kūbe. The renders come from the 3D
+models, with the simulator's home screen on the display.
 
-A 3D-printable case for the board: a **60 × 60 × 32.9 mm** rounded square with a round window for the display,
-the BOOT and PWR keys on one side, the USB-C port on the other, room for a 503450 LiPo battery and a speaker,
-and the speaker grille on the back. The renders come from the 3D model, with the simulator's home screen on the
-display.
+| Square case | Round pendant |
+|---|---|
+| <a href="docs/screenshots/case_front_hd.png"><img src="docs/screenshots/case_front.png" alt="Kūbe square case, front three-quarter view" width="380"></a> | <a href="docs/screenshots/pendant_front_hd.png"><img src="docs/screenshots/pendant_front.png" alt="Kūbe round pendant on its cord, front three-quarter view" width="380"></a> |
+| A 60 × 60 × 32.9 mm rounded square, to stand on a desk or wear as a badge; closed with 4 screws. [Back view](docs/screenshots/case_back.png) | A 55 mm disc, 30.1 mm thick, worn around the neck; twist-lock (bayonet) back, no screws. [Back view](docs/screenshots/pendant_back.png) |
+| **Download: [`case/kube-case-square-to-print.stl`](case/kube-case-square-to-print.stl)** (0.6 MB) | **Download: [`case/kube-pendant-round-to-print.stl`](case/kube-pendant-round-to-print.stl)** (1.1 MB) |
 
-**Download: [`case/kube-case-to-print.stl`](case/kube-case-to-print.stl)** (binary STL in millimetres, 0.6 MB;
-direct link: <https://raw.githubusercontent.com/iyotee/kube-releases/main/case/kube-case-to-print.stl>). The file
-holds the 5 parts, already laid out in their printing orientation. It is released under the
-**[Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/)** licence (CC BY 4.0): print it,
-remix it and share it, also commercially, as long as you credit Kūbe.
+Each file is a binary STL in millimetres that holds the 5 parts of its case, already laid out in their printing
+orientation. Direct links:
+<https://raw.githubusercontent.com/iyotee/kube-releases/main/case/kube-case-square-to-print.stl> and
+<https://raw.githubusercontent.com/iyotee/kube-releases/main/case/kube-pendant-round-to-print.stl>. The square
+case is also still available under its first name, [`case/kube-case-to-print.stl`](case/kube-case-to-print.stl).
+The cord in the pendant renders is there for illustration; it is not part of the file.
+
+### Square case
+
+The BOOT and PWR keys are on one side, the USB-C port on the other, and the speaker grille on the back.
 
 | Part | Size (mm) | Role |
 |---|---|---|
 | Shell | 60 × 60 × 30.5 | front and sides: display window, USB-C opening, windows for the 2 buttons, 4 screw bosses (1.7 mm pilot holes) |
-| Tray | 60 × 60 × 15.75 | back: speaker grille (7 slots), 7 grooves that carry the slots to the edges so the sound gets out even when the badge lies flat, 4 posts with counterbores for the screw heads |
-| Back cover | 54.9 × 54.9 × 4.55 | inner plate screwed under the board, between the board and the battery |
+| Back cover | 60 × 60 × 15.75 | back: speaker grille (7 slots), 7 grooves that carry the slots to the edges so the sound gets out even when the badge lies flat, 4 posts with counterbores for the screw heads |
+| Tray | 54.9 × 54.9 × 4.55 | inner plate screwed under the board, between the board and the battery |
 | Button × 2 | 12.6 × 10.4 × 7 | push buttons for the board's BOOT and PWR keys |
 
 You also need:
@@ -721,29 +727,75 @@ You also need:
 - a speaker in its own enclosure, up to 30.8 × 20.3 × 7.5 mm;
 - **4 M2 × 20 screws** (head up to 3.8 mm across), which close the case from the back and cut their thread in
   the shell's pilot holes;
-- **3 M2 × 6 screws**, which hold the back cover on the board's 3 threaded standoffs.
+- **3 M2 × 6 screws**, which hold the tray on the board's 3 threaded standoffs.
 
-Printing:
-
-- **Material**: PETG. PLA is fine for a test print, but it softens around 55 °C (a car in the sun, for example).
-- **Orientation**: keep the one in the file, each part on its largest face: the shell on its front, the tray on
-  its back, the back cover and the buttons flat.
-- **Supports**: none. The only overhangs are short bridges: the top of the button windows (10 mm), the top of
-  the USB-C opening (7 mm), the grooves on the back (1.6 mm) and the screw counterbores.
-- **Settings**: 0.2 mm layers, 3 perimeters (to hold the screws), 20 to 30 % infill.
-- **Front**: it is printed against the build plate, which gives it its finish: smooth on a smooth plate, grained
-  on a textured one.
-
-Assembly, from the front to the back: shell, board, back cover, battery, speaker, tray.
+Assembly, from the front to the back: shell, board, tray, battery, speaker, back cover.
 
 1. Slide the two buttons into their windows from inside the shell.
 2. Lay the board in the shell, display against the window.
-3. Screw the back cover onto the board with the 3 M2 × 6 screws.
-4. Plug the battery and the speaker into the board; lay the battery on the back cover and the speaker in the
-   tray, against the grille.
-5. Close with the tray and the 4 M2 × 20 screws from the back. Tighten gently: the thread is cut in the plastic.
+3. Screw the tray onto the board with the 3 M2 × 6 screws.
+4. Plug the battery and the speaker into the board; lay the battery on the tray and the speaker in the back
+   cover, against the grille.
+5. Close with the back cover and the 4 M2 × 20 screws from the back. Tighten gently: the thread is cut in the plastic.
 
-The case gives access to BOOT, so *Settings › System › BOOT button reachable* can stay on.
+### Round pendant
+
+The BOOT and PWR keys are at the top, between the two pairs of cord holes; the USB-C port is at the bottom. It
+holds a 503030 LiPo battery and the same speaker as the square case.
+
+| Part | Size (mm) | Role |
+|---|---|---|
+| Shell | Ø 55 × 23.4 | front and side: display window, USB-C opening, windows for the 2 buttons, 2 pairs of cord holes, 3 L-shaped bayonet slots |
+| Back cover | Ø 52.6 × 16.45 | back: knurled rim for grip, speaker grille (2 rows of 7 slots), 3 bayonet lugs with their detents, slots for the cable tie |
+| Tray | 48.9 × 47.7 × 5.1 | inner plate screwed under the board; with the shell, its edges form the cord tunnel behind each pair of holes |
+| Button × 2 | 8.6 × 6 × 3.8 | push buttons for the board's BOOT and PWR keys |
+
+You also need:
+
+- the Waveshare ESP32-S3-Touch-AMOLED-1.75 board;
+- a **503030** LiPo battery (5 × 30 × 30 mm);
+- a speaker in its own enclosure, up to 30.8 × 20.3 × 7.5 mm;
+- **3 M2 × 4 countersunk screws** (head up to 3.8 mm across), which hold the tray on the board's 3 threaded
+  standoffs;
+- a nylon **cable tie**, up to 4.6 mm wide, which holds the battery and the speaker against the back cover;
+- a **cord** up to 1.5 mm thick (waxed cord, rattail, thin lace).
+
+The cord: on each side of the buttons, two 2.6 × 2.1 mm holes, 4.8 mm apart, go through the wall, and a tunnel
+joins them behind it. The cord goes in through one hole, follows the tunnel and comes out of the next one; a
+knot holds it.
+
+Assembly, from the front to the back: shell, board, tray, battery, speaker, back cover.
+
+1. Slide the two buttons into their windows from inside the shell.
+2. If you use a microSD card, insert it now: the tray covers the slot afterwards. Screw the tray under the board
+   with the 3 M2 × 4 screws, gently, until the heads are flush.
+3. Lay the board in the shell, display against the window and USB-C port facing its opening.
+4. Plug the battery and the speaker into the board. In the back cover, lay the speaker against the grille and
+   the battery on top, then strap them with the cable tie through the back cover's slots.
+5. Thread the cord through both pairs of holes; it is easier before closing.
+6. Close: line the back cover's lugs up with the slot entries, push it in, then turn it about 30° until it
+   clicks.
+
+Worn around the neck, the pendant has its buttons at the top and its USB-C port at the bottom: set
+*Settings › Display › Orientation* (in 90° steps) so that the interface stands upright.
+
+### Printing both cases
+
+- **Material**: PETG. PLA is fine for a test print, but it softens around 55 °C (a car in the sun, for example).
+- **Orientation**: keep the one in the file: the shell on its front, the back cover on its back, the tray flat,
+  the buttons as laid out.
+- **Supports**: none. The overhangs are short bridges: up to 10 mm on the square case (top of the button
+  windows; 7 mm for the USB-C opening), up to 2.5 mm on the pendant (cord holes, button windows, USB-C opening,
+  bayonet slots). Only the rounded front edge of the pendant overhangs over its first layers: it prints without
+  supports, slightly less crisp.
+- **Settings**: 0.2 mm layers, 3 perimeters, 20 to 30 % infill.
+- **Front**: it is printed against the build plate, which gives it its finish: smooth on a smooth plate, grained
+  on a textured one.
+- **Pendant bayonet**: it leaves 0.2 mm of radial play. Print the shell and the back cover first and try the
+  closure empty: if it binds, sand the lugs slightly; if it is loose, lower the slicer's horizontal expansion
+  compensation.
+
+Both cases give access to BOOT, so *Settings › System › BOOT button reachable* can stay on.
 
 ---
 
@@ -786,7 +838,7 @@ model is fixed at build time, never guessed from the flash size.
 | Clock | PCF85063 real-time clock |
 | I/O expander | TCA9554 (PWR key, interrupts) |
 | Storage | microSD (1.75), FAT mounted at `/sd` |
-| Buttons | PWR, BOOT (may be hidden by the case; reachable with the [printable case](#printable-case)) |
+| Buttons | PWR, BOOT (may be hidden by the case; reachable with the [printable cases](#printable-case)) |
 | Not present | vibration motor, heart-rate sensor |
 
 ### Software architecture
@@ -820,8 +872,10 @@ HAL          CO5300, CST9217, QMI8658, AXP2101, ES8311/ES7210, PCF85063, TCA9554
 - The code of Kūbe OS is released under the **MIT License** (Copyright (c) 2026 iyotee). Its source code is not
   published at this time.
 - The Kūbelings (creatures, names, moves, trainers, music, sprites) are original works made for Kūbe.
-- The printable case ([`case/kube-case-to-print.stl`](case/kube-case-to-print.stl)) is released under
-  **CC BY 4.0** (<https://creativecommons.org/licenses/by/4.0/>), © 2026 iyotee.
+- The printable cases ([`case/kube-case-square-to-print.stl`](case/kube-case-square-to-print.stl), also published
+  as [`case/kube-case-to-print.stl`](case/kube-case-to-print.stl), and
+  [`case/kube-pendant-round-to-print.stl`](case/kube-pendant-round-to-print.stl)) are released under **CC BY 4.0**
+  (<https://creativecommons.org/licenses/by/4.0/>), © 2026 iyotee.
 
 ### Capsule Radar: noncommercial use only
 
