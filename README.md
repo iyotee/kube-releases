@@ -48,7 +48,8 @@
 **[Waveshare ESP32-S3-Touch-AMOLED-1.75](https://github.com/waveshareteam/ESP32-S3-Touch-AMOLED-1.75)**: an
 ESP32-S3 with a round 466×466 AMOLED display, touch, a motion sensor (IMU), a speaker, two microphones, a
 microSD slot, a real-time clock and a power-management chip, in an aluminium case; two
-[3D-printable cases](#printable-case), a square case and a round pendant, are also available. The
+[3D-printable cases](#printable-case), a square case and a round pendant (with screws or bayonet), are also
+available. The
 **[1.75C](https://github.com/waveshareteam/ESP32-S3-Touch-AMOLED-1.75C)** variant is supported by a secondary
 build (not offered by the web installer). Kūbe is meant to be worn **as a badge or as a pendant** on a lanyard, or
 to stand on a desk.
@@ -691,23 +692,25 @@ The web installer itself is served by GitHub Pages from this repository.
 
 ## Printable case
 
-Two 3D-printable cases for the board, released under the
-**[Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/)** licence (CC BY 4.0): print
-them, remix them and share them, also commercially, as long as you credit Kūbe. The renders come from the 3D
-models, with the simulator's home screen on the display.
+Two 3D-printable cases for the board, a square case and a round pendant, the pendant in two variants. They are
+released under the **[Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/)** licence
+(CC BY 4.0): print them, remix them and share them, also commercially, as long as you credit Kūbe. The renders
+come from the 3D models, with the simulator's home screen on the display.
 
-| Square case | Round pendant |
-|---|---|
-| <a href="docs/screenshots/case_front_hd.png"><img src="docs/screenshots/case_front.png" alt="Kūbe square case, front three-quarter view" width="380"></a> | <a href="docs/screenshots/pendant_front_hd.png"><img src="docs/screenshots/pendant_front.png" alt="Kūbe round pendant on its cord, front three-quarter view" width="380"></a> |
-| A 60 × 60 × 32.9 mm rounded square, to stand on a desk or wear as a badge; closed with 4 screws. [Back view](docs/screenshots/case_back.png) | A 55 mm disc, 30.1 mm thick, worn around the neck; twist-lock (bayonet) back, no screws. [Back view](docs/screenshots/pendant_back.png) |
-| **Download: [`case/kube-case-square-to-print.stl`](case/kube-case-square-to-print.stl)** (0.6 MB) | **Download: [`case/kube-pendant-round-to-print.stl`](case/kube-pendant-round-to-print.stl)** (1.1 MB) |
+| Square case | Pendant with screws | Bayonet pendant |
+|---|---|---|
+| <a href="docs/screenshots/case_front_hd.png"><img src="docs/screenshots/case_front.png" alt="Kūbe square case, front three-quarter view" width="260"></a> | <a href="docs/screenshots/pendant_screws_front_hd.png"><img src="docs/screenshots/pendant_screws_front.png" alt="Kūbe round pendant with screws on its cord, front three-quarter view" width="260"></a> | <a href="docs/screenshots/pendant_front_hd.png"><img src="docs/screenshots/pendant_front.png" alt="Kūbe bayonet round pendant on its cord, front three-quarter view" width="260"></a> |
+| 60 × 60 × 32.9 mm, to stand on a desk or wear as a badge; back closed with 4 screws. [Back view](docs/screenshots/case_back.png) | Ø 58 × 29.8 mm, worn around the neck; back closed with 4 screws, the latest variant, with its assembly video. [Back view](docs/screenshots/pendant_screws_back.png) | Ø 55 × 30.1 mm, worn around the neck; twist-lock (bayonet) back, no screws. [Back view](docs/screenshots/pendant_back.png) |
+| **Download: [`case/kube-case-square-to-print.stl`](case/kube-case-square-to-print.stl)** (0.6 MB) | **Download: [`case/kube-pendant-round-screws-to-print.stl`](case/kube-pendant-round-screws-to-print.stl)** (1.0 MB) | **Download: [`case/kube-pendant-round-bayonet-to-print.stl`](case/kube-pendant-round-bayonet-to-print.stl)** (1.1 MB) |
 
 Each file is a binary STL in millimetres that holds the 5 parts of its case, already laid out in their printing
 orientation. Direct links:
-<https://raw.githubusercontent.com/iyotee/kube-releases/main/case/kube-case-square-to-print.stl> and
-<https://raw.githubusercontent.com/iyotee/kube-releases/main/case/kube-pendant-round-to-print.stl>. The square
-case is also still available under its first name, [`case/kube-case-to-print.stl`](case/kube-case-to-print.stl).
-The cord in the pendant renders is there for illustration; it is not part of the file.
+<https://raw.githubusercontent.com/iyotee/kube-releases/main/case/kube-case-square-to-print.stl>,
+<https://raw.githubusercontent.com/iyotee/kube-releases/main/case/kube-pendant-round-screws-to-print.stl> and
+<https://raw.githubusercontent.com/iyotee/kube-releases/main/case/kube-pendant-round-bayonet-to-print.stl>. The
+first names are still available: [`case/kube-case-to-print.stl`](case/kube-case-to-print.stl) for the square case
+and [`case/kube-pendant-round-to-print.stl`](case/kube-pendant-round-to-print.stl) for the bayonet pendant. The
+cord in the pendant renders is there for illustration; it is not part of the files.
 
 ### Square case
 
@@ -741,7 +744,66 @@ Assembly, from the front to the back: shell, board, tray, battery, speaker, back
 ### Round pendant
 
 The BOOT and PWR keys are at the top, between the two pairs of cord holes; the USB-C port is at the bottom. It
-holds a 503030 LiPo battery and the same speaker as the square case.
+holds a 503030 LiPo battery and the same speaker as the square case. Both variants share the same front and the
+same cord holes; they differ in the back and in how it closes.
+
+The cord: on each side of the buttons, two 2.6 × 2.1 mm holes, 4.8 mm apart, go through the wall. The cord goes
+in through one hole and comes out of the next one; a knot holds it. Use a cord up to 1.5 mm thick (waxed cord,
+rattail, thin lace) and a breakaway clasp, which opens if the cord gets pulled.
+
+Worn around the neck, the pendant has its buttons at the top and its USB-C port at the bottom: set
+*Settings › Display › Orientation* (in 90° steps) so that the interface stands upright.
+
+#### Pendant with screws
+
+<p align="center">
+  <img src="docs/screenshots/pendant_assembly.gif" alt="Assembly of the round pendant with screws in 10 steps, from the microSD card to the cord" width="640">
+  <br><a href="docs/screenshots/pendant_assembly.mp4">▶ Full video</a> (1 min 13 s)
+</p>
+
+The latest variant: the back cover fits into the shell and is held by 4 countersunk screws, sunk into the back;
+foam tape holds the speaker on the battery. The thicker wall (4.2 mm) carries the screw bosses.
+
+| Part | Size (mm) | Role |
+|---|---|---|
+| Shell | Ø 58 × 23.4 | front and side: display window, USB-C opening, windows for the 2 buttons, 2 pairs of cord holes, 4 screw bosses (1.7 mm pilot holes) |
+| Back cover | Ø 58 × 16.15 | cup that fits into the shell: speaker grille (7 slots), 4 counterbored holes for the screw heads |
+| Tray | 48.9 × 47.7 × 5.1 | inner plate screwed under the board; the battery sits on it |
+| Button × 2 | 8.6 × 6 × 5.3 | push buttons for the board's BOOT and PWR keys |
+
+You also need:
+
+- the Waveshare ESP32-S3-Touch-AMOLED-1.75 board;
+- a **503030** LiPo battery (5 × 30 × 30 mm);
+- a speaker in its own enclosure, up to 30.8 × 20.3 × 7.5 mm;
+- **3 M2 × 4 countersunk screws**, which hold the board on the tray;
+- **4 M2 × 8 countersunk screws**, which close the back cover and cut their thread in the shell's pilot holes;
+- double-sided **foam tape** (about 22 × 14 mm) and two thin strips of tape;
+- the cord and its clasp.
+
+Assembly, from the front to the back: shell, board, tray, battery, speaker, back cover. The steps follow the
+video.
+
+1. If you use a microSD card, insert it first: its slot is closed off later.
+2. Lay the shell screen side down and drop the two buttons into their windows, pushed outward.
+3. Screw the board to the tray with the 3 M2 × 4 screws, gently, until the heads are flush.
+4. Lower the board into the shell while holding both buttons outward; line up the USB-C port and the tray's tab.
+5. Plug in the battery and lay it on the tray. Both sockets on the board take the same plug and may be swapped:
+   check the board's marking, plus and minus, before you connect it.
+6. Put the foam tape on the battery and the speaker on top, sounding side toward the back; plug it into the other
+   socket.
+7. Tape the speaker's ends with the two thin strips, clear of the sounding side.
+8. Put the back cover on, with both leads tucked in beside the speaker. If it doesn't sit flat, look for a trapped
+   wire.
+9. Drive the 4 M2 × 8 screws a little at a time, crosswise, until the heads are flush.
+10. Tie on the cord: in through one small hole and out of the one beside it, on each side, with a breakaway clasp.
+
+Have someone qualified check the battery wiring before you wear the pendant.
+
+#### Bayonet pendant
+
+The back cover locks with a turn of about 30° (bayonet), without screws; a cable tie holds the battery and the
+speaker.
 
 | Part | Size (mm) | Role |
 |---|---|---|
@@ -758,13 +820,10 @@ You also need:
 - **3 M2 × 4 countersunk screws** (head up to 3.8 mm across), which hold the tray on the board's 3 threaded
   standoffs;
 - a nylon **cable tie**, up to 4.6 mm wide, which holds the battery and the speaker against the back cover;
-- a **cord** up to 1.5 mm thick (waxed cord, rattail, thin lace).
+- the cord and its clasp.
 
-The cord: on each side of the buttons, two 2.6 × 2.1 mm holes, 4.8 mm apart, go through the wall, and a tunnel
-joins them behind it. The cord goes in through one hole, follows the tunnel and comes out of the next one; a
-knot holds it.
-
-Assembly, from the front to the back: shell, board, tray, battery, speaker, back cover.
+Assembly, from the front to the back: shell, board, tray, battery, speaker, back cover. Steps 1 to 5 of the video
+apply as well.
 
 1. Slide the two buttons into their windows from inside the shell.
 2. If you use a microSD card, insert it now: the tray covers the slot afterwards. Screw the tray under the board
@@ -776,26 +835,23 @@ Assembly, from the front to the back: shell, board, tray, battery, speaker, back
 6. Close: line the back cover's lugs up with the slot entries, push it in, then turn it about 30° until it
    clicks.
 
-Worn around the neck, the pendant has its buttons at the top and its USB-C port at the bottom: set
-*Settings › Display › Orientation* (in 90° steps) so that the interface stands upright.
-
-### Printing both cases
+### Printing the cases
 
 - **Material**: PETG. PLA is fine for a test print, but it softens around 55 °C (a car in the sun, for example).
-- **Orientation**: keep the one in the file: the shell on its front, the back cover on its back, the tray flat,
-  the buttons as laid out.
+- **Orientation**: keep the one in the file: the shell on its front, the back cover on its outer face, the tray
+  flat, the buttons as laid out.
 - **Supports**: none. The overhangs are short bridges: up to 10 mm on the square case (top of the button
-  windows; 7 mm for the USB-C opening), up to 2.5 mm on the pendant (cord holes, button windows, USB-C opening,
-  bayonet slots). Only the rounded front edge of the pendant overhangs over its first layers: it prints without
-  supports, slightly less crisp.
+  windows; 7 mm for the USB-C opening), up to 4 mm on the pendant with screws and 2.5 mm on the bayonet pendant
+  (cord holes, button windows, USB-C opening, grille, bayonet slots). Only the rounded front edge of the pendants
+  overhangs over its first layers: it prints without supports, slightly less crisp.
 - **Settings**: 0.2 mm layers, 3 perimeters, 20 to 30 % infill.
 - **Front**: it is printed against the build plate, which gives it its finish: smooth on a smooth plate, grained
   on a textured one.
-- **Pendant bayonet**: it leaves 0.2 mm of radial play. Print the shell and the back cover first and try the
-  closure empty: if it binds, sand the lugs slightly; if it is loose, lower the slicer's horizontal expansion
+- **Bayonet**: it leaves 0.2 mm of radial play. Print the shell and the back cover first and try the closure
+  empty: if it binds, sand the lugs slightly; if it is loose, lower the slicer's horizontal expansion
   compensation.
 
-Both cases give access to BOOT, so *Settings › System › BOOT button reachable* can stay on.
+All cases give access to BOOT, so *Settings › System › BOOT button reachable* can stay on.
 
 ---
 
@@ -873,9 +929,11 @@ HAL          CO5300, CST9217, QMI8658, AXP2101, ES8311/ES7210, PCF85063, TCA9554
   published at this time.
 - The Kūbelings (creatures, names, moves, trainers, music, sprites) are original works made for Kūbe.
 - The printable cases ([`case/kube-case-square-to-print.stl`](case/kube-case-square-to-print.stl), also published
-  as [`case/kube-case-to-print.stl`](case/kube-case-to-print.stl), and
-  [`case/kube-pendant-round-to-print.stl`](case/kube-pendant-round-to-print.stl)) are released under **CC BY 4.0**
-  (<https://creativecommons.org/licenses/by/4.0/>), © 2026 iyotee.
+  as [`case/kube-case-to-print.stl`](case/kube-case-to-print.stl);
+  [`case/kube-pendant-round-screws-to-print.stl`](case/kube-pendant-round-screws-to-print.stl);
+  [`case/kube-pendant-round-bayonet-to-print.stl`](case/kube-pendant-round-bayonet-to-print.stl), also published
+  as [`case/kube-pendant-round-to-print.stl`](case/kube-pendant-round-to-print.stl)) are released under
+  **CC BY 4.0** (<https://creativecommons.org/licenses/by/4.0/>), © 2026 iyotee.
 
 ### Capsule Radar: noncommercial use only
 
