@@ -353,7 +353,7 @@ pitch detection, level metering).
   <tr>
     <td align="center"><img src="docs/screenshots/kub_home.png" width="190" alt="Your Kūbeling"><br><sub>Your Kūbeling</sub></td>
     <td align="center"><img src="docs/screenshots/kub_night.png" width="190" alt="Asleep at night"><br><sub>Asleep at night</sub></td>
-    <td align="center"><img src="docs/screenshots/kub_legendary.png" width="190" alt="A legendary"><br><sub>A legendary</sub></td>
+    <td align="center"><img src="docs/screenshots/kub_legendary.png" width="190" alt="Coralord, legendary of the Reef"><br><sub>Coralord, legendary of the Reef</sub></td>
     <td align="center"><img src="docs/screenshots/kub_care.png" width="190" alt="Care"><br><sub>Care</sub></td>
   </tr>
   <tr>
