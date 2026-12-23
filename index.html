@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Installateur Kūbe OS</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- ESP Web Tools (Apache-2.0), version figée par numéro exact (tools/make_installer.py, LICENSES/THIRD_PARTY.md). -->
+  <script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
+  <script defer src="installer.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Kūbe OS</h1>
+    <p class="tagline" data-i18n="tagline">Installateur web pour la montre Kūbe</p>
+    <label class="lang">
+      <span data-i18n="lang_label">Langue</span>
+      <select id="lang">
+        <option value="fr">Français</option>
+        <option value="en">English</option>
+        <option value="id">Bahasa Indonesia</option>
+      </select>
+    </label>
+  </header>
+
+  <main>
+    <section class="card notice">
+      <h2 data-i18n="req_title">Avant de commencer</h2>
+      <ul>
+        <li data-i18n="req_board">Carte Waveshare ESP32-S3-Touch-AMOLED-1.75 à 16 Mo de flash uniquement (pas la 1.75C).</li>
+        <li data-i18n="req_browser">Navigateur Chrome ou Edge sur ordinateur (Web Serial).</li>
+        <li data-i18n="req_cable">Câble USB de données. En général la carte est reconnue telle quelle. Sinon : essaie un autre câble ou un autre port, ou rebranche-la en maintenant BOOT si ton boîtier y donne accès.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="firmware">
+      <h2><span class="step">1</span> <span data-i18n="fw_title">Firmware Kūbe OS</span></h2>
+      <p data-i18n="fw_text">Écrit le chargeur de démarrage, la table de partitions et le firmware.</p>
+      <p class="version"><span data-i18n="fw_version">Version</span> : <span id="fw-version">…</span></p>
+      <p class="note" id="nokey-note" data-i18n="nokey_note" hidden>Cette version n'a pas de clé de publication : la montre ne se met pas à jour toute seule sans fil et n'installe pas de packs. Pour la mettre à jour, reviens sur cette page et installe sans effacer.</p>
+      <p class="warning" data-i18n="fw_erase">Effacer l'appareil supprime les réglages et les Kūbelings : exporte d'abord la sauvegarde depuis le web compagnon de la montre. Pour une mise à jour, n'efface pas.</p>
+      <esp-web-install-button manifest="manifest_firmware.json">
+        <button slot="activate" class="primary" data-i18n="fw_button">Installer le firmware</button>
+        <span slot="unsupported" data-i18n="unsupported">Ce navigateur ne gère pas Web Serial : utilise Chrome ou Edge sur ordinateur.</span>
+        <span slot="not-allowed" data-i18n="not_allowed">Web Serial demande une page en HTTPS (ou localhost).</span>
+      </esp-web-install-button>
+    </section>
+
+    <section class="card" id="assets">
+      <h2><span class="step">2</span> <span data-i18n="assets_title">Assets et packs de jeux</span></h2>
+      <p data-i18n="assets_text">Écrit seulement assets.bin (polices, images, sons) dans la partition assets. Le firmware, les réglages et les Kūbelings ne sont pas touchés : n'efface pas l'appareil. Après une installation avec effacement, installe aussi les assets.</p>
+      <esp-web-install-button manifest="manifest_assets.json">
+        <button slot="activate" class="primary" data-i18n="assets_button">Installer les assets</button>
+        <span slot="unsupported" data-i18n="unsupported">Ce navigateur ne gère pas Web Serial : utilise Chrome ou Edge sur ordinateur.</span>
+        <span slot="not-allowed" data-i18n="not_allowed">Web Serial demande une page en HTTPS (ou localhost).</span>
+      </esp-web-install-button>
+    </section>
+
+    <section class="card" id="android">
+      <h2><span class="step">3</span> <span data-i18n="android_title">App Android Kūbe Compagnon</span></h2>
+      <p data-i18n="android_text">Pas de Play Store. Installe d'abord Kūbe Installeur sur ton téléphone Android : il télécharge Kūbe Compagnon, vérifie sa signature et l'installe, puis le tient à jour.</p>
+      <div class="android-qr">
+        <img src="installeur_qr.svg" width="160" height="160" alt="QR code : Kūbe Installeur">
+        <p class="note" data-i18n="android_qr">Scanne ce code avec ton téléphone pour télécharger Kūbe Installeur.</p>
+      </div>
+      <p id="android-status" class="status" hidden></p>
+      <ul id="android-links" class="packs"></ul>
+      <p class="note"><span data-i18n="android_cert">Certificat de signature (SHA-256)</span> : <code id="android-cert"></code></p>
+      <h3 data-i18n="android_steps_title">Sur le téléphone</h3>
+      <ol>
+        <li data-i18n="android_step1">Ouvre l'APK téléchargé. Android demande d'autoriser l'installation d'apps inconnues pour ton navigateur : autorise-la pour cette fois.</li>
+        <li data-i18n="android_step2">Lance Kūbe Installeur et touche Installer : il installe Kūbe Compagnon.</li>
+        <li data-i18n="android_step3">Dans Kūbe Compagnon, accorde les autorisations demandées : appareils à proximité (Bluetooth), notifications, accès aux notifications (pour les relayer sur la montre) et, si tu veux voir les appels sur la montre, téléphone et contacts.</li>
+      </ol>
+      <p class="note" data-i18n="android_min">Android 8.0 ou plus récent.</p>
+    </section>
+
+    <section class="card" id="packs">
+      <h2><span class="step">4</span> <span data-i18n="packs_title">Packs</span></h2>
+      <p data-i18n="packs_text">Régions de Kūbelings, mondes du jeu de plateforme, thèmes, sons… Télécharge un pack, puis installe-le sur la montre :</p>
+      <ol>
+        <li data-i18n="packs_step1">Copie le fichier .kpack dans le dossier kube/packs/ de la microSD (ou envoie-le avec le compagnon Android).</li>
+        <li data-i18n="packs_step2">Sur la montre : Magasin › Importer.</li>
+      </ol>
+      <p class="note" data-i18n="packs_signature">Cette page ne vérifie pas les packs : la montre vérifie la signature de chaque pack avant de l'installer.</p>
+      <p id="packs-status" class="status" data-i18n="packs_loading">Chargement de la liste…</p>
+      <ul id="packs-list" class="packs"></ul>
+    </section>
+
+    <!-- Remplie depuis site.json (tools/publish_pages.py) ; cachée sans lui (essai local de make_installer). -->
+    <section class="card" id="sums" hidden>
+      <h2 data-i18n="sums_title">Empreintes SHA-256</h2>
+      <p data-i18n="sums_text">Empreintes des fichiers écrits sur la carte, pour vérifier un téléchargement.</p>
+      <ul id="sums-list" class="sums"></ul>
+      <p class="note"><a href="SHA256SUMS" data-i18n="sums_file">Toutes les empreintes (SHA256SUMS)</a></p>
+    </section>
+
+    <section class="card" id="licences">
+      <h2 data-i18n="lic_title">Licences</h2>
+      <p class="warning" data-i18n="lic_noncommercial">Ce firmware inclut Capsule Radar, sous licence PolyForm Noncommercial 1.0.0 : usage non commercial seulement.</p>
+      <ul>
+        <li><a href="LICENSE.txt" data-i18n="lic_kube">Kūbe OS : licence MIT</a></li>
+        <li><a href="LICENSES/PolyForm-Noncommercial-CapsuleRadar.txt" data-i18n="lic_radar">Capsule Radar : PolyForm Noncommercial 1.0.0</a></li>
+        <li><a href="LICENSES/THIRD_PARTY.md" data-i18n="lic_third_party">Composants tiers et leurs licences</a></li>
+        <li><a href="NOTICE.txt" data-i18n="lic_notice">Mentions (NOTICE.txt)</a></li>
+        <li><a href="LICENSES/LGPL-2.1.txt" data-i18n="lic_lgpl">arduino-esp32 : LGPL-2.1</a></li>
+        <!-- Selon le choix fait pour la LGPL-2.1 (site.json « lgpl », docs/PUBLICATION.md) : kit d'objets ou offre écrite. -->
+        <li id="lgpl-objects" hidden><a id="lgpl-objects-link" href="NOTICE.txt" data-i18n="lic_lgpl_objects">Fichiers objets pour relier le firmware avec une version modifiée d'arduino-esp32</a></li>
+        <li id="lgpl-offer" hidden><a href="NOTICE.txt" data-i18n="lic_lgpl_offer">Offre écrite de fourniture du source d'arduino-esp32 (NOTICE.txt)</a></li>
+      </ul>
+      <!-- Mention exigée par la licence de Capsule Radar, reproduite telle quelle (contrôlée par tools/publish_pages.py). -->
+      <p class="note required-notice" lang="en">Required Notice: Copyright (c) 2026 Quique Tortosa (socquique) and the Capsule Radar contributors (https://github.com/socquique/capsule-radar)</p>
+    </section>
+  </main>
+
+  <footer>
+    <p data-i18n="licence">Kūbe OS : licence MIT. Capsule Radar : PolyForm Noncommercial, donc usage non commercial. ESP Web Tools : Apache-2.0.</p>
+  </footer>
+</body>
+</html>

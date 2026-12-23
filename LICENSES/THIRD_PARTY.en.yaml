@@ -1,0 +1,38 @@
+# English source of Settings › System › Licenses (tools/pack_assets.py, asset txt/licenses_en).
+# LICENSES/THIRD_PARTY.md stays the reference (in French). This file only translates Kūbe's own headings and remarks;
+# component names, versions, license names and license texts stay word for word.
+# headings: French section title (without "## ") → title shown. phrases: French fragment → translation, applied longest
+# first. tools/tests/test_pack_assets.py fails if a French word is left in the generated text: add the phrase here.
+headings:
+  "Dans le firmware": "In the firmware"
+  "Données": "Data"
+  "Capsule Radar et ses dépendances (phase 6)": "Capsule Radar and its dependencies"
+phrases:
+  "police « outline » de": "“outline” font from"
+  "sans nom réservé": "no Reserved Font Name"
+  "nom réservé « Press Start 2P » : police utilisée sans modification": "Reserved Font Name “Press Start 2P”: font used unmodified"
+  "dans ESP-IDF": "in ESP-IDF"
+  "aussi dans": "also in"
+  "(composant géré, dépendance d'arduino-esp32)": "(managed component, arduino-esp32 dependency)"
+  "(composant géré)": "(managed component)"
+  "avec Reed-Solomon (Mike Lubinets) et la FFT de Takuya Ooura": "with Reed-Solomon (Mike Lubinets) and Takuya Ooura's FFT"
+  "commit figé": "pinned commit"
+  "(étiquette": "(tag"
+  "licence relue à ce commit": "license checked at this commit"
+  "FFT d'Ooura : usage, copie, modification et distribution libres": "Ooura's FFT: free use, copying, modification and distribution"
+  " de https://": " from https://"
+  "dans LVGL": "in LVGL"
+  "licence libre de ChaN (usage, modification et redistribution libres)": "ChaN's free license (free use, modification and redistribution)"
+  "(texte dans": "(text in"
+  "LICENSE.txt de LVGL": "LICENSE.txt of LVGL"
+  "(attribution dans À propos)": "(attribution in About)"
+  "Base des fuseaux IANA (tz)": "IANA time zone database (tz)"
+  "(attribution obligatoire dans À propos et dans l'app Météo)": "(attribution required in About and in the Weather app)"
+  "domaine public": "public domain"
+  "(Quique Tortosa « socquique » et contributeurs)": "(Quique Tortosa “socquique” and contributors)"
+  "Required Notice incluse": "Required Notice included"
+  "avec tjpgd (ChaN)": "with tjpgd (ChaN)"
+  "FreeBSD (BSD-2-Clause) pour le code de Bodmer ; licence permissive de ChaN pour tjpgd (mention de copyright à garder)": "FreeBSD (BSD-2-Clause) for Bodmer's code; ChaN's permissive license for tjpgd (copyright notice to keep)"
+  "données météo": "weather data"
+  "base des villes": "city database"
+  "fuseaux horaires": "time zones"

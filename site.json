@@ -1,0 +1,298 @@
+{
+  "name": "Kūbe OS",
+  "version": "0.1.0",
+  "env": "kube-175-16mb-release",
+  "release_key": true,
+  "esp_web_tools": "10.5.2",
+  "lgpl": {
+    "objets": "lgpl/kube-os-0.1.0-relink.zip",
+    "offre": false
+  },
+  "files": [
+    {
+      "path": "LICENSE.txt",
+      "size": 1084,
+      "sha256": "58c76de597fabd13d0cf1386680ef1a69db2653b6590d887a31388ff67d9a75e"
+    },
+    {
+      "path": "LICENSES/BSD-3-Clause-opus.txt",
+      "size": 1989,
+      "sha256": "cbd8bd07329a234413710c02b19d22c0cf78fc451882593e817130779b5455e3"
+    },
+    {
+      "path": "LICENSES/LGPL-2.1.txt",
+      "size": 26419,
+      "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95"
+    },
+    {
+      "path": "LICENSES/MIT-Tabler-Icons.txt",
+      "size": 1094,
+      "sha256": "dbfa6cff2e8426878267c6719ff68dcd8bc3dadaffb2207f5c46ce939c4becd3"
+    },
+    {
+      "path": "LICENSES/MIT-pixelarticons.txt",
+      "size": 1093,
+      "sha256": "3c6cc71a89cf7026ee11dd82e288e631761f023186b24217579916c82db7e683"
+    },
+    {
+      "path": "LICENSES/OFL-Baloo2.txt",
+      "size": 4474,
+      "sha256": "06d05588a32c45004664c52d82622ab0bb411ba819180b418d2cfa84b6b3efd9"
+    },
+    {
+      "path": "LICENSES/OFL-CormorantGaramond.txt",
+      "size": 4480,
+      "sha256": "b2306305139223cbc000c2b9feffaa741687056066c227ba34de31c98eda0814"
+    },
+    {
+      "path": "LICENSES/OFL-Exo2.txt",
+      "size": 4479,
+      "sha256": "2dd9e0021eb22248531262dd58d95412d506f1c78c0628ecb89e42c95410cfcf"
+    },
+    {
+      "path": "LICENSES/OFL-Inter.txt",
+      "size": 4470,
+      "sha256": "f14f2b95a38f4f20cad4d27f7710593f37534c046641be0348da7c28365f4e39"
+    },
+    {
+      "path": "LICENSES/OFL-Manrope.txt",
+      "size": 4480,
+      "sha256": "4b8929f05a122b7abb9059501dc7dc4df86f8c97d5a1769d60d82cf2d2795dde"
+    },
+    {
+      "path": "LICENSES/OFL-Montserrat.txt",
+      "size": 4492,
+      "sha256": "41cbef8d8a37b9e58a3c613a8958014bfc58801569c40211dfb251f600c6d718"
+    },
+    {
+      "path": "LICENSES/OFL-Nunito.txt",
+      "size": 4478,
+      "sha256": "656f26016ddc144bc5f77951bc9c3dd4e3b4fc3dcf1c37ac1c4d6f7bf75e3cee"
+    },
+    {
+      "path": "LICENSES/OFL-Oxanium.txt",
+      "size": 4477,
+      "sha256": "520a09e6882633c90889fa75faf55ca93e6e62a5f98c7ffca3db832c1b3d4173"
+    },
+    {
+      "path": "LICENSES/OFL-PressStart2P.txt",
+      "size": 4505,
+      "sha256": "004fc993a3bdaaf0fd443cb58d7e5c2fd09fc3a93b23309d0005421f7b8b7123"
+    },
+    {
+      "path": "LICENSES/OFL-VT323.txt",
+      "size": 4460,
+      "sha256": "e9703da7abe97795a41be19905323706502723a1eec104608c24f858e352f9a8"
+    },
+    {
+      "path": "LICENSES/PolyForm-Noncommercial-CapsuleRadar.txt",
+      "size": 6223,
+      "sha256": "c0d84bf5f9c8a08d59e82ab7f4d0afc03cbcb624fba7cdbdde5f78816c926094"
+    },
+    {
+      "path": "LICENSES/THIRD_PARTY.en.yaml",
+      "size": 2676,
+      "sha256": "2d5bec7d5dd88727941e4652f604de7562ba4a3ef4cded144fa12c70c5313da2"
+    },
+    {
+      "path": "LICENSES/THIRD_PARTY.id.yaml",
+      "size": 2727,
+      "sha256": "62770f4d6cf8e2f5fd8d6399feaec280ebc38c0cca10b4c70eee934efef3efda"
+    },
+    {
+      "path": "LICENSES/THIRD_PARTY.md",
+      "size": 19647,
+      "sha256": "a2563522c096591dc077a89ba616489ce142b66e9e1885d4ce9d0dec99984a39"
+    },
+    {
+      "path": "LICENSES/ggwave.txt",
+      "size": 3249,
+      "sha256": "5573cbca125ef54059967afd18e2b87f0c5b4de71d5076a103d61e0065686c95"
+    },
+    {
+      "path": "LICENSES/minimp3.txt",
+      "size": 6673,
+      "sha256": "a9550e8930791fb49ce003b5090211fa272bc6f062a71639de9fa766bb061031"
+    },
+    {
+      "path": "NOTICE.txt",
+      "size": 2554,
+      "sha256": "2a6473317207ac65eff694ffc3557c5c40ae9a3d1275cda6638186983892ecce"
+    },
+    {
+      "path": "android.json",
+      "size": 1186,
+      "sha256": "273ad6391c507fba860034fa308d0d125767178664df433731702307df5d28dc"
+    },
+    {
+      "path": "assets/assets.bin",
+      "size": 3735824,
+      "sha256": "5962352b6a78b05118a2f9b40e01af77253ef57a56692ffb63e16e94b89efb86"
+    },
+    {
+      "path": "compagnon/app.js",
+      "size": 34234,
+      "sha256": "d531d53a969d5b92c77895ae24769bc916e38136d4e192357c12da9356ec1cc9"
+    },
+    {
+      "path": "compagnon/apple-touch-icon.png",
+      "size": 3070,
+      "sha256": "8a56d85725d61bab96bec8def8a462b96a2d6052dbb315521b5ba26b4114c4ba"
+    },
+    {
+      "path": "compagnon/config.json",
+      "size": 133,
+      "sha256": "a95e4916dd1dc7ffe08986233ecfb65466cc27988477855071cb52d20c8fe89f"
+    },
+    {
+      "path": "compagnon/icon-192.png",
+      "size": 3037,
+      "sha256": "4c250b18dfc092a82370a35c0f00df2bd727ed344c7e7d188561273f4257c641"
+    },
+    {
+      "path": "compagnon/icon-512.png",
+      "size": 9254,
+      "sha256": "37565642b185ed9780f8422cf7b2d338973002d98d5a2b39413bbbd6632a1409"
+    },
+    {
+      "path": "compagnon/icon.svg",
+      "size": 540,
+      "sha256": "31d20a4773de27088a80b8264085d7896e648c0a87ed7a69cd972406b705c1de"
+    },
+    {
+      "path": "compagnon/index.html",
+      "size": 1384,
+      "sha256": "45b6305763c8e5e15bb1756e794e3329c6a611f4ddfae1fff682c50f46173fe2"
+    },
+    {
+      "path": "compagnon/lib/ble.js",
+      "size": 7110,
+      "sha256": "cd529e273721317302d98a7e68518ffd1f321e88509857d7ee3ccab434f769ab"
+    },
+    {
+      "path": "compagnon/lib/crypto.js",
+      "size": 3167,
+      "sha256": "de18bb57da55596e12c15dbf49e1c13db7950d7d4af8bf049b38b665624025dd"
+    },
+    {
+      "path": "compagnon/lib/ed25519.js",
+      "size": 4306,
+      "sha256": "e1429996d1ea15e2084e6f087a034d855eef595f123f97fd96d961d8b233788d"
+    },
+    {
+      "path": "compagnon/lib/i18n.js",
+      "size": 38298,
+      "sha256": "2d55724c42eae080e65451343bde5bc515f4fa1dde1c29e914af49e0c45d152b"
+    },
+    {
+      "path": "compagnon/lib/pack_transfer.js",
+      "size": 8253,
+      "sha256": "2ae32c2cd549b6eae97916883c18042ff9c0d2ea6cd1b2e01b4f79b27ef0d113"
+    },
+    {
+      "path": "compagnon/lib/platform.js",
+      "size": 1928,
+      "sha256": "2c692b70edad75c1f0e68ff74de42b011644eff805e007cc8943152fc9097787"
+    },
+    {
+      "path": "compagnon/lib/protocol.js",
+      "size": 19662,
+      "sha256": "74b9c80c3c48b12d3bb01b7dcf1bd31e34eca207e07597dca3d13e91cb8ccd61"
+    },
+    {
+      "path": "compagnon/lib/session.js",
+      "size": 8110,
+      "sha256": "e2b84598eb6515413329d665a85e3b75ea86fafec2009dbddbc109ae6fd6ee9a"
+    },
+    {
+      "path": "compagnon/lib/store.js",
+      "size": 8494,
+      "sha256": "4c18eda00917a8ee91dbb2e8d688e01d8be85a492018e6345cfa88710dab0bca"
+    },
+    {
+      "path": "compagnon/lib/themes.js",
+      "size": 9780,
+      "sha256": "32f8c6d22b1e5085c67fa30ad88b0e73e278e26a89ba669b010baeeff5932be1"
+    },
+    {
+      "path": "compagnon/lib/weather.js",
+      "size": 3242,
+      "sha256": "288b48c470c1c211a009f74782735eb871a0e8cad0a3da8ebbcf831bc07ba9b9"
+    },
+    {
+      "path": "compagnon/manifest.webmanifest",
+      "size": 631,
+      "sha256": "68fc9294db113cd9ac5a3eb85a9226d8f7dd741c95705ce3fbb3d5595f3fd41b"
+    },
+    {
+      "path": "compagnon/style.css",
+      "size": 12371,
+      "sha256": "82a1afdc14775ac4af1a5f23edfae399947b392409809a2eb8ee265e90992b91"
+    },
+    {
+      "path": "compagnon/sw.js",
+      "size": 1909,
+      "sha256": "5d901885f5f77050ce1acd10d25c8b4fc400ec32766c86803c6ad01cfe029194"
+    },
+    {
+      "path": "firmware/boot_app0.bin",
+      "size": 8192,
+      "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+    },
+    {
+      "path": "firmware/bootloader.bin",
+      "size": 20000,
+      "sha256": "f3a3b23b66f05a3ed40028db71203beb9aab9d85d72ba9190fd241b888af64ba"
+    },
+    {
+      "path": "firmware/firmware.bin",
+      "size": 4572320,
+      "sha256": "474f247d1af5ca0515dd768ae52f62d8140da06cc3500c867c37d28884fedcc2"
+    },
+    {
+      "path": "firmware/partitions.bin",
+      "size": 3072,
+      "sha256": "56f2cd3e660906430546c57d098b8558891a2bac624d6e5f0ff27e4ff0783fee"
+    },
+    {
+      "path": "i18n.json",
+      "size": 14054,
+      "sha256": "dd0d99c4cc77e501f0c81202ab06e1c98ecd49c636e17ea58b5f252c1848c626"
+    },
+    {
+      "path": "index.html",
+      "size": 8719,
+      "sha256": "f4b825d2a0b7120a6bf2c911586713df633a4a95a2a61ea21e141622a2652238"
+    },
+    {
+      "path": "installer.js",
+      "size": 9728,
+      "sha256": "9c8953ac565423781d4770d139c8f882ec69c6f16d812d82db020afcd80cfea2"
+    },
+    {
+      "path": "installeur_qr.svg",
+      "size": 4463,
+      "sha256": "606d22d6704362d67b47e78409d9e8c148ce659f44c0d94272309c08d1746d00"
+    },
+    {
+      "path": "lgpl/kube-os-0.1.0-relink.zip",
+      "size": 7130612,
+      "sha256": "905b0dc5aae22433ff54a50f8456baa2ae0dbd3dd380367e37a3d6998362171f"
+    },
+    {
+      "path": "manifest_assets.json",
+      "size": 308,
+      "sha256": "614b660eaadf8ee2a0ee6d3f38ddb81d58056d0599fe97c71ddc9971d0559dbb"
+    },
+    {
+      "path": "manifest_firmware.json",
+      "size": 570,
+      "sha256": "a6d5d8e614010d2410aa9e53e11a03e31366e0943b8e7256ad23068f48e8362c"
+    },
+    {
+      "path": "style.css",
+      "size": 3371,
+      "sha256": "3c8eb4696e9007015cfb7e14ae84d22efe8a8112a3e24956e3f066d9dfadbbf6"
+    }
+  ]
+}

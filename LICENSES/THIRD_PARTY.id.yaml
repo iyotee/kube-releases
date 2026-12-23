@@ -1,0 +1,38 @@
+# Sumber bahasa Indonesia untuk Pengaturan › Sistem › Lisensi (tools/pack_assets.py, aset txt/licenses_id).
+# LICENSES/THIRD_PARTY.md tetap menjadi acuan (berbahasa Prancis). Berkas ini hanya menerjemahkan judul dan catatan
+# Kūbe sendiri; nama komponen, versi, nama lisensi, dan teks lisensi tetap kata demi kata.
+# headings: judul bagian Prancis (tanpa "## ") → judul yang ditampilkan. phrases: potongan Prancis → terjemahan, yang
+# terpanjang dulu. tools/tests/test_pack_assets.py gagal jika masih ada kata Prancis: tambahkan frasanya di sini.
+headings:
+  "Dans le firmware": "Di dalam firmware"
+  "Données": "Data"
+  "Capsule Radar et ses dépendances (phase 6)": "Capsule Radar dan dependensinya"
+phrases:
+  "police « outline » de": "fon “outline” dari"
+  "sans nom réservé": "tanpa Reserved Font Name"
+  "nom réservé « Press Start 2P » : police utilisée sans modification": "Reserved Font Name “Press Start 2P”: fon dipakai tanpa perubahan"
+  "dans ESP-IDF": "di ESP-IDF"
+  "aussi dans": "juga di"
+  "(composant géré, dépendance d'arduino-esp32)": "(komponen terkelola, dependensi arduino-esp32)"
+  "(composant géré)": "(komponen terkelola)"
+  "avec Reed-Solomon (Mike Lubinets) et la FFT de Takuya Ooura": "dengan Reed-Solomon (Mike Lubinets) dan FFT Takuya Ooura"
+  "commit figé": "commit terkunci"
+  "(étiquette": "(tag"
+  "licence relue à ce commit": "lisensi diperiksa pada commit ini"
+  "FFT d'Ooura : usage, copie, modification et distribution libres": "FFT Ooura: bebas dipakai, disalin, diubah, dan didistribusikan"
+  " de https://": " dari https://"
+  "dans LVGL": "di LVGL"
+  "licence libre de ChaN (usage, modification et redistribution libres)": "lisensi bebas ChaN (bebas dipakai, diubah, dan didistribusikan ulang)"
+  "(texte dans": "(teks di"
+  "LICENSE.txt de LVGL": "LICENSE.txt milik LVGL"
+  "(attribution dans À propos)": "(atribusi di Tentang)"
+  "Base des fuseaux IANA (tz)": "Basis data zona waktu IANA (tz)"
+  "(attribution obligatoire dans À propos et dans l'app Météo)": "(atribusi wajib di Tentang dan di aplikasi Cuaca)"
+  "domaine public": "domain publik"
+  "(Quique Tortosa « socquique » et contributeurs)": "(Quique Tortosa “socquique” dan kontributor)"
+  "Required Notice incluse": "termasuk Required Notice"
+  "avec tjpgd (ChaN)": "dengan tjpgd (ChaN)"
+  "FreeBSD (BSD-2-Clause) pour le code de Bodmer ; licence permissive de ChaN pour tjpgd (mention de copyright à garder)": "FreeBSD (BSD-2-Clause) untuk kode Bodmer; lisensi permisif ChaN untuk tjpgd (pemberitahuan hak cipta wajib disimpan)"
+  "données météo": "data cuaca"
+  "base des villes": "basis data kota"
+  "fuseaux horaires": "zona waktu"

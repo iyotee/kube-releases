@@ -1,0 +1,17 @@
+{
+  "name": "Kūbe OS — assets",
+  "version": "0.1.0",
+  "new_install_prompt_erase": false,
+  "new_install_improv_wait_time": 0,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "assets/assets.bin",
+          "offset": 10616832
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "version_name": "0.2.1",
+  "min_sdk": 26,
+  "release_url": "https://github.com/iyotee/kube-releases/releases/tag/compagnon-v0.2.1",
+  "cert_sha256": "46f740691db1000ef560e9404a019ff895772b235bdad09dfc452f69433c20d7",
+  "installeur": {
+    "url": "https://github.com/iyotee/kube-releases/releases/download/compagnon-v0.2.1/kube-installeur-0.2.1.apk",
+    "sha256": "0edf292bff6b3da16d2c5843d53faf5858a01d23fe1797f99e645565cbbb73ea",
+    "size": 807547,
+    "version_name": "0.2.1"
+  },
+  "compagnon": {
+    "url": "https://github.com/iyotee/kube-releases/releases/download/compagnon-v0.2.1/kube-compagnon-0.2.1.apk",
+    "sha256": "17e777cb2ea0906b32e7776cf3bc2fdf55662fdc9ea17a280b21e0d2a98ddc4c",
+    "size": 967906,
+    "version_name": "0.2.1"
+  },
+  "notes": {
+    "fr": "Textes de l'installateur lisibles (blanc cassé au lieu de noir) ; lecture de la signature plus robuste selon les versions d'Android.",
+    "en": "Installer text is readable again (off-white instead of black); more robust signature reading across Android versions.",
+    "id": "Teks penginstal kembali terbaca (putih pudar, bukan hitam); pembacaan tanda tangan lebih andal di berbagai versi Android."
+  }
+}
