@@ -160,8 +160,9 @@ const APP_CATEGORIES = {
   tools: 'appcat_tools', connected: 'appcat_connected', system: 'appcat_system',
 };
 
+// Trait d'union insécable dans « Wi-Fi » : le nom ne se coupe pas en « Wi- / Fi » sous sa pastille.
 function appName(app) {
-  return pick(app && app.name) || String((app && app.id) || '');
+  return (pick(app && app.name) || String((app && app.id) || '')).replace(/Wi-Fi/g, 'Wi\u2011Fi');
 }
 
 // Catalogue des apps du lanceur, par catégorie, dans la langue de la page. Pastilles aux couleurs du thème
@@ -185,6 +186,7 @@ function renderApps() {
   }
   const loc = lang === 'id' ? 'id-ID' : lang === 'en' ? 'en-GB' : 'fr-FR';
   const color = /^#[0-9a-f]{6}$/;
+  if (Number.isInteger(appsCatalog.columns) && appsCatalog.columns > 0) root.style.setProperty('--cols', appsCatalog.columns);
   for (const cat of Array.isArray(appsCatalog.categories) ? appsCatalog.categories : []) {
     const apps = Array.isArray(cat.apps) ? cat.apps.slice() : [];
     if (apps.length === 0 || !Object.prototype.hasOwnProperty.call(APP_CATEGORIES, cat.id)) continue;
@@ -192,6 +194,11 @@ function renderApps() {
     apps.sort((a, b) => (a.id !== 'kubelings') - (b.id !== 'kubelings') ||
       appName(a).localeCompare(appName(b), loc, { sensitivity: 'base' }));
     const block = el('div', 'cat');
+    block.dataset.cat = cat.id;
+    // Grand écran : la catégorie occupe `span` colonnes de la grille commune (tools/installer_art.py, CATALOG_SPANS).
+    const cols = Number.isInteger(appsCatalog.columns) ? appsCatalog.columns : 0;
+    if (Number.isInteger(cat.span) && cat.span >= 1 && cat.span <= cols) block.style.setProperty('--span', cat.span);
+    if (color.test(String(cat.color || ''))) block.style.setProperty('--cat-color', cat.color);
     const title = el('h3', 'cat-title', t(APP_CATEGORIES[cat.id]) || cat.id);
     title.appendChild(el('span', 'cat-count', String(apps.length)));
     block.appendChild(title);

@@ -126,8 +126,8 @@
     },
     {
       "path": "art/apps.json",
-      "size": 9011,
-      "sha256": "1a0cab76afc1f0b96a3ac185869ffe4e2bc8f1b41ef10a3393dc1251d21f5da0"
+      "size": 9215,
+      "sha256": "906432a559779c3bfb8082e1f0ff81137de32fc02af949dae9aee0464ec97cc7"
     },
     {
       "path": "art/case/pendant_bayonet_en.webp",
@@ -166,8 +166,13 @@
     },
     {
       "path": "art/fonts/icons.woff",
-      "size": 11452,
-      "sha256": "ef9c3b7506776ee1e15dd173208ca29f3fd5ffbd92232f1d8eafc20e1e8f8740"
+      "size": 14088,
+      "sha256": "93a74225bc747be7c59500eea823eff349f1a955537292365915b6bcd64bceb1"
+    },
+    {
+      "path": "art/fonts/kube-bold.woff2",
+      "size": 12736,
+      "sha256": "5069b46b6ac298b2a2e0024efead48e81377093bf6f78c5c8fde29bfd4b6a3e4"
     },
     {
       "path": "art/fonts/manrope.woff",
@@ -336,13 +341,13 @@
     },
     {
       "path": "art/shot/apps_en.webp",
-      "size": 8712,
-      "sha256": "851a0818fdc44994e8554616a17f8bb0785ee4791f6f677b1d3cdae1878188a2"
+      "size": 9232,
+      "sha256": "dd7cd3273021023afa7f03684c8568de54fdd1888ac8091401bcb58576bed98a"
     },
     {
       "path": "art/shot/apps_fr.webp",
-      "size": 7400,
-      "sha256": "af24104346caa236669796b7f4d4d9f239f0de7aa1cf043d23fa60cfd56db595"
+      "size": 9148,
+      "sha256": "60525a1b0a119fd70dbc0f8f2fe21c534eb4ae4a5c7b6c3b6192bd71fbd5d59c"
     },
     {
       "path": "art/shot/hero_en.webp",
@@ -616,18 +621,18 @@
     },
     {
       "path": "i18n.json",
-      "size": 44675,
-      "sha256": "f5b584c254b058a75d77d18cda20b35bddfc5c18f6246f56a78f3a51130f5e54"
+      "size": 44975,
+      "sha256": "41d045171c6e6e3a422d8234cc3125f9e6176b8801dc07dbda6f36dab6b85a36"
     },
     {
       "path": "index.html",
-      "size": 42624,
-      "sha256": "335cc4048e04aa70b7ffd6c4becd6560745fe2a16cf582a6703a2195a52345ad"
+      "size": 42766,
+      "sha256": "082f0d087cb66b3517776b72035a282c72e0f0daac8c32d39b52963ecc3331ad"
     },
     {
       "path": "installer.js",
-      "size": 16751,
-      "sha256": "528be3d2e742ab9d371c3f47251cf0816ca0c62558af89152d50f989d97c0922"
+      "size": 17467,
+      "sha256": "343d7a608882e262e06f7c265ff87ddd6c7df0a79c0b3df73d87acaa44da511b"
     },
     {
       "path": "installeur_qr.svg",
@@ -651,8 +656,8 @@
     },
     {
       "path": "style.css",
-      "size": 54341,
-      "sha256": "6de0066552a004cec95b29316940b1e4b1e582292cb264499dbc4023758671ed"
+      "size": 55958,
+      "sha256": "0857f74a2d34867dd0647b85707c32caee7827cc9ef0bceb4b6019e51c467feb"
     }
   ]
 }

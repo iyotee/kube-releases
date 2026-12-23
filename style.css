@@ -15,6 +15,14 @@
   font-weight: 300 800;
   font-display: swap;
 }
+/* Police de la marque Kūbe (tous droits réservés), sous-ensemble WOFF2 : le grand titre et les titres de section
+   seulement (h1, h2). Bulles, pastilles, noms, libellés, boutons et paragraphes gardent Baloo 2 ou Manrope. */
+@font-face {
+  font-family: "Kube Bold";
+  src: url("art/fonts/kube-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
 /* Pictogrammes des apps : sous-ensemble de Tabler Icons (MIT), les mêmes que le lanceur de la montre. */
 @font-face {
   font-family: "Kube Icons";
@@ -23,6 +31,7 @@
 }
 
 :root {
+  --f-brand: "Kube Bold", "Baloo 2", "Nunito", ui-rounded, "Segoe UI", system-ui, sans-serif;
   --f-display: "Baloo 2", "Nunito", ui-rounded, "Segoe UI", system-ui, sans-serif;
   --f-body: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
   --f-mono: ui-monospace, "Cascadia Mono", Consolas, "SFMono-Regular", Menlo, monospace;
@@ -275,7 +284,7 @@ code { font-family: var(--f-mono); font-size: 0.86em; }
 .hero-logo { display: block; width: clamp(180px, 22vw, 300px); height: auto; margin: 0 0 26px; }
 
 h1 {
-  font-family: var(--f-display);
+  font-family: var(--f-brand);
   font-weight: 700;
   font-size: clamp(3rem, 6.8vw, 6rem);
   line-height: 0.95;
@@ -624,7 +633,7 @@ h1 {
 
 .section-head { text-align: center; max-width: 780px; margin: 0 auto 46px; }
 h2 {
-  font-family: var(--f-display);
+  font-family: var(--f-brand);
   font-weight: 700;
   font-size: clamp(2.1rem, 4.3vw, 3.35rem);
   line-height: 1.04;
@@ -699,20 +708,26 @@ h3 { font-family: var(--f-display); font-weight: 700; text-wrap: balance; }
   position: relative;
   z-index: 2;
 }
-.node .kub { --k: 120px; margin-bottom: -26px; position: relative; z-index: 2; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.55)); }
+/* Le Kūbeling se pose sur le haut de la pastille (pieds sur l'anneau), sans couvrir le chiffre, centré dans le
+   cercle : contrôle par tools/installer_align.py. */
+.node .kub { --k: 120px; margin-bottom: -12px; position: relative; z-index: 2; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.55)); }
 .node-num {
   width: 78px;
   height: 78px;
   display: grid;
   place-items: center;
   border-radius: 50%;
-  padding-top: 22px;
+  /* Chiffres de Baloo 2 centrés à l'encre : la boîte em les place 0,054 em trop haut. */
+  padding-top: 0.11em;
   font: 700 2.1rem/1 var(--f-display);
   color: #1a0f2e;
   background: var(--el);
   border: 5px solid #0f0c26;
   box-shadow: 0 0 0 4px var(--el);
 }
+
+/* Le « 1 » de Baloo 2 a son encre à gauche de sa chasse (fût et drapeau) : recentré de 0,03 em. */
+.node-num-1 { text-indent: 0.06em; }
 
 .card {
   position: relative;
@@ -1090,25 +1105,36 @@ esp-web-install-button:not(:defined) [slot="not-allowed"] { display: none; }
 .app-shots .mini-watch { display: block; max-width: 132px; padding: 5px; }
 .app-shots figcaption { color: var(--muted); font-size: 0.88rem; text-align: center; line-height: 1.25; }
 
-.catalog { display: grid; gap: 0; }
-.cat {
+/* Grand écran : une grille commune de --cols colonnes égales (11) ; chaque catégorie en prend --span et range ses apps
+   en lignes pleines, sans case vide (tools/installer_art.py, CATALOG_SPANS). Plus étroit : une catégorie par rangée. */
+.catalog {
+  --gap-x: 10px;
   display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
-  gap: 24px;
-  padding: 22px 0;
-  border-top: 1px solid var(--line);
+  grid-template-columns: repeat(var(--cols, 11), minmax(0, 1fr));
+  gap: 34px var(--gap-x);
 }
-.cat-title { margin: 6px 0 0; font-size: 1.35rem; line-height: 1.15; }
-.cat-count { display: block; margin-top: 2px; color: var(--dim); font: 600 0.9rem/1.3 var(--f-body); }
+.cat { grid-column: span var(--span, 11); min-width: 0; }
+.cat-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--cat-color, var(--line-2));
+  font-size: 1.14rem;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.cat-count { color: var(--dim); font: 600 0.86rem/1 var(--f-body); }
 .cat-apps {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-  gap: 18px 10px;
+  grid-template-columns: repeat(var(--span, 11), minmax(0, 1fr));
+  gap: 18px var(--gap-x);
 }
-.app { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.app { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; text-align: center; }
 .app-ico {
   width: 56px;
   height: 56px;
@@ -1118,7 +1144,16 @@ esp-web-install-button:not(:defined) [slot="not-allowed"] { display: none; }
   font: 400 28px/1 "Kube Icons";
   speak: never;
 }
-.app-name { font-size: 0.86rem; line-height: 1.2; color: var(--text); overflow-wrap: break-word; -webkit-hyphens: auto; hyphens: auto; }
+/* Deux lignes réservées : toutes les cases d'une rangée ont la même hauteur, les pastilles restent alignées. */
+.app-name {
+  min-height: 2.4em;
+  font-size: 0.82rem;
+  line-height: 1.2;
+  color: var(--text);
+  overflow-wrap: break-word;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
 
 /* --- Jeux, thèmes, radar, Magasin -------------------------------------------------------------------------------- */
 
@@ -1365,6 +1400,13 @@ esp-web-install-button:not(:defined) [slot="not-allowed"] { display: none; }
 
 /* --- Écrans plus étroits ----------------------------------------------------------------------------------------- */
 
+/* Moins de 11 colonnes de 88 px : une catégorie par rangée, pastilles en grille libre. */
+@media (max-width: 1099px) {
+  .catalog { grid-template-columns: minmax(0, 1fr); }
+  .cat { grid-column: auto; }
+  .cat-apps { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); }
+}
+
 @media (max-width: 1080px) {
   .acts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .act { display: grid; grid-template-columns: 132px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 18px; row-gap: 6px; align-items: start; }
@@ -1388,9 +1430,9 @@ esp-web-install-button:not(:defined) [slot="not-allowed"] { display: none; }
   .level, .level.flip, .level.forge { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .level > .node, .level > .card, .level > .illus,
   .level.flip > .card, .level.flip > .illus, .level.forge > .install-assets { grid-column: 1; grid-row: auto; }
-  .node { justify-self: start; flex-direction: row; align-items: flex-end; gap: 0; margin-left: 6px; }
+  .node { justify-self: start; flex-direction: row; align-items: flex-end; gap: 0; margin-left: 12px; }
   .node .kub { --k: 96px; margin: 0 -10px 0 0; order: 2; }
-  .node-num { width: 68px; height: 68px; padding-top: 0; font-size: 2.3rem; }
+  .node-num { width: 68px; height: 68px; font-size: 2.3rem; }
   .illus { padding-left: 10px; }
   .illus-note { text-align: left; padding-left: 70px; }
   .companion-grid { grid-template-columns: minmax(0, 1fr); gap: 80px; }
@@ -1402,9 +1444,6 @@ esp-web-install-button:not(:defined) [slot="not-allowed"] { display: none; }
   .model { display: grid; grid-template-columns: 150px minmax(0, 1fr); column-gap: 18px; row-gap: 6px; align-items: start; }
   .model img { grid-row: span 4; max-width: none; margin: 0; }
   .model .btn { margin-top: 4px; justify-self: start; }
-  .cat { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .cat-title { margin: 0; }
-  .cat-count { display: inline; margin: 0 0 0 8px; }
   .packs-head { grid-template-columns: minmax(0, 1fr); }
   .crate { display: none; }
   /* Texte du héros en pleine largeur : le ciel (étoiles, pétales) reste derrière la montre, sous le texte. */
@@ -1433,9 +1472,10 @@ esp-web-install-button:not(:defined) [slot="not-allowed"] { display: none; }
   .mini-watch.launcher { justify-self: center; width: 180px; }
   .app-shots { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; margin: 0 -18px 36px; padding: 0 18px 8px; }
   .app-shots li { flex: 0 0 118px; scroll-snap-align: start; }
-  .cat-apps { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 16px 6px; }
+  .catalog { --gap-x: 6px; row-gap: 28px; }
+  .cat-apps { grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); row-gap: 14px; }
   .app-ico { width: 50px; height: 50px; font-size: 25px; }
-  .app-name { font-size: 0.8rem; }
+  .app-name { font-size: 0.78rem; }
   .model { display: flex; padding: 16px 18px 18px; }
   .model img { max-width: 240px; margin-bottom: 6px; }
   .kub-guest { --k: 84px; right: -20px; }

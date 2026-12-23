@@ -196,6 +196,7 @@
     "lic_fonts": "Polices de cette page, SIL OFL 1.1 :",
     "lic_case": "Boîtiers imprimables : CC BY 4.0",
     "lic_icons": "Icônes des apps : Tabler Icons, licence MIT",
+    "lic_brand_font": "Police des titres : police de la marque Kūbe, tous droits réservés, © 2026 iyotee",
     "licence": "Kūbe OS : licence MIT. Capsule Radar : PolyForm Noncommercial, donc usage non commercial. ESP Web Tools : Apache-2.0.",
     "footer_sleep": "Chut… les Kūbelings dorment.",
     "footer_top": "Haut de page"
@@ -397,6 +398,7 @@
     "lic_fonts": "Fonts of this page, SIL OFL 1.1:",
     "lic_case": "Printable cases: CC BY 4.0",
     "lic_icons": "App icons: Tabler Icons, MIT licence",
+    "lic_brand_font": "Heading font: the Kūbe brand font, all rights reserved, © 2026 iyotee",
     "licence": "Kūbe OS: MIT licence. Capsule Radar: PolyForm Noncommercial, so non-commercial use only. ESP Web Tools: Apache-2.0.",
     "footer_sleep": "Shh… the Kūbelings are asleep.",
     "footer_top": "Back to top"
@@ -598,6 +600,7 @@
     "lic_fonts": "Font halaman ini, SIL OFL 1.1:",
     "lic_case": "Casing cetak: CC BY 4.0",
     "lic_icons": "Ikon aplikasi: Tabler Icons, lisensi MIT",
+    "lic_brand_font": "Fon judul: fon merek Kūbe, hak cipta dilindungi, © 2026 iyotee",
     "licence": "Kūbe OS: lisensi MIT. Capsule Radar: PolyForm Noncommercial, jadi hanya untuk penggunaan non-komersial. ESP Web Tools: Apache-2.0.",
     "footer_sleep": "Sst… para Kūbeling sedang tidur.",
     "footer_top": "Kembali ke atas"
