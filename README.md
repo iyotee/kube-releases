@@ -703,7 +703,9 @@ display.
 
 **Download: [`case/kube-case-to-print.stl`](case/kube-case-to-print.stl)** (binary STL in millimetres, 0.6 MB;
 direct link: <https://raw.githubusercontent.com/iyotee/kube-releases/main/case/kube-case-to-print.stl>). The file
-holds the 5 parts, already laid out in their printing orientation.
+holds the 5 parts, already laid out in their printing orientation. It is released under the
+**[Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/)** licence (CC BY 4.0): print it,
+remix it and share it, also commercially, as long as you credit Kūbe.
 
 | Part | Size (mm) | Role |
 |---|---|---|
@@ -818,6 +820,8 @@ HAL          CO5300, CST9217, QMI8658, AXP2101, ES8311/ES7210, PCF85063, TCA9554
 - The code of Kūbe OS is released under the **MIT License** (Copyright (c) 2026 iyotee). Its source code is not
   published at this time.
 - The Kūbelings (creatures, names, moves, trainers, music, sprites) are original works made for Kūbe.
+- The printable case ([`case/kube-case-to-print.stl`](case/kube-case-to-print.stl)) is released under
+  **CC BY 4.0** (<https://creativecommons.org/licenses/by/4.0/>), © 2026 iyotee.
 
 ### Capsule Radar: noncommercial use only
 
