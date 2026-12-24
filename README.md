@@ -10,13 +10,15 @@
 
 <p align="center">
   <a href="https://iyotee.github.io/kube-releases/"><b>Web installer</b></a> ·
-  <a href="https://github.com/iyotee/kube-releases/releases/tag/compagnon-v0.2.1"><b>Android companion</b></a> ·
+  <a href="https://github.com/iyotee/kube-releases/releases/tag/v1.0.0"><b>Release 1.0.0</b></a> ·
+  <a href="https://github.com/iyotee/kube-releases/releases/tag/compagnon-v1.0.0"><b>Android companion</b></a> ·
   <a href="https://iyotee.github.io/kube-releases/compagnon/"><b>Web companion (Bluetooth)</b></a> ·
   <a href="#printable-case"><b>Printable cases</b></a>
 </p>
 
 <p align="center">
   <a href="#overview">Overview</a> ·
+  <a href="#kūbe-ai">Kūbe AI</a> ·
   <a href="#themes-and-watch-faces">Themes</a> ·
   <a href="#system-ui-and-navigation">Navigation</a> ·
   <a href="#apps">Apps</a> ·
@@ -74,6 +76,58 @@ It is designed like a real watch or phone OS:
 
 Every screenshot below is rendered by Kūbe's PC simulator in English, at the real 466×466 resolution. The
 device's default language is French.
+
+---
+
+## Kūbe AI
+
+**Kūbe AI** is a voice assistant played by one of the three starter Kūbelings: Splubby (Tide), Mossbit (Sap) or
+Smoldi (Ember), each with its own voice and character. Hold the big button (or BOOT), speak, let go: the Kūbeling
+listens, thinks, then answers out loud, with subtitles and its mouth following its voice.
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/kube_ai_choose.png" width="190" alt="Kūbe AI: pick a companion"><br><sub>Pick a companion</sub></td>
+    <td align="center"><img src="docs/screenshots/kube_ai_listening.png" width="190" alt="Kūbe AI listening"><br><sub>It listens</sub></td>
+    <td align="center"><img src="docs/screenshots/kube_ai_talking.png" width="190" alt="Kūbe AI answering"><br><sub>It answers, with subtitles</sub></td>
+    <td align="center"><img src="docs/screenshots/kube_ai_consent.png" width="190" alt="Consent before the cloud"><br><sub>Consent before the cloud</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/kube_ai_activation.png" width="190" alt="xiaozhi.me activation code"><br><sub>Activation on xiaozhi.me</sub></td>
+    <td align="center"><img src="docs/screenshots/translator.png" width="190" alt="Pocket translator"><br><sub>Pocket translator</sub></td>
+    <td align="center"><img src="docs/screenshots/voice_notes.png" width="190" alt="Voice notes"><br><sub>Voice notes</sub></td>
+    <td align="center"><img src="docs/screenshots/kube_ai_store.png" width="190" alt="Install from the Store"><br><sub>Install from the Store</sub></td>
+  </tr>
+</table>
+
+- **It acts on the watch** (MCP tools): time and date, battery, known weather, your Kūbeling's state, timer,
+  volume and brightness.
+- **Conversation mode**, if you want it: after each answer, it listens again by itself, no need to press again.
+- **Pocket translator**: a sentence said in one language is read back in the other (10 languages to pair).
+  **Voice notes**: dictate, and the transcript becomes a note.
+- **Install**: Kūbe AI, the Translator and Voice notes come as one free pack, **`apps.kube_ai`**, installed
+  from the **Store** on the watch
+  ([`pack-apps.kube_ai-v1.0.0`](https://github.com/iyotee/kube-releases/releases/tag/pack-apps.kube_ai-v1.0.0)).
+  The pack needs **Kūbe OS 1.0.0** or later; an older badge shows *Kūbe OS too old* until it is updated. Without
+  the pack, the three apps offer to open the Store. The code ships in the firmware; the pack only turns the apps
+  on.
+- **Two servers**, chosen in the app's settings (XiaoZhi protocol):
+
+  | | The free **xiaozhi.me** cloud (default) | **Your own PC** ([`server/kube-ai/`](server/kube-ai/README.en.md)) |
+  |---|---|---|
+  | Setup | none | Docker: 4 XiaoZhi servers, Whisper, a local language model |
+  | What leaves your home | your voice and the conversation text, to a server located in China | only the text of the replies, to the free EdgeTTS voice service |
+  | Before the first session | the watch asks for your consent; without it, nothing is sent | nothing |
+  | Activation | each companion you use is linked once on xiaozhi.me with the 6-digit code shown, when needed (never four codes at once) | none |
+
+- **Errors explained on screen**: no Wi-Fi, server unreachable, PC address to set, no answer, consent refused,
+  server alert. The session reconnects by itself after a drop.
+- **Memory**: the audio buffers (PSRAM) are given back when the app closes; Bluetooth pauses during a session to
+  leave internal RAM to Wi-Fi.
+- **Tested without the Internet**: a local fake XiaoZhi server speaks the whole protocol (hello, listening,
+  transcript, synthetic Opus voice reply, interruption, MCP tools, activation). It drives the Python tests, the PC
+  simulator (session, microphone, reply, interruption, reconnection, companions, Translator, Voice notes, errors,
+  activation) and the acceptance run on the board over local Wi-Fi.
 
 ---
 
@@ -217,6 +271,17 @@ Swipe left or right from home to reach the tiles.
     <td align="center"><img src="docs/screenshots/settings_battery.png" width="190" alt="Battery"><br><sub>Battery</sub></td>
   </tr>
 </table>
+
+**Getting started.** A new watch opens a short guided setup: language, a Kūbeling saying hello, whether the BOOT
+button is reachable, gestures, how you wear it (badge, pendant or wrist), theme with a preview, Wi-Fi (network list
+and password, or the Kube-Setup QR code), city and time, phone, and finally the egg of your first Kūbeling. Every
+step can be skipped except the language; *Settings › System › See getting started again* runs it again without erasing
+anything.
+
+**Factory reset.** *Settings › System* returns the watch to a new state: Kūbelings, game records, steps, alarms,
+notes, internal files, Wi-Fi networks, phones, PIN code, Store packs and settings. Music and photos on the microSD
+stay. It lists what will be lost, asks for the PIN if there is one, then needs a 3-second hold; erasing happens at
+restart and resumes by itself after a power cut.
 
 ### Languages and region
 
@@ -527,7 +592,9 @@ A **pack** is signed data that adds content to the badge without changing its fi
 the packs of a signed catalogue published in this repository and installs them over Wi-Fi.
 
 - **Themes**: the ten downloadable themes. An installed theme applies straight away, and can be applied again or
-  deleted from its page.
+  deleted from its page. Retro Pixel is at version 1.0.1 (redrawn icons): if it is installed, its page offers
+  *Update*.
+- **Apps**: the **Kūbe AI** pack turns on Kūbe AI, the Translator and Voice notes (Kūbe OS 1.0.0 or later).
 - **Kūbeling regions**: new species, moves, trainers and medals, available after a restart.
 - **Platformer worlds** for Kūbeling Adventure, up to four more next to the base worlds.
 - Packs contain **data only, never code**. Each pack is signed with Ed25519 and checked (signature and SHA-256)
@@ -558,12 +625,6 @@ mode, **Ask me** (default) or **At night, while charging**.
 ## Connectivity
 
 <table>
-  <tr>
-    <td align="center"><img src="docs/screenshots/kube_ai_choose.png" width="190" alt="Kūbe AI: pick a companion"><br><sub>Kūbe AI: pick a companion</sub></td>
-    <td align="center"><img src="docs/screenshots/kube_ai_listening.png" width="190" alt="Kūbe AI listening"><br><sub>Kūbe AI listening</sub></td>
-    <td align="center"><img src="docs/screenshots/kube_ai_talking.png" width="190" alt="Kūbe AI talking"><br><sub>Kūbe AI talking</sub></td>
-    <td align="center"><img src="docs/screenshots/voice_notes.png" width="190" alt="Voice notes"><br><sub>Voice notes</sub></td>
-  </tr>
   <tr>
     <td align="center"><img src="docs/screenshots/net_ping.png" width="190" alt="Ping"><br><sub>Ping</sub></td>
     <td align="center"><img src="docs/screenshots/find_phone.png" width="190" alt="Find my phone"><br><sub>Find my phone</sub></td>
@@ -603,19 +664,29 @@ mode, **Ask me** (default) or **At night, while charging**.
 - **Backup**: settings, Wi-Fi networks, alarms, notes, app data, your whole Kūbeling game and the list of
   installed packs, from the badge or the web companion. Wi-Fi passwords leave the badge only encrypted with a
   passphrase.
-- **Kūbe AI**: a voice assistant played by one of the three starter Kūbelings, push-to-talk, with subtitles and an
-  animated sprite. It can use the badge's own tools: time, battery, timer, volume, brightness, weather, your
-  Kūbeling. It speaks the XiaoZhi protocol and works with one of two servers:
-  - the free **xiaozhi.me** cloud: your voice and the conversation text go to a server located in China, and
-    the badge asks for your consent before the first session;
-  - a self-hosted server on your own PC (setup not published yet).
-
-  The **Translator** and **Voice notes** apps use the same protocol.
+- **Kūbe AI**, the Translator and Voice notes: see [Kūbe AI](#kūbe-ai) (xiaozhi.me cloud or a server on
+  your own PC).
 - **Network tools**: Wi-Fi analyser with channel advice, BLE scanner, ping and DNS lookups.
 
 ---
 
 ## Install
+
+### Kūbe OS 1.0.0
+
+The [`v1.0.0`](https://github.com/iyotee/kube-releases/releases/tag/v1.0.0) release gathers the files of this
+version, each also published under its own tag:
+
+- **Firmware**: [`firmware-v1.0.0`](https://github.com/iyotee/kube-releases/releases/tag/firmware-v1.0.0)
+  (`firmware.bin`, `assets.bin`), the over-the-air update. A 0.1.0 badge finds it by itself in
+  *Settings › System › Updates*; the web installer writes the same files.
+- **Android apps**: [`compagnon-v1.0.0`](https://github.com/iyotee/kube-releases/releases/tag/compagnon-v1.0.0)
+  (Kūbe Installer and Kūbe Companion 1.0.0).
+- **Store packs**: [`pack-apps.kube_ai-v1.0.0`](https://github.com/iyotee/kube-releases/releases/tag/pack-apps.kube_ai-v1.0.0)
+  (Kūbe AI),
+  [`pack-themes.retro_pixel-v1.0.1`](https://github.com/iyotee/kube-releases/releases/tag/pack-themes.retro_pixel-v1.0.1)
+  (Retro Pixel 1.0.1), and the nine other themes under their `pack-themes.<id>-v1.0.0` tags. The badge's Store
+  installs them by itself.
 
 ### Web installer
 
@@ -650,7 +721,7 @@ starts on the Sakura Night home screen, in French: the language is in *Settings 
 
 Two apps are published in this repository's [releases](https://github.com/iyotee/kube-releases/releases), under
 tags `compagnon-v<version>` (latest:
-[`compagnon-v0.2.1`](https://github.com/iyotee/kube-releases/releases/tag/compagnon-v0.2.1)). They are not on the
+[`compagnon-v1.0.0`](https://github.com/iyotee/kube-releases/releases/tag/compagnon-v1.0.0)). They are not on the
 Play Store.
 
 1. **Kūbe Installer** (`kube-installeur-<version>.apk`): install it first. It downloads Kūbe Companion from this
@@ -685,6 +756,7 @@ Each family of files has its own tag prefix and its own manifest; none depends o
 | Android apps | `compagnon-v<version>` | [`android/compagnon.json`](android/compagnon.json) |
 | Firmware updates (over the air) | `firmware-v<version>` | `firmware/manifest.json`, signed |
 | Store packs | `pack-<id>-v<version>` | `packs/index.json`, signed |
+| Whole version (copies, read by no tool) | `v<version>` | none |
 
 The web installer itself is served by GitHub Pages from this repository.
 
@@ -857,7 +929,7 @@ All cases give access to BOOT, so *Settings › System › BOOT button reachable
 
 ## Project status
 
-Kūbe OS **0.1.0** is the first public release, installed from the web installer. Development goes phase by
+Kūbe OS **1.0.0** is the first stable release, installed from the web installer and then updated over the air. Development goes phase by
 phase, and each phase is checked on the real board. Every feature described on this page is written; the last
 steps are measurements on the board.
 
