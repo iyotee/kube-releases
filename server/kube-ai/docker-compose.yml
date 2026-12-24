@@ -1,0 +1,72 @@
+# Serveur Kūbe AI sur PC (gratuit, local sauf la synthèse vocale EdgeTTS) : voir README.md.
+# Un conteneur xiaozhi-esp32-server par personnage (rôle, voix et langue sont globaux au processus).
+# Versions figées : ne jamais passer à « latest ».
+#   - xiaozhi-esp32-server server_0.9.9 (MIT)
+#   - speaches 0.9.0-rc.3-cpu (MIT) : reconnaissance vocale Whisper, API OpenAI
+#   - ollama 0.40.25 (MIT) : modèle de langage local qwen2.5:7b (Apache-2.0)
+# Avant le premier lancement : python generate_config.py --lang fr --host <IP du PC>
+
+x-kube-ai: &kube-ai
+  image: ghcr.io/xinnan-tech/xiaozhi-esp32-server:server_0.9.9
+  restart: unless-stopped
+  depends_on: [speaches, ollama]
+  environment:
+    TZ: Europe/Paris
+
+services:
+  kube-ai-maree:
+    <<: *kube-ai
+    container_name: kube-ai-maree
+    ports: ["8000:8000", "8003:8003"]
+    volumes:
+      - ./data/maree:/opt/xiaozhi-esp32-server/data
+
+  kube-ai-seve:
+    <<: *kube-ai
+    container_name: kube-ai-seve
+    ports: ["8010:8000", "8013:8003"]
+    volumes:
+      - ./data/seve:/opt/xiaozhi-esp32-server/data
+
+  kube-ai-braise:
+    <<: *kube-ai
+    container_name: kube-ai-braise
+    ports: ["8020:8000", "8023:8003"]
+    volumes:
+      - ./data/braise:/opt/xiaozhi-esp32-server/data
+
+  # Traducteur de poche (phase 9) : interprète bilingue, rôle translator.prompt (generate_config.py --interprete).
+  kube-ai-interprete:
+    <<: *kube-ai
+    container_name: kube-ai-interprete
+    ports: ["8030:8000", "8033:8003"]
+    volumes:
+      - ./data/interprete:/opt/xiaozhi-esp32-server/data
+
+  speaches:
+    image: ghcr.io/speaches-ai/speaches:0.9.0-rc.3-cpu
+    container_name: kube-ai-speaches
+    restart: unless-stopped
+    ports: ["8100:8000"]
+    volumes:
+      - speaches-cache:/home/ubuntu/.cache/huggingface/hub
+
+  ollama:
+    image: ollama/ollama:0.40.25
+    container_name: kube-ai-ollama
+    restart: unless-stopped
+    volumes:
+      - ollama:/root/.ollama
+
+  # Télécharge le modèle de langage une fois (≈ 4,7 Go), puis s'arrête.
+  ollama-pull:
+    image: ollama/ollama:0.40.25
+    depends_on: [ollama]
+    restart: "no"
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["ollama", "pull", "qwen2.5:7b"]
+
+volumes:
+  speaches-cache:
+  ollama:
