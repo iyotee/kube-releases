@@ -1,7 +1,7 @@
 // Kūbe Compagnon web : cache hors ligne de la page (pas d'arrière-plan : ce fichier ne parle jamais à la montre).
 // Fichiers de la page : cache d'abord, mis à jour en arrière-plan à chaque visite. config.json et le magasin passent
 // par le réseau (le magasin n'est jamais mis en cache ici : la page vérifie sa signature à chaque lecture).
-const CACHE = "kube-compagnon-f7857bddafdd";
+const CACHE = "kube-compagnon-9be7980934de";
 const FILES = [
   "./", "index.html", "style.css", "app.js", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png",
   "apple-touch-icon.png", "lib/ble.js", "lib/crypto.js", "lib/ed25519.js", "lib/i18n.js", "lib/pack_transfer.js",
