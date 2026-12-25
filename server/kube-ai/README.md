@@ -1,20 +1,17 @@
-# Serveur Kūbe AI sur PC
+# Kūbe AI local, sur ton PC
 
-Kūbe AI peut parler à deux serveurs :
-
-- **xiaozhi.me** (cloud gratuit, par défaut) : rien à installer. En contrepartie, ta voix et le texte de la conversation partent vers un serveur situé en Chine. La montre demande ton accord avant la première session.
-- **Ton PC**, avec ce dossier : tout tourne chez toi, sauf la synthèse vocale EdgeTTS. Ce service gratuit de Microsoft reçoit seulement le texte des réponses à lire.
+Kūbe AI marche d'emblée avec Kūbe AI Cloud, gratuit et sans rien à installer. Ce dossier installe l'autre choix, Kūbe AI local, sur ton PC : tout tourne chez toi, sauf la synthèse vocale EdgeTTS, un service gratuit de Microsoft qui reçoit seulement le texte des réponses à lire.
 
 ## Ce que ça installe
 
 | Service | Image (version figée) | Licence | Rôle |
 |---|---|---|---|
-| `kube-ai-maree`, `kube-ai-seve`, `kube-ai-braise` | `ghcr.io/xinnan-tech/xiaozhi-esp32-server:server_0.9.9` | MIT | Serveur XiaoZhi, un par personnage |
-| `kube-ai-interprete` | même image | MIT | Serveur XiaoZhi du Traducteur de poche |
+| `kube-ai-maree`, `kube-ai-seve`, `kube-ai-braise` | `ghcr.io/xinnan-tech/xiaozhi-esp32-server:server_0.9.9` | MIT | Serveur vocal, un par personnage |
+| `kube-ai-interprete` | même image | MIT | Serveur vocal du Traducteur de poche |
 | `speaches` | `ghcr.io/speaches-ai/speaches:0.9.0-rc.3-cpu` | MIT | Reconnaissance vocale (Whisper small, multilingue) |
 | `ollama` | `ollama/ollama:0.40.25` | MIT | Modèle de langage local `qwen2.5:7b` (Apache-2.0) |
 
-Pourquoi trois serveurs ? Sur xiaozhi-esp32-server, le rôle, la voix et la langue valent pour tout le processus. Chaque personnage a donc son conteneur et son port. La montre choisit le port toute seule.
+Pourquoi trois serveurs ? Sur ce serveur, le rôle, la voix et la langue valent pour tout le processus. Chaque personnage a donc son conteneur et son port. La montre choisit le port toute seule.
 
 | Personnage | Port WebSocket | Port OTA | Voix (fr / en / id) |
 |---|---|---|---|
@@ -54,7 +51,7 @@ Le **Traducteur de poche** utilise un quatrième serveur, l'interprète : chaque
 ## Réglage de la montre
 
 Dans Kūbe AI, ouvre **Réglages** et règle :
-- **Serveur** : « Serveur sur PC » ;
+- **Serveur** : « Kūbe AI local (PC) » ;
 - **Adresse du PC** : `ws://192.168.1.20:8000/xiaozhi/v1/`, avec ton adresse IP.
 
 Garde le port 8000 dans l'adresse : c'est celui de Marée ; la montre ajoute 10, 20 ou 30 pour Sève, Braise et le Traducteur (8010, 8020, 8030). Un autre port de base marche aussi, si les conteneurs le suivent.

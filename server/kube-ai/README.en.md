@@ -1,20 +1,17 @@
-# Kūbe AI server on your PC
+# Kūbe AI local, on your PC
 
-Kūbe AI can talk to two servers:
-
-- **xiaozhi.me** (free cloud, the default): nothing to install. In return, your voice and the conversation text go to a server located in China. The watch asks for your consent before the first session.
-- **Your PC**, with this folder: everything runs at home, except the EdgeTTS speech synthesis. That free Microsoft service only receives the text of the replies to read out.
+Kūbe AI works out of the box with Kūbe AI Cloud, free and with nothing to install. This folder installs the other choice, Kūbe AI local, on your PC: everything runs at home, except the EdgeTTS speech synthesis, a free Microsoft service that only receives the text of the replies to read out.
 
 ## What it installs
 
 | Service | Image (pinned version) | Licence | Role |
 |---|---|---|---|
-| `kube-ai-maree`, `kube-ai-seve`, `kube-ai-braise` | `ghcr.io/xinnan-tech/xiaozhi-esp32-server:server_0.9.9` | MIT | XiaoZhi server, one per companion |
-| `kube-ai-interprete` | same image | MIT | XiaoZhi server of the pocket Translator |
+| `kube-ai-maree`, `kube-ai-seve`, `kube-ai-braise` | `ghcr.io/xinnan-tech/xiaozhi-esp32-server:server_0.9.9` | MIT | Voice server, one per companion |
+| `kube-ai-interprete` | same image | MIT | Voice server of the pocket Translator |
 | `speaches` | `ghcr.io/speaches-ai/speaches:0.9.0-rc.3-cpu` | MIT | Speech recognition (Whisper small, multilingual) |
 | `ollama` | `ollama/ollama:0.40.25` | MIT | Local language model `qwen2.5:7b` (Apache-2.0) |
 
-Why one server per companion? In xiaozhi-esp32-server, the role, the voice and the language apply to the whole process. Each companion therefore has its own container and port, and the watch picks the port by itself.
+Why one server per companion? In this server, the role, the voice and the language apply to the whole process. Each companion therefore has its own container and port, and the watch picks the port by itself.
 
 | Companion | WebSocket port | OTA port | Voice (fr / en / id) |
 |---|---|---|---|
@@ -54,7 +51,7 @@ The **pocket Translator** uses the fourth server, the interpreter: each sentence
 ## Watch settings
 
 In Kūbe AI, open **Settings** and set:
-- **Server**: "Server on PC";
+- **Server**: "Kūbe AI local (PC)";
 - **PC address**: `ws://192.168.1.20:8000/xiaozhi/v1/`, with your IP address.
 
 Keep port 8000 in the address: it is Tide's; the watch adds 10, 20 or 30 for Sap, Ember and the Translator (8010, 8020, 8030). Another base port works too, if the containers follow it.
