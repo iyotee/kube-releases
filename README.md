@@ -10,8 +10,8 @@
 
 <p align="center">
   <a href="https://iyotee.github.io/kube-releases/"><b>Web installer</b></a> ·
-  <a href="https://github.com/iyotee/kube-releases/releases/tag/v1.0.2"><b>Release 1.0.2</b></a> ·
-  <a href="https://github.com/iyotee/kube-releases/releases/tag/compagnon-v1.0.2"><b>Android companion</b></a> ·
+  <a href="https://github.com/iyotee/kube-releases/releases/tag/v1.0.3"><b>Release 1.0.3</b></a> ·
+  <a href="https://github.com/iyotee/kube-releases/releases/tag/compagnon-v1.0.3"><b>Android companion</b></a> ·
   <a href="https://iyotee.github.io/kube-releases/compagnon/"><b>Web companion (Bluetooth)</b></a> ·
   <a href="#printable-case"><b>Printable cases</b></a>
 </p>
@@ -670,16 +670,16 @@ mode, **Ask me** (default) or **At night, while charging**.
 
 ## Install
 
-### Kūbe OS 1.0.2
+### Kūbe OS 1.0.3
 
-The [`v1.0.2`](https://github.com/iyotee/kube-releases/releases/tag/v1.0.2) release gathers the files of this
+The [`v1.0.3`](https://github.com/iyotee/kube-releases/releases/tag/v1.0.3) release gathers the files of this
 version, each also published under its own tag:
 
-- **Firmware**: [`firmware-v1.0.2`](https://github.com/iyotee/kube-releases/releases/tag/firmware-v1.0.2)
-  (`firmware.bin`, `assets.bin`), the over-the-air update. A 0.1.0, 1.0.0 or 1.0.1 badge finds it by itself in
+- **Firmware**: [`firmware-v1.0.3`](https://github.com/iyotee/kube-releases/releases/tag/firmware-v1.0.3)
+  (`firmware.bin`, `assets.bin`), the over-the-air update. A 0.1.0 or 1.0.x badge finds it by itself in
   *Settings › System › Updates*; the web installer writes the same files.
-- **Android apps**: [`compagnon-v1.0.2`](https://github.com/iyotee/kube-releases/releases/tag/compagnon-v1.0.2)
-  (Kūbe Installer and Kūbe Companion 1.0.2).
+- **Android apps**: [`compagnon-v1.0.3`](https://github.com/iyotee/kube-releases/releases/tag/compagnon-v1.0.3)
+  (Kūbe Installer and Kūbe Companion 1.0.3).
 - **Store packs**: [`pack-apps.kube_ai-v1.0.1`](https://github.com/iyotee/kube-releases/releases/tag/pack-apps.kube_ai-v1.0.1)
   (Kūbe AI),
   [`pack-themes.retro_pixel-v1.0.2`](https://github.com/iyotee/kube-releases/releases/tag/pack-themes.retro_pixel-v1.0.2)
@@ -720,7 +720,7 @@ starts on the Sakura Night home screen, in French: the language is in *Settings 
 
 Two apps are published in this repository's [releases](https://github.com/iyotee/kube-releases/releases), under
 tags `compagnon-v<version>` (latest:
-[`compagnon-v1.0.2`](https://github.com/iyotee/kube-releases/releases/tag/compagnon-v1.0.2)). They are not on the
+[`compagnon-v1.0.3`](https://github.com/iyotee/kube-releases/releases/tag/compagnon-v1.0.3)). They are not on the
 Play Store.
 
 1. **Kūbe Installer** (`kube-installeur-<version>.apk`): install it first. It downloads Kūbe Companion from this
@@ -928,7 +928,7 @@ All cases give access to BOOT, so *Settings › System › BOOT button reachable
 
 ## Project status
 
-Kūbe OS **1.0.2** is the current release, following the first stable one (1.0.0); it is installed from the web installer and then updated over the air. Development goes phase by
+Kūbe OS **1.0.3** is the current release, following the first stable one (1.0.0); it is installed from the web installer and then updated over the air. Development goes phase by
 phase, and each phase is checked on the real board. Every feature described on this page is written; the last
 steps are measurements on the board.
 
