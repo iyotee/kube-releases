@@ -1,4 +1,4 @@
-Kūbe OS 1.0.2 — installateur web / web installer / penginstal web
+Kūbe OS 1.0.3 — installateur web / web installer / penginstal web
 
 [Français]
 Kūbe OS est distribué sous licence MIT (LICENSE.txt).
@@ -8,7 +8,7 @@ Composants tiers et leurs licences : LICENSES/THIRD_PARTY.md et le dossier LICEN
 ESP Web Tools 10.5.2 (Apache-2.0) est chargé par la page depuis unpkg.com.
 Le firmware est lié statiquement avec arduino-esp32 3.3.13 (noyau et bibliothèques Arduino), sous licence
 LGPL-2.1 (LICENSES/LGPL-2.1.txt). Source d'arduino-esp32 : https://github.com/espressif/arduino-esp32.
-Pour relier le firmware avec une version modifiée d'arduino-esp32 : lgpl/kube-os-1.0.2-relink.zip (fichiers objets,
+Pour relier le firmware avec une version modifiée d'arduino-esp32 : lgpl/kube-os-1.0.3-relink.zip (fichiers objets,
 arguments de l'édition des liens et instructions).
 
 [English]
@@ -19,7 +19,7 @@ Third-party components and their licences: LICENSES/THIRD_PARTY.md and the LICEN
 ESP Web Tools 10.5.2 (Apache-2.0) is loaded by the page from unpkg.com.
 The firmware is statically linked with arduino-esp32 3.3.13 (Arduino core and libraries), under the
 LGPL-2.1 licence (LICENSES/LGPL-2.1.txt). arduino-esp32 source: https://github.com/espressif/arduino-esp32.
-To relink the firmware with a modified arduino-esp32: lgpl/kube-os-1.0.2-relink.zip (object files, linker arguments
+To relink the firmware with a modified arduino-esp32: lgpl/kube-os-1.0.3-relink.zip (object files, linker arguments
 and instructions).
 
 [Bahasa Indonesia]
@@ -30,7 +30,7 @@ Komponen pihak ketiga dan lisensinya: LICENSES/THIRD_PARTY.md dan folder LICENSE
 ESP Web Tools 10.5.2 (Apache-2.0) dimuat oleh halaman dari unpkg.com.
 Firmware ini ditautkan secara statis dengan arduino-esp32 3.3.13 (inti dan pustaka Arduino), dengan
 lisensi LGPL-2.1 (LICENSES/LGPL-2.1.txt). Sumber arduino-esp32: https://github.com/espressif/arduino-esp32.
-Untuk menautkan ulang firmware dengan arduino-esp32 yang diubah: lgpl/kube-os-1.0.2-relink.zip (berkas objek, argumen
+Untuk menautkan ulang firmware dengan arduino-esp32 yang diubah: lgpl/kube-os-1.0.3-relink.zip (berkas objek, argumen
 penaut, dan petunjuk).
 
 [Capsule Radar]
