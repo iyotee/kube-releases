@@ -26,6 +26,7 @@
     <nav class="nav" aria-label="Page sections" data-i18n-aria="nav_label">
       <a href="#install" data-i18n="nav_install">Install</a>
       <a href="#kubelings">Kūbelings</a>
+      <a href="#kube-ai" data-i18n="nav_ai">Kūbe AI</a>
       <a href="#apps" data-i18n="nav_apps">Apps</a>
       <a href="#android" data-i18n="nav_companion">Companion</a>
       <a href="#case" data-i18n="nav_case">Case</a>
@@ -354,6 +355,51 @@
             <p data-i18n="act_dex_text">39 species to catch, a team of 6 and a box of 60. Trade your Kūbelings with another watch.</p>
           </li>
         </ol>
+      </div>
+    </section>
+
+    <!-- Kūbe AI : assistant vocal joué par un Kūbeling (app du Magasin, pack apps.kube_ai). -->
+    <section class="kube-ai" id="kube-ai" aria-labelledby="ai-title">
+      <div class="wrap">
+        <header class="section-head">
+          <h2 id="ai-title" data-i18n="ai_title">Kūbe AI: talk to your Kūbeling</h2>
+          <p class="section-lead" data-i18n="ai_lead">A voice assistant played by one of the three starter Kūbelings. Hold the big button, speak, and it answers out loud with subtitles. It can tell the time, the battery and the weather, start a timer, and change the volume or the brightness.</p>
+        </header>
+
+        <ol class="acts">
+          <li class="act">
+            <figure class="mini-watch"><img class="shot" data-shot="ai_choose" src="art/shot/ai_choose_en.webp" width="220" height="220" alt="Kūbe AI: pick Splubby, Mossbit or Smoldi as your companion" data-i18n-alt="ai_alt_choose" loading="lazy"></figure>
+            <h3 data-i18n="ai_pick_title">Pick a companion</h3>
+            <p data-i18n="ai_pick_text">Tide, Sap or Ember: each one has its own voice and its own character.</p>
+          </li>
+          <li class="act">
+            <figure class="mini-watch"><img class="shot" data-shot="ai_talk" src="art/shot/ai_talk_en.webp" width="220" height="220" alt="The Kūbeling answers out loud, with subtitles" data-i18n-alt="ai_alt_talk" loading="lazy"></figure>
+            <h3 data-i18n="ai_talk_title">Hold and talk</h3>
+            <p data-i18n="ai_talk_text">Hold the big button while you speak, let go, and the Kūbeling answers. Its mouth follows its voice.</p>
+          </li>
+          <li class="act">
+            <figure class="mini-watch"><img class="shot" data-shot="ai_translator" src="art/shot/ai_translator_en.webp" width="220" height="220" alt="The pocket Translator, ready to listen" data-i18n-alt="ai_alt_translator" loading="lazy"></figure>
+            <h3 data-i18n="ai_tr_title">Translator and voice notes</h3>
+            <p data-i18n="ai_tr_text">Say a sentence, hear it in the other language, among ten. Or dictate a note instead of typing it.</p>
+          </li>
+          <li class="act">
+            <figure class="mini-watch"><img class="shot" data-shot="ai_store" src="art/shot/ai_store_en.webp" width="220" height="220" alt="Kūbe AI asks to be installed from the Store" data-i18n-alt="ai_alt_store" loading="lazy"></figure>
+            <h3 data-i18n="ai_store_title">Free, from the Store</h3>
+            <p data-i18n="ai_store_text">Kūbe AI, the Translator and Voice notes come as one free pack. Install it from the Store on the watch.</p>
+          </li>
+        </ol>
+
+        <div class="ai-servers">
+          <article class="ai-server">
+            <h3 data-i18n="ai_cloud_title">The free xiaozhi.me cloud</h3>
+            <p data-i18n="ai_cloud_text">Nothing to install. Your voice and the conversation text go to a server in China: the watch asks for your consent before the first session. Each companion is linked once on xiaozhi.me, with the code shown on the watch.</p>
+          </article>
+          <article class="ai-server">
+            <h3 data-i18n="ai_pc_title">Your own PC</h3>
+            <p data-i18n="ai_pc_text">Speech recognition, language model and voices run at home, with Docker. Only the text of the replies goes out, to the free EdgeTTS voice service.</p>
+            <p class="ai-link"><a href="https://github.com/iyotee/kube-releases/tree/main/server/kube-ai" rel="noopener" data-i18n="ai_pc_link">Set up the PC server</a></p>
+          </article>
+        </div>
       </div>
     </section>
 

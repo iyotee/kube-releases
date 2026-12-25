@@ -1,23 +1,23 @@
 {
-  "version_name": "0.2.1",
+  "version_name": "1.0.0",
   "min_sdk": 26,
-  "release_url": "https://github.com/iyotee/kube-releases/releases/tag/compagnon-v0.2.1",
+  "release_url": "https://github.com/iyotee/kube-releases/releases/tag/compagnon-v1.0.0",
   "cert_sha256": "46f740691db1000ef560e9404a019ff895772b235bdad09dfc452f69433c20d7",
   "installeur": {
-    "url": "https://github.com/iyotee/kube-releases/releases/download/compagnon-v0.2.1/kube-installeur-0.2.1.apk",
-    "sha256": "0edf292bff6b3da16d2c5843d53faf5858a01d23fe1797f99e645565cbbb73ea",
-    "size": 807547,
-    "version_name": "0.2.1"
+    "url": "https://github.com/iyotee/kube-releases/releases/download/compagnon-v1.0.0/kube-installeur-1.0.0.apk",
+    "sha256": "8e6b6b962043c5ca617f8838ae521efd6d035b52735ba77ee05d3eab7587331a",
+    "size": 1304466,
+    "version_name": "1.0.0"
   },
   "compagnon": {
-    "url": "https://github.com/iyotee/kube-releases/releases/download/compagnon-v0.2.1/kube-compagnon-0.2.1.apk",
-    "sha256": "17e777cb2ea0906b32e7776cf3bc2fdf55662fdc9ea17a280b21e0d2a98ddc4c",
-    "size": 967906,
-    "version_name": "0.2.1"
+    "url": "https://github.com/iyotee/kube-releases/releases/download/compagnon-v1.0.0/kube-compagnon-1.0.0.apk",
+    "sha256": "d563aeb6de53f0dfaa32c22073bd6328e48274acbb7bc401b740820cf96daf2f",
+    "size": 2331762,
+    "version_name": "1.0.0"
   },
   "notes": {
-    "fr": "Textes de l'installateur lisibles (blanc cassé au lieu de noir) ; lecture de la signature plus robuste selon les versions d'Android.",
-    "en": "Installer text is readable again (off-white instead of black); more robust signature reading across Android versions.",
-    "id": "Teks penginstal kembali terbaca (putih pudar, bukan hitam); pembacaan tanda tangan lebih andal di berbagai versi Android."
+    "fr": "Première version stable : thèmes de la montre dans l'app, Magasin, Kūbeling sur l'accueil, Trouver ma montre, mise à jour par elle-même.",
+    "en": "First stable release: the badge themes in the app, Store, your Kūbeling on the home screen, Find my watch, self-update.",
+    "id": "Versi stabil pertama: tema jam di aplikasi, Toko, Kūbeling-mu di beranda, Cari jam saya, pembaruan mandiri."
   }
 }

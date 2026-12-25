@@ -1,6 +1,6 @@
 # Composants tiers
 
-Le code de Kube OS est sous licence MIT (`LICENSE`). Ce fichier recense ce qui vient d'autrui, avec sa licence. Chaque tâche qui ajoute un composant ou reprend une séquence de registres le complète.
+Le code de Kūbe OS est sous licence MIT (`LICENSE`). Ce fichier recense ce qui vient d'autrui, avec sa licence. Chaque tâche qui ajoute un composant ou reprend une séquence de registres le complète.
 
 ## Dans le firmware
 
@@ -35,9 +35,9 @@ Le code de Kube OS est sous licence MIT (`LICENSE`). Ce fichier recense ce qui v
 | `espressif/network_provisioning` (composant géré) | 1.0.5 | Apache-2.0 | provisionnement Wi-Fi par BLE (phase 3, tâche 13) |
 | `espressif/esp-dsp` (composant géré, dépendance d'arduino-esp32) | 1.8.2 | Apache-2.0 | FFT de la phase 7b (`dsps_fft2r_fc32`, `dsps_bit_rev_fc32`, `src/platform/esp/fft_esp.cpp`) : spectre, métronome, Morse |
 | ggwave (Georgi Gerganov), avec Reed-Solomon (Mike Lubinets) et la FFT de Takuya Ooura | 0.4.3, commit figé `a38e38b7373f9adf45baf737a104206664b225a1` (étiquette `ggwave-v0.4.3`, https://github.com/ggerganov/ggwave, licence relue à ce commit) | MIT ; Reed-Solomon : MIT ; FFT d'Ooura : usage, copie, modification et distribution libres (`LICENSES/ggwave.txt`) | partage par le son de la phase 7b, tâche 14 : sources non modifiées vendues dans `lib/ggwave/` (`src/ggwave.cpp`, `src/fft.h`, `src/reed-solomon/`, `include/ggwave/ggwave.h`), options dans `lib/ggwave/library.json` ; émission en mode `TX_ONLY_TONES` (`src/services/logic/dsp/sound_share.cpp` synthétise la forme d'onde), réception en développement seulement |
-| qrcodegen (Nayuki, via LVGL `LV_USE_QRCODE`) | — | MIT | non activé : Kube a son propre encodeur QR (voir plus bas) |
+| qrcodegen (Nayuki, via LVGL `LV_USE_QRCODE`) | — | MIT | non activé : Kūbe a son propre encodeur QR (voir plus bas) |
 | minimp3 (lieff) | commit `8e80fbdd10970cdb93afc9d0f7ce6631537ee787` de https://github.com/lieff/minimp3 (`minimp3.h`, SHA-256 `4cad6217a2aacbe0a0b3daef92832dc8b3c9157fead653b22d8e725708fb49a1`) | CC0 1.0 (`LICENSES/minimp3.txt`) | décodage MP3 de la Musique et de la Radio Internet (phase 7a, tâche 4) : en-tête vendu sans modification dans `lib/minimp3/`, implémentation compilée par `src/services/logic/codec/mp3_stream.cpp` seul (`MINIMP3_ONLY_MP3`, `MINIMP3_NO_SIMD`) |
-| TJpgDec (ChaN, via LVGL `LV_USE_TJPGD`) | R0.03, dans LVGL 9.5.0 (`src/libs/tjpgd/`) | licence libre de ChaN (usage, modification et redistribution libres) | JPEG de base : fonds d'écran des thèmes (phase 2), compatibilité du radar (phase 6), Galerie et vidéos .kmv (phase 7a, tâches 10 et 11, `src/services/media/jpeg_decode.cpp`) ; compilé sans réduction (`JD_USE_SCALE 0`), la réduction 1/2^s est faite par Kube (`services/logic/media/pixel_block`) |
+| TJpgDec (ChaN, via LVGL `LV_USE_TJPGD`) | R0.03, dans LVGL 9.5.0 (`src/libs/tjpgd/`) | licence libre de ChaN (usage, modification et redistribution libres) | JPEG de base : fonds d'écran des thèmes (phase 2), compatibilité du radar (phase 6), Galerie et vidéos .kmv (phase 7a, tâches 10 et 11, `src/services/media/jpeg_decode.cpp`) ; compilé sans réduction (`JD_USE_SCALE 0`), la réduction 1/2^s est faite par Kūbe (`services/logic/media/pixel_block`) |
 | LodePNG (Lode Vandevenne, via LVGL `LV_USE_LODEPNG`) | 20230410, dans LVGL 9.5.0 (`src/libs/lodepng/`) | zlib (texte dans `src/libs/lodepng/LICENSE.txt` de LVGL) | PNG de la Galerie (phase 7a, tâche 10) : décodeur seulement (`LODEPNG_NO_COMPILE_ENCODER`, `_ANCILLARY_CHUNKS`, `_CPP` dans `include/lv_conf.h`) |
 
 > Note sur arduino-esp32 : son noyau est sous **LGPL-2.1**, pas GPL, donc la règle « aucune dépendance GPL » est respectée à la lettre. Mais l'édition de liens est statique : avant toute distribution d'un binaire, il faudra documenter l'obligation LGPL (permettre de relier le firmware avec une autre version de la bibliothèque). Texte de la licence : `LICENSES/LGPL-2.1.txt` (copie de https://www.gnu.org/licenses/old-licenses/lgpl-2.1.txt, lue le 2026-12-22), publié avec l'installateur web ; l'obligation de réédition des liens est remplie par un kit d'objets publié avec chaque version (`docs/PUBLICATION.md`).
@@ -68,7 +68,7 @@ Toute séquence reprise d'un exemple Waveshare (Apache-2.0) est citée ici et en
 - `examples/arduino/libraries/GFX_Library_for_Arduino/src/display/Arduino_CO5300.{h,cpp}` : séquence d'init (l. 121-149 du `.h`), reset (l. 127-148 du `.cpp`), CASET = x + décalage (l. 26-29) ;
 - `…/src/databus/Arduino_ESP32QSPI.cpp` : SPI2_HOST, commande 8 bits, adresse 24 bits, half-duplex, commande 0x02 (registre) et 0x32 (pixels sur 4 lignes), adresse 0x003C00 (l. 43-87, 132-143, 192-217) ;
 - `examples/arduino/examples/01_HelloWorld/01_HelloWorld.ino`, l. 11 : décalage de colonne 6.
-Licences : le dépôt Waveshare est en **Apache-2.0** (`LICENSE` à la racine) ; la bibliothèque GFX qu'il embarque porte sa propre licence **BSD** (`license.txt`, copyright Adafruit). Aucun fichier de ces bibliothèques n'est copié ni compilé dans Kube. Le brochage TE (GPIO13) vient du schéma, non de ces exemples.
+Licences : le dépôt Waveshare est en **Apache-2.0** (`LICENSE` à la racine) ; la bibliothèque GFX qu'il embarque porte sa propre licence **BSD** (`license.txt`, copyright Adafruit). Aucun fichier de ces bibliothèques n'est copié ni compilé dans Kūbe. Le brochage TE (GPIO13) vient du schéma, non de ces exemples.
 
 **Tâche 9 (codecs audio ES8311 et ES7210)** : des **séquences de registres** (valeurs et ordre d'écriture, faits matériels) sont relevées, **sans copier de code** : `src/hal/audio_codec.cpp` est réécrit sur `kube::hal::i2c` et le pilote I2S TDM d'ESP-IDF, sans tables ni fonctions reprises. Seules les lignes utiles pour MCLK = 4,096 MHz et fs = 16 kHz sont relevées.
 - `examples/arduino/examples/07_ES8311/es8311.c` du dépôt Waveshare (en-tête SPDX **Apache-2.0**, © 2015-2022 Espressif Systems) : `es8311_init()` (reset `0x00` = 1F, 00, 80 ; `0x01` = 3F ; `0x0D` = 01, `0x0E` = 02, `0x12` = 00, `0x13` = 10, `0x1C` = 6A, `0x37` = 08), `es8311_fmt_config()` (esclave, `0x09`/`0x0A` = 0C pour 16 bits), `es8311_sample_frequency_config()` et la ligne `{4096000, 16000, …}` de `coeff_div` (registres `0x02` à `0x08`), `es8311_voice_volume_set()` (registre `0x32`).
@@ -85,9 +85,9 @@ Carte 1.75 (2026-12-21) : même règle pour le dépôt [waveshareteam/ESP32-S3-T
 
 ## Code propre écrit d'après une norme
 
-**Encodeur QR (phase 4, tâche 12)** : `src/apps/common/logic/qr_encoder.{h,cpp}` est écrit pour Kube, sans reprendre de code. Les tables (octets de correction et nombre de blocs par version et niveau), les polynômes BCH des zones de format et de version, les masques et les règles de pénalité sont des **données de la norme ISO/IEC 18004**. Il remplace pour Kube le générateur de LVGL (`LV_USE_QRCODE`, Nayuki, MIT), qui reste disponible mais n'est pas utilisé par la logique pure.
+**Encodeur QR (phase 4, tâche 12)** : `src/apps/common/logic/qr_encoder.{h,cpp}` est écrit pour Kūbe, sans reprendre de code. Les tables (octets de correction et nombre de blocs par version et niveau), les polynômes BCH des zones de format et de version, les masques et les règles de pénalité sont des **données de la norme ISO/IEC 18004**. Il remplace pour Kūbe le générateur de LVGL (`LV_USE_QRCODE`, Nayuki, MIT), qui reste disponible mais n'est pas utilisé par la logique pure.
 
-**Empreintes et signatures des mises à jour (2026-12-21)** : `src/services/updater/logic/sha.{h,cpp}` (SHA-256 et SHA-512, d'après **FIPS 180-4**) et `src/services/updater/logic/ed25519.{h,cpp}` (vérification Ed25519, d'après la **RFC 8032**) sont écrits pour Kube. L'arithmétique sur 2^255 − 19 suit la structure de **TweetNaCl** (Bernstein et al., **domaine public**) ; les constantes de la courbe sont recalculées depuis leur définition. Vecteurs de test : RFC 8032 § 7.1 et vecteurs produits par `cryptography`.
+**Empreintes et signatures des mises à jour (2026-12-21)** : `src/services/updater/logic/sha.{h,cpp}` (SHA-256 et SHA-512, d'après **FIPS 180-4**) et `src/services/updater/logic/ed25519.{h,cpp}` (vérification Ed25519, d'après la **RFC 8032**) sont écrits pour Kūbe. L'arithmétique sur 2^255 − 19 suit la structure de **TweetNaCl** (Bernstein et al., **domaine public**) ; les constantes de la courbe sont recalculées depuis leur définition. Vecteurs de test : RFC 8032 § 7.1 et vecteurs produits par `cryptography`.
 
 ## Données
 
@@ -108,6 +108,6 @@ Carte 1.75 (2026-12-21) : même règle pour le dépôt [waveshareteam/ESP32-S3-T
 | Composant | Version | Licence | Usage |
 |---|---|---|---|
 | Capsule Radar (Quique Tortosa « socquique » et contributeurs), https://github.com/socquique/capsule-radar | commit `d3eea7d` | **PolyForm Noncommercial 1.0.0** (`LICENSES/PolyForm-Noncommercial-CapsuleRadar.txt`, Required Notice incluse) | app radar ADS-B, confinée dans `third_party/capsule_radar/` : copie conforme (`src/`, `tests/`, empreintes dans `MANIFEST.sha256`) et fichiers portés (`port/`, mention « Modifié pour Kube OS »). Contrôle : `tools/check_third_party.py` (pré-build). **Un firmware qui l'inclut est non commercial.** Détail : `third_party/capsule_radar/NOTICE.md` |
-| ArduinoJson (Benoît Blanchon) | 7.4.3 | MIT | flux ADS-B et API des services du radar (même version que le reste de Kube) |
+| ArduinoJson (Benoît Blanchon) | 7.4.3 | MIT | flux ADS-B et API des services du radar (même version que le reste de Kūbe) |
 | TJpg_Decoder (Bodmer), avec tjpgd (ChaN) | 1.1.0 | FreeBSD (BSD-2-Clause) pour le code de Bodmer ; licence permissive de ChaN pour tjpgd (mention de copyright à garder) | photos d'avions (JPEG) du radar |
 | PNGdec (Larry Bank, bitbank2) | 1.1.6 | Apache-2.0 | tuiles radar météo (PNG) du radar |

@@ -1,11 +1,11 @@
 {
   "name": "Kūbe OS",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "env": "kube-175-16mb-release",
   "release_key": true,
   "esp_web_tools": "10.5.2",
   "lgpl": {
-    "objets": "lgpl/kube-os-0.1.0-relink.zip",
+    "objets": "lgpl/kube-os-1.0.0-relink.zip",
     "offre": false
   },
   "files": [
@@ -21,8 +21,8 @@
     },
     {
       "path": "LICENSES/LGPL-2.1.txt",
-      "size": 26419,
-      "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95"
+      "size": 26920,
+      "sha256": "b14c366c41cc9f62dc20ec1a0885f278cf9681076d98027012a910fca5e89639"
     },
     {
       "path": "LICENSES/MIT-Tabler-Icons.txt",
@@ -101,8 +101,8 @@
     },
     {
       "path": "LICENSES/THIRD_PARTY.md",
-      "size": 19647,
-      "sha256": "a2563522c096591dc077a89ba616489ce142b66e9e1885d4ce9d0dec99984a39"
+      "size": 19655,
+      "sha256": "e7d1552403dd6b08ae1056f0d9a08ea2c0402fdaa3ba79099fb0e6c3cad73956"
     },
     {
       "path": "LICENSES/ggwave.txt",
@@ -117,17 +117,17 @@
     {
       "path": "NOTICE.txt",
       "size": 2554,
-      "sha256": "2a6473317207ac65eff694ffc3557c5c40ae9a3d1275cda6638186983892ecce"
+      "sha256": "205b300df3c378930b840a12cd4632201d726a422f948cf7c14cec6ac2668dca"
     },
     {
       "path": "android.json",
       "size": 1186,
-      "sha256": "273ad6391c507fba860034fa308d0d125767178664df433731702307df5d28dc"
+      "sha256": "9e92e674632b5972fdd366e3519ee59e96f39d863f9c727fac32d9e84ab925ed"
     },
     {
       "path": "art/apps.json",
-      "size": 9215,
-      "sha256": "906432a559779c3bfb8082e1f0ff81137de32fc02af949dae9aee0464ec97cc7"
+      "size": 9216,
+      "sha256": "2742ea76c866afb1614f11c22e0c2998e37ccd0bd75a0a26b6d8d26ec7870838"
     },
     {
       "path": "art/case/pendant_bayonet_en.webp",
@@ -260,64 +260,104 @@
       "sha256": "054039d44b1c41b17479537f96e7708e20b71bba15f5fb48143946b7e82ca583"
     },
     {
+      "path": "art/shot/ai_choose_en.webp",
+      "size": 7486,
+      "sha256": "eb7e0d598e0a8686fdd9749adfb816a780a46f2c62cd1ee197002458222fcfb5"
+    },
+    {
+      "path": "art/shot/ai_choose_fr.webp",
+      "size": 4922,
+      "sha256": "bb59fa55312b94cf0470ee5f6c1a1f1a0f6c98007985704b6b8d5d95e7735350"
+    },
+    {
+      "path": "art/shot/ai_store_en.webp",
+      "size": 5848,
+      "sha256": "d703ad90ba6a0c117bd5d99e9bdbd74ac5899c1c87e68c8c7187bd8a099ca294"
+    },
+    {
+      "path": "art/shot/ai_store_fr.webp",
+      "size": 6530,
+      "sha256": "3229b73399170096cfc91079b364480270e222595f00472e136b767220120437"
+    },
+    {
+      "path": "art/shot/ai_talk_en.webp",
+      "size": 9900,
+      "sha256": "c2582e5e98eb29a683686abc50591b670fb35f5188a2369ea6398ecd00441eb5"
+    },
+    {
+      "path": "art/shot/ai_talk_fr.webp",
+      "size": 10278,
+      "sha256": "0547723a2b9b1f91d07b351b949339ae841892b75ab62d01bb37c7f5be0f89bb"
+    },
+    {
+      "path": "art/shot/ai_translator_en.webp",
+      "size": 6736,
+      "sha256": "0024847d1eabd80046734b9a24299aee62197141c51acfd789270dc0062c11e9"
+    },
+    {
+      "path": "art/shot/ai_translator_fr.webp",
+      "size": 7004,
+      "sha256": "4c368dc9c3a5236ce2228708bed872ea6ad2eb07af49ea017593253cb1cec6d6"
+    },
+    {
       "path": "art/shot/app_activity_en.webp",
-      "size": 8002,
-      "sha256": "532b65cb7dc0ab4015a233df1d612a6dc4b793e073704dcc24ad438bb2063ef6"
+      "size": 8010,
+      "sha256": "b4eadef79a7da6e35d281cebbd295528c09b8cb8014c0f66622feac16b80b4ae"
     },
     {
       "path": "art/shot/app_activity_fr.webp",
-      "size": 3898,
-      "sha256": "85386376074120e03c319392012f60c99e32e8967d7f23170f77e822e6bf7c64"
+      "size": 8044,
+      "sha256": "4928745bf3d3c6c8038de4808c507b8e3efcb2e54eb43283fbbe901a285ebff3"
     },
     {
       "path": "art/shot/app_clock_en.webp",
       "size": 7350,
-      "sha256": "8c50b54f6cb2564f05d35c7058e025fe4569bf6d90312296679511cf5b0e2907"
+      "sha256": "6301792a00d990337d7e57e11920cf0c3b16181884cf42dbc267886b853df2d7"
     },
     {
       "path": "art/shot/app_clock_fr.webp",
-      "size": 3564,
-      "sha256": "b336852121f1d22f1366291cf65e701f03e15b2da1ef15cf23e983fabb93cedd"
+      "size": 7690,
+      "sha256": "03f9d98a4248f19034efb9114e442218d45f2295274f2264570ba7745ad4a648"
     },
     {
       "path": "art/shot/app_music_en.webp",
+      "size": 10634,
+      "sha256": "ab6141b2a17d5957b38acb0ec0c3b12f5a271bccbeb555e08b820a404ad5fd75"
+    },
+    {
+      "path": "art/shot/app_music_fr.webp",
       "size": 10886,
       "sha256": "57cf47b2731609ee80828d5f8a6f3cdea1641ca1eefeef45d5b6ec5458e97047"
     },
     {
-      "path": "art/shot/app_music_fr.webp",
-      "size": 4564,
-      "sha256": "9800b7ba4c3975403e5e5faed1d449a781c8bff51454cb6034d2da2b303f8db0"
-    },
-    {
       "path": "art/shot/app_piano_en.webp",
-      "size": 13576,
-      "sha256": "770fc93a03d4b9a10fda23185c258be4a81ea9a46eae3d47d4c3bef33a95bffd"
+      "size": 13578,
+      "sha256": "228994dccab3f889ec444fc9bfc0c1264dcee1bbbd03456061b66823d75f2b54"
     },
     {
       "path": "art/shot/app_piano_fr.webp",
-      "size": 6732,
-      "sha256": "ecdaf5762d8864710f3982f60e443f121679392c7e2deae6863ee19d7e274662"
+      "size": 14108,
+      "sha256": "f52ef206d97445e5f9d1f89e066b40ffda5af014e692c9a96ec1050462bbd88a"
     },
     {
       "path": "art/shot/app_radio_en.webp",
+      "size": 9248,
+      "sha256": "a056f7ea506d83cdc14fb06beec786cdeec1c121f10b3ed343c290dc68d5abc5"
+    },
+    {
+      "path": "art/shot/app_radio_fr.webp",
       "size": 9486,
       "sha256": "d6e7dc8b3686f92b9d0f7dc9802fd2611546c6ac24bc455432ab54981cb9c968"
     },
     {
-      "path": "art/shot/app_radio_fr.webp",
-      "size": 4604,
-      "sha256": "2b92522d66905fcede6d82faeabd91906ded994f09255eaf912d20e2994736bc"
-    },
-    {
       "path": "art/shot/app_recorder_en.webp",
-      "size": 4678,
-      "sha256": "732b84a3592f19c95a8ec52df5489c553c5a7e978a963c5cf9ff733b9c68443b"
+      "size": 4634,
+      "sha256": "45db135addaa392f58587e1e70031e5d63ce1e6988a2efbc3b8983d586e71bc0"
     },
     {
       "path": "art/shot/app_recorder_fr.webp",
-      "size": 2792,
-      "sha256": "6aca4460e2a4851b93b7a52944f0c0f74299068ddf4f97239059db4a4d88aac7"
+      "size": 5038,
+      "sha256": "a0673dc55d9a7a5661fed944af0474efdf98c85615a5590dad598098128e0a30"
     },
     {
       "path": "art/shot/app_tuner_en.webp",
@@ -326,8 +366,8 @@
     },
     {
       "path": "art/shot/app_tuner_fr.webp",
-      "size": 3148,
-      "sha256": "52dcd9ad6adeac11ad1353806f97027c41ea1079b959990c7ea83f4aa4296b12"
+      "size": 6082,
+      "sha256": "15b400baa644b942305a32d364eeb0293ea1bbbb27596a096499f3c978a861ed"
     },
     {
       "path": "art/shot/app_weather_en.webp",
@@ -336,48 +376,48 @@
     },
     {
       "path": "art/shot/app_weather_fr.webp",
-      "size": 3074,
-      "sha256": "fe39e52e63b80995b37a7f8defb3b6a75c3c9250366a4938921a54266c8fe580"
+      "size": 5372,
+      "sha256": "cb803e958a85f7b81a6f89db1f9f21825734ff9162dc24c4e43fa35b8bb3f854"
     },
     {
       "path": "art/shot/apps_en.webp",
-      "size": 9232,
-      "sha256": "dd7cd3273021023afa7f03684c8568de54fdd1888ac8091401bcb58576bed98a"
+      "size": 9898,
+      "sha256": "a9a538b23b6f48841ca69b28783422ddbdb289b5961a8019f0cbbc5bc7e68eb4"
     },
     {
       "path": "art/shot/apps_fr.webp",
-      "size": 9148,
-      "sha256": "60525a1b0a119fd70dbc0f8f2fe21c534eb4ae4a5c7b6c3b6192bd71fbd5d59c"
+      "size": 10000,
+      "sha256": "9db7893053568e8d4cbdd776317d9f540a47ead04e1389765117f323e5726bbf"
     },
     {
       "path": "art/shot/hero_en.webp",
-      "size": 49818,
-      "sha256": "8b8b0b1a85572a7464859c2ca932d6f230817a6e823d5448ce15d887436e4e92"
+      "size": 69694,
+      "sha256": "181c412d8fe5a612cd1bc7300eb6a3b1b17c1d68407370a39d6f8665fc68df0b"
     },
     {
       "path": "art/shot/hero_fr.webp",
-      "size": 38574,
-      "sha256": "d1851a374b5d1d1d37f4d382ffe0783b3803f20ef828036c7973134fe5583528"
+      "size": 69978,
+      "sha256": "81684f2bb3c34601ef4dc29c4657b6464fa24c3ba23df93d977ad6754bc5d103"
     },
     {
       "path": "art/shot/kub_battle_en.webp",
-      "size": 12108,
-      "sha256": "38bbb89f105f60c1cd65d9d86255f0aa75db4faa5622457a678f18ff66ca0d36"
+      "size": 12370,
+      "sha256": "f2179629671b85141262117ea631034796eb3fde23ce975dbaa5d297d5706b30"
     },
     {
       "path": "art/shot/kub_battle_fr.webp",
-      "size": 9642,
-      "sha256": "ddbca243325d2d2df6ed7dafe4f3df80e16e7deee0fe6d2f772232badc53e91f"
+      "size": 12008,
+      "sha256": "9c960e2bf4307785f4d3dafa138c4b69194a2012eb47509805f66110ee6b334e"
     },
     {
       "path": "art/shot/kub_board_en.webp",
-      "size": 24612,
-      "sha256": "9a03636fadb13d4b301e6a9214d49a7e707f9b43a6c91b139913161d92ed8ab6"
+      "size": 24718,
+      "sha256": "a1d3073ac88c83df264a9faa05ea2f73e980f69fe9714a4be32dee7d603bed3c"
     },
     {
       "path": "art/shot/kub_board_fr.webp",
-      "size": 12810,
-      "sha256": "0f9d24c20d8f70d6d9e6ac646fcf37d125f79ae280100df10dc55894b715e031"
+      "size": 24458,
+      "sha256": "59f9d66878f5d2ac7397dc65b39e131f082b9417d94ef5f49c8474b332c42f64"
     },
     {
       "path": "art/shot/kub_care_en.webp",
@@ -386,58 +426,58 @@
     },
     {
       "path": "art/shot/kub_care_fr.webp",
-      "size": 3098,
-      "sha256": "0cc6119e67090b095c7ace4eaa302212af2dae3d5612e2eea7d1df95cf68d692"
+      "size": 6674,
+      "sha256": "763520469bbbcbd239ae7bc147d27d4c1bfcbfd11b16f847cc7bc7e65c6cc5df"
     },
     {
       "path": "art/shot/kub_dex_en.webp",
-      "size": 10034,
-      "sha256": "67e429f06d2d2488cc4af395558a0ad9f5827c2418d1939da90d7397491e0f1b"
+      "size": 15508,
+      "sha256": "68a20f6d9e8d46cd026dfe8c90135e21c6b4d1164d2e48a0edd8ec53330c95c2"
     },
     {
       "path": "art/shot/kub_dex_fr.webp",
-      "size": 10274,
-      "sha256": "f56ea2c73b70750998e78757db8ac2a07f2d690d6eada61ec62ff399b1c2b63f"
+      "size": 15518,
+      "sha256": "ef0e921e74a0314b219da61a9cae9ee39035088f6ab80df5e2f6bff71560a519"
     },
     {
       "path": "art/shot/kub_evolution_en.webp",
-      "size": 8104,
-      "sha256": "2b28241e0582de0ed4a1188648eb5be265642f444f5baaffa5a41c1ba8d29a1a"
+      "size": 8144,
+      "sha256": "7750be05866ecb89ef6b110e9cb9a2175ceb8ce4e7b1945504b0af70aa5e9de0"
     },
     {
       "path": "art/shot/kub_evolution_fr.webp",
-      "size": 5584,
-      "sha256": "ca428ec3870382f789e90c12927faa4bf5ae771afc51e3be6ea5c2963a1272ff"
+      "size": 8168,
+      "sha256": "67dd0886d077d75332694b4b51c9d43ed11fcd6c72af5f91df0d9640ee558476"
     },
     {
       "path": "art/shot/kub_hatch_en.webp",
-      "size": 6900,
-      "sha256": "4b549cfc51ff19fcbe36baf46d378b999c3d07ca958fee3d452972f928342802"
+      "size": 8508,
+      "sha256": "ebfa36629bbe406ba619408c7682f73435225e65a057a4343a71736203a0921c"
     },
     {
       "path": "art/shot/kub_hatch_fr.webp",
-      "size": 5858,
-      "sha256": "f9e6ae0146ad696420097393d7bad85f8f320995195e3d1452804d3952ab409f"
+      "size": 8878,
+      "sha256": "8dff7fb0c14d1c87212c753822d830956140373737c5573c4152046e1d580ca8"
     },
     {
       "path": "art/shot/kub_home_en.webp",
-      "size": 10666,
-      "sha256": "9bb6d9472ae044bf3d4408e7dc9de4882114f93e95a29d6353d168ccbca82725"
+      "size": 21208,
+      "sha256": "eb5c44b72cd46fb33b91c0bb91cc6e97752eda169239282bd23b3f6211033d9d"
     },
     {
       "path": "art/shot/kub_home_fr.webp",
-      "size": 9460,
-      "sha256": "fb7fd4483b1af2fa12a8b7768f10545fe6f096bab9e325375c4ca7b629db9a8a"
+      "size": 21042,
+      "sha256": "3c835ba2b7783eb6a6e1461e329912e16fc25daff36008609afc7bc37f9849b6"
     },
     {
       "path": "art/shot/kub_league_en.webp",
-      "size": 7590,
-      "sha256": "70ce76fd3b542297d2acf1691b548b5d080402db51e879c28c441c7700719b2d"
+      "size": 15072,
+      "sha256": "66393a5e4cb861bfae4aafdfaef8f4e3aed457d5c9f97f921a185f4d9ec1f4dd"
     },
     {
       "path": "art/shot/kub_league_fr.webp",
-      "size": 10826,
-      "sha256": "34744fd828fc8ea9deaa0521d00867f0312c5797b48bcccd9ce26f326f974ce7"
+      "size": 15082,
+      "sha256": "ce2ab9f9765876f8e2f6612a3fe52aff2846528331e9cd47f60e6c3688fc9903"
     },
     {
       "path": "art/shot/kub_training_en.webp",
@@ -446,53 +486,53 @@
     },
     {
       "path": "art/shot/kub_training_fr.webp",
-      "size": 3942,
-      "sha256": "6c2057e37eb8ef78581d2822385b05c2be1ae41253a621c52e98fbca3341ee88"
+      "size": 6814,
+      "sha256": "05e0cf70d910f744e681436fd0294dcf7cd9bfd22cccda79843782b93ff5b4e2"
     },
     {
       "path": "art/shot/platformer_en.webp",
-      "size": 4356,
-      "sha256": "948a34999a798530990a60904ddcb54a2709a4d24188612f65ecac3854df9b73"
+      "size": 4930,
+      "sha256": "8e04d9a1b01a9ede70426c60e71a659275affecb090af6c2aca2a64d3028ebfa"
     },
     {
       "path": "art/shot/platformer_fr.webp",
-      "size": 3838,
-      "sha256": "0a2201c2387fefa7bb35c6dd79eac4bcc42854f7bb31998acc9377b395298267"
+      "size": 4930,
+      "sha256": "8e04d9a1b01a9ede70426c60e71a659275affecb090af6c2aca2a64d3028ebfa"
     },
     {
       "path": "art/shot/radar_en.webp",
-      "size": 5862,
-      "sha256": "0d5790ea898ce70d593a617dd13c3b67168d4cbcd89afcc8559e3e2110616677"
+      "size": 9762,
+      "sha256": "c470d899ddc6d35b00b3e953c77dd4dd4805908b57a2d9c90910a08a74dcd86e"
     },
     {
       "path": "art/shot/radar_fr.webp",
-      "size": 5550,
-      "sha256": "a9a39c565b89c26e97f7bf1bb8cc88a225a988f63154fdcac64a6274123b4d07"
+      "size": 9850,
+      "sha256": "dcbd60b6ec1535d4746f2f393638722ffc6a520bdf11c349033d2444a452981c"
     },
     {
       "path": "art/shot/store_en.webp",
-      "size": 6358,
-      "sha256": "a95746f8a624a2cf3d05879ecc3d14534a540188646160f7061bf09b4c409025"
+      "size": 10524,
+      "sha256": "7a81eaf49d876e4a181cf768f677b7068ebbb2581c88fb537c9dbbd8e6318d37"
     },
     {
       "path": "art/shot/store_fr.webp",
-      "size": 5894,
-      "sha256": "67ccb6f7c48066c32fed6b8516a529f6ceb2fb314b9f3f53df19a7aa9c630501"
+      "size": 10520,
+      "sha256": "13dce171dc84b7d8faad14f3d484159b549cd9a88b92515946f5d3b1e534c538"
     },
     {
       "path": "art/shot/themes_en.webp",
-      "size": 14578,
-      "sha256": "6c7cc9b9c7a85fac4f0964228bfcc3f1834bcdcd26183f2f846f1cf6f53e3239"
+      "size": 18668,
+      "sha256": "3b037935db1dbb4f4230ee96aba168206bc55ed102c9fe38979694f34f71f6aa"
     },
     {
       "path": "art/shot/themes_fr.webp",
-      "size": 9294,
-      "sha256": "252ef2501f934147059e8b4800eedaa85f331476dab137817fc4ee742ce25249"
+      "size": 18740,
+      "sha256": "a9465bd148d6949647e3033b5076651c7a306fe935107276dcd0a3c4fe8171b6"
     },
     {
       "path": "assets/assets.bin",
-      "size": 3735824,
-      "sha256": "5962352b6a78b05118a2f9b40e01af77253ef57a56692ffb63e16e94b89efb86"
+      "size": 3833568,
+      "sha256": "ac0dbf4fffa9f9352de382ac69f2b0ced4b5994dde2626aeee5fadc7c536a112"
     },
     {
       "path": "compagnon/app.js",
@@ -507,7 +547,7 @@
     {
       "path": "compagnon/config.json",
       "size": 133,
-      "sha256": "a95e4916dd1dc7ffe08986233ecfb65466cc27988477855071cb52d20c8fe89f"
+      "sha256": "49fbda2386817f0b54eb6a8b6949589e8953b6f206c32b57a201e43aec9c93a2"
     },
     {
       "path": "compagnon/icon-192.png",
@@ -597,7 +637,7 @@
     {
       "path": "compagnon/sw.js",
       "size": 1909,
-      "sha256": "5d901885f5f77050ce1acd10d25c8b4fc400ec32766c86803c6ad01cfe029194"
+      "sha256": "544d98c3e85333f6855f4a1caf18e8bc0b8726a59f9ff4a0d473302deafa2c90"
     },
     {
       "path": "firmware/boot_app0.bin",
@@ -611,8 +651,8 @@
     },
     {
       "path": "firmware/firmware.bin",
-      "size": 4572320,
-      "sha256": "474f247d1af5ca0515dd768ae52f62d8140da06cc3500c867c37d28884fedcc2"
+      "size": 4775376,
+      "sha256": "c4746406f60ce26d4a57c0659e74f7d774eb204ce0be3a0a67abb315d30f34c9"
     },
     {
       "path": "firmware/partitions.bin",
@@ -621,43 +661,43 @@
     },
     {
       "path": "i18n.json",
-      "size": 44975,
-      "sha256": "41d045171c6e6e3a422d8234cc3125f9e6176b8801dc07dbda6f36dab6b85a36"
+      "size": 51214,
+      "sha256": "6ec79197cf35752b40aa42abb5fc7398d8d1b75ab3fe9d2917aed0bd3df14576"
     },
     {
       "path": "index.html",
-      "size": 42766,
-      "sha256": "082f0d087cb66b3517776b72035a282c72e0f0daac8c32d39b52963ecc3331ad"
+      "size": 47041,
+      "sha256": "5a1a13f231bdc33611cf5a91b3559f54558ab9f11e2496492ce2b6a59350b398"
     },
     {
       "path": "installer.js",
-      "size": 17467,
-      "sha256": "343d7a608882e262e06f7c265ff87ddd6c7df0a79c0b3df73d87acaa44da511b"
+      "size": 17904,
+      "sha256": "a550142ba7140fa246f7e11b6a22b89340a15d3e9443120bc54d7023b694f540"
     },
     {
       "path": "installeur_qr.svg",
-      "size": 4463,
-      "sha256": "606d22d6704362d67b47e78409d9e8c148ce659f44c0d94272309c08d1746d00"
+      "size": 4560,
+      "sha256": "8c6ffcef6ab1a293c0d231a4a9cb83eed2979d29b9c8a3b422c90c52d967579a"
     },
     {
-      "path": "lgpl/kube-os-0.1.0-relink.zip",
-      "size": 7130612,
-      "sha256": "905b0dc5aae22433ff54a50f8456baa2ae0dbd3dd380367e37a3d6998362171f"
+      "path": "lgpl/kube-os-1.0.0-relink.zip",
+      "size": 7573419,
+      "sha256": "5297747e259f9a89c237caa338ca272dbfe7a6a4ba0d41a640ddbf5246a84486"
     },
     {
       "path": "manifest_assets.json",
       "size": 308,
-      "sha256": "614b660eaadf8ee2a0ee6d3f38ddb81d58056d0599fe97c71ddc9971d0559dbb"
+      "sha256": "8c3b98654060262cb41a93c9c7769159dc54daf4ff6d14c331febb6b9b734cdd"
     },
     {
       "path": "manifest_firmware.json",
       "size": 570,
-      "sha256": "a6d5d8e614010d2410aa9e53e11a03e31366e0943b8e7256ad23068f48e8362c"
+      "sha256": "c7e767c70994637d592daa82e5d303985916d015596696025613fd2106921180"
     },
     {
       "path": "style.css",
-      "size": 55958,
-      "sha256": "0857f74a2d34867dd0647b85707c32caee7827cc9ef0bceb4b6019e51c467feb"
+      "size": 58383,
+      "sha256": "9eeffb5f6e10f5752e8e9c2730c323da897d3fed7b23c78e920416a55dfd9f9f"
     }
   ]
 }
