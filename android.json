@@ -1,23 +1,23 @@
 {
-  "version_name": "1.0.0",
+  "version_name": "1.0.1",
   "min_sdk": 26,
-  "release_url": "https://github.com/iyotee/kube-releases/releases/tag/compagnon-v1.0.0",
+  "release_url": "https://github.com/iyotee/kube-releases/releases/tag/compagnon-v1.0.1",
   "cert_sha256": "46f740691db1000ef560e9404a019ff895772b235bdad09dfc452f69433c20d7",
   "installeur": {
-    "url": "https://github.com/iyotee/kube-releases/releases/download/compagnon-v1.0.0/kube-installeur-1.0.0.apk",
-    "sha256": "8e6b6b962043c5ca617f8838ae521efd6d035b52735ba77ee05d3eab7587331a",
-    "size": 1304466,
-    "version_name": "1.0.0"
+    "url": "https://github.com/iyotee/kube-releases/releases/download/compagnon-v1.0.1/kube-installeur-1.0.1.apk",
+    "sha256": "0a55e929dcefbcefe9bf1ee19a8f94b82ca8779ff1db0d157406868b7e116dfe",
+    "size": 1304470,
+    "version_name": "1.0.1"
   },
   "compagnon": {
-    "url": "https://github.com/iyotee/kube-releases/releases/download/compagnon-v1.0.0/kube-compagnon-1.0.0.apk",
-    "sha256": "d563aeb6de53f0dfaa32c22073bd6328e48274acbb7bc401b740820cf96daf2f",
+    "url": "https://github.com/iyotee/kube-releases/releases/download/compagnon-v1.0.1/kube-compagnon-1.0.1.apk",
+    "sha256": "ae24a7881861a64f86e5d888c7eb446f73ad9c9cc95abb33e2697ae840198050",
     "size": 2331762,
-    "version_name": "1.0.0"
+    "version_name": "1.0.1"
   },
   "notes": {
-    "fr": "Première version stable : thèmes de la montre dans l'app, Magasin, Kūbeling sur l'accueil, Trouver ma montre, mise à jour par elle-même.",
-    "en": "First stable release: the badge themes in the app, Store, your Kūbeling on the home screen, Find my watch, self-update.",
-    "id": "Versi stabil pertama: tema jam di aplikasi, Toko, Kūbeling-mu di beranda, Cari jam saya, pembaruan mandiri."
+    "fr": "Version alignée sur Kūbe OS 1.0.1 : mêmes fonctions que la 1.0.0, installée par-dessus.",
+    "en": "Aligned with Kūbe OS 1.0.1: same features as 1.0.0, installs over it.",
+    "id": "Diselaraskan dengan Kūbe OS 1.0.1: fitur sama seperti 1.0.0, dipasang di atasnya."
   }
 }
