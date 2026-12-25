@@ -1,23 +1,23 @@
 {
-  "version_name": "1.0.2",
+  "version_name": "1.0.3",
   "min_sdk": 26,
-  "release_url": "https://github.com/iyotee/kube-releases/releases/tag/compagnon-v1.0.2",
+  "release_url": "https://github.com/iyotee/kube-releases/releases/tag/compagnon-v1.0.3",
   "cert_sha256": "46f740691db1000ef560e9404a019ff895772b235bdad09dfc452f69433c20d7",
   "installeur": {
-    "url": "https://github.com/iyotee/kube-releases/releases/download/compagnon-v1.0.2/kube-installeur-1.0.2.apk",
-    "sha256": "39d2e8ded86694b7db771deb501b9bc1d1257004a9377a3f12cb321fe29879fe",
+    "url": "https://github.com/iyotee/kube-releases/releases/download/compagnon-v1.0.3/kube-installeur-1.0.3.apk",
+    "sha256": "a29dcc0c712cacfd4836b1a5d59e417d3dc05927c0b4cca363d8c4e8e129277f",
     "size": 1304470,
-    "version_name": "1.0.2"
+    "version_name": "1.0.3"
   },
   "compagnon": {
-    "url": "https://github.com/iyotee/kube-releases/releases/download/compagnon-v1.0.2/kube-compagnon-1.0.2.apk",
-    "sha256": "2d3cc33768fc920209fa9875e3a720f524e97e70a407c0c791bae63202fd2d7a",
+    "url": "https://github.com/iyotee/kube-releases/releases/download/compagnon-v1.0.3/kube-compagnon-1.0.3.apk",
+    "sha256": "de994066b790334fc1c6d46dd0546b0aa12cd45fbc9cadbb7bc1ca1d7aee0d55",
     "size": 2331762,
-    "version_name": "1.0.2"
+    "version_name": "1.0.3"
   },
   "notes": {
-    "fr": "Va avec Kūbe OS 1.0.2 : réglages de Kūbe AI lisibles en entier.",
-    "en": "Goes with Kūbe OS 1.0.2: Kūbe AI settings shown in full.",
-    "id": "Untuk Kūbe OS 1.0.2: pengaturan Kūbe AI tampil utuh."
+    "fr": "Va avec Kūbe OS 1.0.3.",
+    "en": "Goes with Kūbe OS 1.0.3.",
+    "id": "Untuk Kūbe OS 1.0.3."
   }
 }
