@@ -763,21 +763,22 @@ The web installer itself is served by GitHub Pages from this repository.
 
 ## Printable case
 
-Two 3D-printable cases for the board, a square case and a round pendant, the pendant in two variants. They are
+Two 3D-printable cases for the board, a square case and a round pendant, the pendant in three variants. They are
 released under the **[Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/)** licence
 (CC BY 4.0): print them, remix them and share them, also commercially, as long as you credit Kūbe. The renders
 come from the 3D models, with the simulator's home screen on the display.
 
-| Square case | Pendant with screws | Bayonet pendant |
-|---|---|---|
-| <a href="docs/screenshots/case_front_hd.png"><img src="docs/screenshots/case_front.png" alt="Kūbe square case, front three-quarter view" width="260"></a> | <a href="docs/screenshots/pendant_screws_front_hd.png"><img src="docs/screenshots/pendant_screws_front.png" alt="Kūbe round pendant with screws on its cord, front three-quarter view" width="260"></a> | <a href="docs/screenshots/pendant_front_hd.png"><img src="docs/screenshots/pendant_front.png" alt="Kūbe bayonet round pendant on its cord, front three-quarter view" width="260"></a> |
-| 60 × 60 × 32.9 mm, to stand on a desk or wear as a badge; back closed with 4 screws. [Back view](docs/screenshots/case_back.png) | Ø 58 × 29.8 mm, worn around the neck; back closed with 4 screws, the latest variant, with its assembly video. [Back view](docs/screenshots/pendant_screws_back.png) | Ø 55 × 30.1 mm, worn around the neck; twist-lock (bayonet) back, no screws. [Back view](docs/screenshots/pendant_back.png) |
-| **Download: [`case/kube-case-square-to-print.stl`](case/kube-case-square-to-print.stl)** (0.6 MB) | **Download: [`case/kube-pendant-round-screws-to-print.stl`](case/kube-pendant-round-screws-to-print.stl)** (1.0 MB) | **Download: [`case/kube-pendant-round-bayonet-to-print.stl`](case/kube-pendant-round-bayonet-to-print.stl)** (1.1 MB) |
+| Square case | Pendant with screws | Reinforced screw pendant | Bayonet pendant |
+|---|---|---|---|
+| <a href="docs/screenshots/case_front_hd.png"><img src="docs/screenshots/case_front.png" alt="Kūbe square case, front three-quarter view" width="260"></a> | <a href="docs/screenshots/pendant_screws_front_hd.png"><img src="docs/screenshots/pendant_screws_front.png" alt="Kūbe round pendant with screws on its cord, front three-quarter view" width="260"></a> | <a href="docs/screenshots/pendant_screws_reinforced_front_hd.png"><img src="docs/screenshots/pendant_screws_reinforced_front.png" alt="Kūbe reinforced round pendant with screws on its cord, front three-quarter view" width="260"></a> | <a href="docs/screenshots/pendant_front_hd.png"><img src="docs/screenshots/pendant_front.png" alt="Kūbe bayonet round pendant on its cord, front three-quarter view" width="260"></a> |
+| 60 × 60 × 32.9 mm, to stand on a desk or wear as a badge; back closed with 4 screws. [Back view](docs/screenshots/case_back.png) | Ø 58 × 29.8 mm, worn around the neck; back closed with 4 screws, with its assembly video. [Back view](docs/screenshots/pendant_screws_back.png) | Ø 61.2 × 37.4 mm, worn around the neck; back closed with 4 screws into metal inserts, for a 104040 battery. [Back view](docs/screenshots/pendant_screws_reinforced_back.png) | Ø 55 × 30.1 mm, worn around the neck; twist-lock (bayonet) back, no screws. [Back view](docs/screenshots/pendant_back.png) |
+| **Download: [`case/kube-case-square-to-print.stl`](case/kube-case-square-to-print.stl)** (0.6 MB) | **Download: [`case/kube-pendant-round-screws-to-print.stl`](case/kube-pendant-round-screws-to-print.stl)** (1.0 MB) | **Download: [`case/kube-pendant-round-screws-reinforced-to-print.stl`](case/kube-pendant-round-screws-reinforced-to-print.stl)** (1.1 MB) | **Download: [`case/kube-pendant-round-bayonet-to-print.stl`](case/kube-pendant-round-bayonet-to-print.stl)** (1.1 MB) |
 
 Each file is a binary STL in millimetres that holds the 5 parts of its case, already laid out in their printing
 orientation. Direct links:
 <https://raw.githubusercontent.com/iyotee/kube-releases/main/case/kube-case-square-to-print.stl>,
-<https://raw.githubusercontent.com/iyotee/kube-releases/main/case/kube-pendant-round-screws-to-print.stl> and
+<https://raw.githubusercontent.com/iyotee/kube-releases/main/case/kube-pendant-round-screws-to-print.stl>,
+<https://raw.githubusercontent.com/iyotee/kube-releases/main/case/kube-pendant-round-screws-reinforced-to-print.stl> and
 <https://raw.githubusercontent.com/iyotee/kube-releases/main/case/kube-pendant-round-bayonet-to-print.stl>. The
 first names are still available: [`case/kube-case-to-print.stl`](case/kube-case-to-print.stl) for the square case
 and [`case/kube-pendant-round-to-print.stl`](case/kube-pendant-round-to-print.stl) for the bayonet pendant. The
@@ -815,8 +816,9 @@ Assembly, from the front to the back: shell, board, tray, battery, speaker, back
 ### Round pendant
 
 The BOOT and PWR keys are at the top, between the two pairs of cord holes; the USB-C port is at the bottom. It
-holds a 503030 LiPo battery and the same speaker as the square case. Both variants share the same front and the
-same cord holes; they differ in the back and in how it closes.
+holds a 503030 LiPo battery (104040 for the reinforced variant) and the same speaker as the square case. The
+variants share the same front and the same cord holes; they differ in diameter, back and closure, and the
+reinforced one adds metal inserts.
 
 The cord: on each side of the buttons, two 2.6 × 2.1 mm holes, 4.8 mm apart, go through the wall. The cord goes
 in through one hole and comes out of the next one; a knot holds it. Use a cord up to 1.5 mm thick (waxed cord,
@@ -871,6 +873,34 @@ video.
 
 Have someone qualified check the battery wiring before you wear the pendant.
 
+#### Reinforced screw pendant
+
+The most robust variant: a thicker wall and back, four threaded **metal inserts** in the wall for the closing
+screws, and a **104040** LiPo battery. Same front, keys and cord holes as the pendant with screws.
+
+| Part | Size (mm) | Role |
+|---|---|---|
+| Shell | Ø 61.2 × 29.2 | front and side: display window, USB-C opening, windows for the 2 buttons, 2 pairs of cord holes, 4 metal inserts |
+| Back cover | Ø 61.2 × 21.8 | cup that fits into the shell: speaker grille, 4 holes for the closing screws |
+| Tray | 48.9 × 47.7 × 7.2 | inner plate screwed under the board; thicker than on the pendant with screws |
+| Button × 2 | 8.6 × 6 × 6.9 | push buttons for the board's BOOT and PWR keys |
+
+You also need:
+
+- the Waveshare ESP32-S3-Touch-AMOLED-1.75 board;
+- a **104040** LiPo battery;
+- a speaker in its own enclosure, up to 30.8 × 20.3 × 7.5 mm;
+- **4 threaded M2 metal inserts** (press-fit or glued into the wall);
+- **3 M2 × 3.5 countersunk screws**, which hold the board on the tray;
+- **4 M2 × 8 countersunk screws**, which close the back cover and screw into the inserts;
+- double-sided tape strips for the battery and the speaker;
+- the cord and its clasp.
+
+Assembly is the same as the pendant with screws (steps 1 to 10), with the inserts set in the wall before the
+back cover closes.
+
+Have someone qualified check the battery wiring before you wear the pendant.
+
 #### Bayonet pendant
 
 The back cover locks with a turn of about 30° (bayonet), without screws; a cable tie holds the battery and the
@@ -912,7 +942,7 @@ apply as well.
 - **Orientation**: keep the one in the file: the shell on its front, the back cover on its outer face, the tray
   flat, the buttons as laid out.
 - **Supports**: none. The overhangs are short bridges: up to 10 mm on the square case (top of the button
-  windows; 7 mm for the USB-C opening), up to 4 mm on the pendant with screws and 2.5 mm on the bayonet pendant
+  windows; 7 mm for the USB-C opening), up to 4 mm on the pendants with screws and 2.5 mm on the bayonet pendant
   (cord holes, button windows, USB-C opening, grille, bayonet slots). Only the rounded front edge of the pendants
   overhangs over its first layers: it prints without supports, slightly less crisp.
 - **Settings**: 0.2 mm layers, 3 perimeters, 20 to 30 % infill.
@@ -1002,6 +1032,7 @@ HAL          CO5300, CST9217, QMI8658, AXP2101, ES8311/ES7210, PCF85063, TCA9554
 - The printable cases ([`case/kube-case-square-to-print.stl`](case/kube-case-square-to-print.stl), also published
   as [`case/kube-case-to-print.stl`](case/kube-case-to-print.stl);
   [`case/kube-pendant-round-screws-to-print.stl`](case/kube-pendant-round-screws-to-print.stl);
+  [`case/kube-pendant-round-screws-reinforced-to-print.stl`](case/kube-pendant-round-screws-reinforced-to-print.stl);
   [`case/kube-pendant-round-bayonet-to-print.stl`](case/kube-pendant-round-bayonet-to-print.stl), also published
   as [`case/kube-pendant-round-to-print.stl`](case/kube-pendant-round-to-print.stl)) are released under
   **CC BY 4.0** (<https://creativecommons.org/licenses/by/4.0/>), © 2026 iyotee.
