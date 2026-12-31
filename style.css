@@ -1338,7 +1338,7 @@ esp-web-install-button:not(:defined) [slot="not-allowed"] { display: none; }
 /* --- Boîtiers imprimables --------------------------------------------------------------------------------------- */
 
 .case { padding: 80px 0 60px; }
-.models { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.models { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
 .model {
   display: flex;
   flex-direction: column;
@@ -1437,7 +1437,7 @@ esp-web-install-button:not(:defined) [slot="not-allowed"] { display: none; }
   .app-shots { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 24px; }
   .tile-store { grid-template-columns: auto minmax(0, 1fr); }
   .shopkeeper { display: none; }
-  .models { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .models { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .model { padding: 16px 16px 18px; }
 }
 
