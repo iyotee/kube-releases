@@ -671,13 +671,13 @@
     },
     {
       "path": "i18n.json",
-      "size": 51826,
-      "sha256": "b8434c435a638884e44931892234113cb3fefeef4bb2e0da1852e9e8914c7038"
+      "size": 51862,
+      "sha256": "8b875fe0c60854edf33239e6be42a743033d1e3f4cd85bad3aa770a653339b80"
     },
     {
       "path": "index.html",
-      "size": 47431,
-      "sha256": "b9e5c890986e6a06e5c7ec502fea61fd36f95ac4ca85fa8c9600ff0083f7e287"
+      "size": 47537,
+      "sha256": "d9e82490bfce87e84a2ec080f5254bf4d198af6d07f1913d48b06c57cb500039"
     },
     {
       "path": "installer.js",
@@ -706,8 +706,8 @@
     },
     {
       "path": "style.css",
-      "size": 58383,
-      "sha256": "36800744c48951c2084413cd539fb6dc28d5f499c544d96cec88f1152ef709b2"
+      "size": 58473,
+      "sha256": "0a256d4f3ebe7db58262f65e7d755cd9b5cfed39106c35d67e313efc2b85726e"
     }
   ]
 }
