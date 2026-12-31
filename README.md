@@ -771,7 +771,7 @@ come from the 3D models, with the simulator's home screen on the display.
 | Square case | Pendant with screws | Reinforced screw pendant | Bayonet pendant |
 |---|---|---|---|
 | <a href="docs/screenshots/case_front_hd.png"><img src="docs/screenshots/case_front.png" alt="Kūbe square case, front three-quarter view" width="260"></a> | <a href="docs/screenshots/pendant_screws_front_hd.png"><img src="docs/screenshots/pendant_screws_front.png" alt="Kūbe round pendant with screws on its cord, front three-quarter view" width="260"></a> | <a href="docs/screenshots/pendant_screws_reinforced_front_hd.png"><img src="docs/screenshots/pendant_screws_reinforced_front.png" alt="Kūbe reinforced round pendant with screws on its cord, front three-quarter view" width="260"></a> | <a href="docs/screenshots/pendant_front_hd.png"><img src="docs/screenshots/pendant_front.png" alt="Kūbe bayonet round pendant on its cord, front three-quarter view" width="260"></a> |
-| 60 × 60 × 32.9 mm, to stand on a desk or wear as a badge; back closed with 4 screws. [Back view](docs/screenshots/case_back.png) | Ø 58 × 29.8 mm, worn around the neck; back closed with 4 screws, with its assembly video. [Back view](docs/screenshots/pendant_screws_back.png) | Ø 61.2 × 37.4 mm, worn around the neck; back closed with 4 screws into metal inserts, for a 104040 battery. [Back view](docs/screenshots/pendant_screws_reinforced_back.png) | Ø 55 × 30.1 mm, worn around the neck; twist-lock (bayonet) back, no screws. [Back view](docs/screenshots/pendant_back.png) |
+| 60 × 60 × 32.9 mm, to stand on a desk or wear as a badge; back closed with 4 screws. [Back view](docs/screenshots/case_back.png) | Ø 58 × 29.8 mm, worn around the neck; back closed with 4 screws, with its assembly video. [Back view](docs/screenshots/pendant_screws_back.png) | Ø 61.2 × 37.4 mm, worn around the neck; back closed with 4 screws into metal inserts, for a 104040 battery, with its [assembly video](https://youtu.be/JkDqLyDQFxU). [Back view](docs/screenshots/pendant_screws_reinforced_back.png) | Ø 55 × 30.1 mm, worn around the neck; twist-lock (bayonet) back, no screws. [Back view](docs/screenshots/pendant_back.png) |
 | **Download: [`case/kube-case-square-to-print.stl`](case/kube-case-square-to-print.stl)** (0.6 MB) | **Download: [`case/kube-pendant-round-screws-to-print.stl`](case/kube-pendant-round-screws-to-print.stl)** (1.0 MB) | **Download: [`case/kube-pendant-round-screws-reinforced-to-print.stl`](case/kube-pendant-round-screws-reinforced-to-print.stl)** (1.1 MB) | **Download: [`case/kube-pendant-round-bayonet-to-print.stl`](case/kube-pendant-round-bayonet-to-print.stl)** (1.1 MB) |
 
 Each file is a binary STL in millimetres that holds the 5 parts of its case, already laid out in their printing
@@ -834,7 +834,7 @@ Worn around the neck, the pendant has its buttons at the top and its USB-C port 
   <br><a href="docs/screenshots/pendant_assembly.mp4">▶ Full video</a> (1 min 13 s)
 </p>
 
-The latest variant: the back cover fits into the shell and is held by 4 countersunk screws, sunk into the back;
+The back cover fits into the shell and is held by 4 countersunk screws, sunk into the back;
 foam tape holds the speaker on the battery. The thicker wall (4.2 mm) carries the screw bosses.
 
 | Part | Size (mm) | Role |
@@ -875,7 +875,12 @@ Have someone qualified check the battery wiring before you wear the pendant.
 
 #### Reinforced screw pendant
 
-The most robust variant: a thicker wall and back, four threaded **metal inserts** in the wall for the closing
+<p align="center">
+  <a href="https://youtu.be/JkDqLyDQFxU"><img src="docs/screenshots/pendant_screws_reinforced_video.jpg" alt="Assembly video of the reinforced round pendant with screws, in 11 steps" width="640"></a>
+  <br><a href="https://youtu.be/JkDqLyDQFxU">▶ Assembly video on YouTube</a> (2 min 38 s)
+</p>
+
+The latest and most robust variant: a thicker wall and back, four threaded **metal inserts** in the wall for the closing
 screws, and a **104040** LiPo battery. Same front, keys and cord holes as the pendant with screws.
 
 | Part | Size (mm) | Role |
@@ -890,16 +895,40 @@ You also need:
 - the Waveshare ESP32-S3-Touch-AMOLED-1.75 board;
 - a **104040** LiPo battery;
 - a speaker in its own enclosure, up to 30.8 × 20.3 × 7.5 mm;
-- **4 threaded M2 metal inserts** (press-fit or glued into the wall);
-- **3 M2 × 3.5 countersunk screws**, which hold the board on the tray;
-- **4 M2 × 8 countersunk screws**, which close the back cover and screw into the inserts;
-- double-sided tape strips for the battery and the speaker;
-- the cord and its clasp.
+- **4 M2 × 4 heat-set inserts** (3.6 mm across), melted in with a soldering iron;
+- **3 M2 × 4 socket head screws**, which hold the board on the tray;
+- **4 M2 × 6 socket head screws**, which close the back cover and screw into the inserts;
+- a 1.5 mm hex key for these screws;
+- double-sided **foam tape**, about 0.5 mm thick (22 × 14 mm), and two thin strips of tape (16 × 4 mm);
+- **2 cords**, 0.8 to 1.2 mm thick since they go through the holes doubled, and a breakaway clasp.
 
-Assembly is the same as the pendant with screws (steps 1 to 10), with the inserts set in the wall before the
-back cover closes.
+Assembly, in the order of the video:
 
-Have someone qualified check the battery wiring before you wear the pendant.
+1. Lay the empty shell screen side down. Melt in the 4 inserts with a soldering iron (about 240 °C for PETG): let
+   each one sink slowly, straight up and down, without turning it. Stop just below the rim, scrape off any raised
+   plastic and let it cool.
+2. If you use a microSD card, insert it now: its slot is closed off later.
+3. Lower the two buttons into the shell, then push them outward into their windows.
+4. Lay the tray on the board, with the 3 standoffs in their cups, and drive the 3 M2 × 4 screws gently, until the
+   heads sink fully into the tray.
+5. Lower the board into the shell while holding both buttons outward; line up the USB-C port with its opening and
+   the tray's tab with its channel.
+6. Stick the speaker to the battery with the foam tape, both leads on the same side. Never use a swollen or dented
+   battery.
+7. Set them in the back cover, speaker toward the grille and leads in the two notches; press until the tape strips
+   hold.
+8. Plug the battery into **BAT**, the socket nearest the USB-C port, with the red lead on the board's **+**, on the
+   side of the middle standoff; plug the speaker into **SPK**, the socket nearest the buttons. Both sockets take
+   the same plug: check the marking before you connect anything.
+9. Fold the leads into the notches and close the back, pressing lightly: the rim must close all round **with no
+   screws in**. If it doesn't, stop and find out why. Never pull it down with the screws: that can crush the
+   battery.
+10. Start the 4 M2 × 6 screws by hand in the inserts, then turn them in crosswise and stop once the heads touch.
+11. On each side, push the loop of a cord through both holes, pull its ends through the loop and tighten. Join the
+    two cords only with the breakaway clasp, then pull on it: the pendant must come completely free.
+
+Take the pendant off to charge it, and keep it dry. It is not for children, and not for sleep or for work near
+machinery. Have someone qualified check the battery wiring before you wear it.
 
 #### Bayonet pendant
 
