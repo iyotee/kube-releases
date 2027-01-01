@@ -166,7 +166,7 @@ function appName(app) {
 }
 
 // Catalogue des apps du lanceur, par catégorie, dans la langue de la page. Pastilles aux couleurs du thème
-// Nuit Sakura et pictogrammes Tabler (police art/fonts/icons.woff), comme sur la montre.
+// Verre givré et pictogrammes Tabler (police art/fonts/icons.woff), comme sur la montre.
 function renderApps() {
   const root = document.getElementById('apps-catalog');
   const status = document.getElementById('apps-status');

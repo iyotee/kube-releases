@@ -126,8 +126,8 @@
     },
     {
       "path": "art/apps.json",
-      "size": 9216,
-      "sha256": "0a15d4dd993008d446b2a540d292f9991a843a8ebc827d14abc6f9e2d3624d1c"
+      "size": 9215,
+      "sha256": "9b47f91fc901004b7f69a544f758bc9c977df30bf552cdb79b935dc58b16752c"
     },
     {
       "path": "art/case/pendant_bayonet_en.webp",
@@ -168,6 +168,11 @@
       "path": "art/case/square_fr.webp",
       "size": 26428,
       "sha256": "1f8403790e7829ba5b347c8e45a11fdaa329726ee8f5859e7ef40cd4d40bb15e"
+    },
+    {
+      "path": "art/fond.webp",
+      "size": 23500,
+      "sha256": "fce3ef475a4955aa13187028824d80131aa553b81fd8dba51f0ef023be5633b9"
     },
     {
       "path": "art/fonts/baloo2.woff",
@@ -266,8 +271,8 @@
     },
     {
       "path": "art/logo.webp",
-      "size": 11672,
-      "sha256": "054039d44b1c41b17479537f96e7708e20b71bba15f5fb48143946b7e82ca583"
+      "size": 11666,
+      "sha256": "3f76ecf671be77b648f00f9e6e66dfe502b8e36ecaeaafa19734672b4511c6bd"
     },
     {
       "path": "art/shot/ai_choose_en.webp",
@@ -391,23 +396,23 @@
     },
     {
       "path": "art/shot/apps_en.webp",
-      "size": 22540,
-      "sha256": "211acbc221af884323d3ca48931650ee8113e4910b5bfbd4b9a1da5eea060be1"
+      "size": 20900,
+      "sha256": "6c1f26f3ac3b3466ff9f51414545edb1719a0c3b9d7d431a15d8a287841c138d"
     },
     {
       "path": "art/shot/apps_fr.webp",
-      "size": 22638,
-      "sha256": "5e1b83cbdc9c0475b53d9f2df8c4a8273fbd2306c8387a3fb5a81e365cc4ca29"
+      "size": 20792,
+      "sha256": "755a99c7a62d12ea124ff855fb1b80a418d5787c25286634508f4589cdfbba55"
     },
     {
       "path": "art/shot/hero_en.webp",
-      "size": 69480,
-      "sha256": "46ea3d0bb2c32b45b6d7d8f02b65091a66ba0b8705615f882c6e06244ecbb6ea"
+      "size": 42906,
+      "sha256": "3fda63818f77a881df9ebd06f7d3b482adc578ac0629d74b033e448e36083b4f"
     },
     {
       "path": "art/shot/hero_fr.webp",
-      "size": 69744,
-      "sha256": "08a4a5bcd34fd96ac8f1601f8f3ee4ae9ac25f85c68205d944deaafb2ca4f93c"
+      "size": 42422,
+      "sha256": "6bcf14a72bf4902bfec262f502744884a9ade6323974e893436ceaeccf557811"
     },
     {
       "path": "art/shot/kub_battle_en.webp",
@@ -671,18 +676,18 @@
     },
     {
       "path": "i18n.json",
-      "size": 51862,
-      "sha256": "8b875fe0c60854edf33239e6be42a743033d1e3f4cd85bad3aa770a653339b80"
+      "size": 51801,
+      "sha256": "e3987d662b1125a857a1ebf639d02976e9d81f502becb160eee816b319f0b1a0"
     },
     {
       "path": "index.html",
-      "size": 47537,
-      "sha256": "d9e82490bfce87e84a2ec080f5254bf4d198af6d07f1913d48b06c57cb500039"
+      "size": 46959,
+      "sha256": "0fc99d8440db2b3b834a6b97406769bed4c5d9c3c807a85765bf5f150db30203"
     },
     {
       "path": "installer.js",
-      "size": 17904,
-      "sha256": "a550142ba7140fa246f7e11b6a22b89340a15d3e9443120bc54d7023b694f540"
+      "size": 17468,
+      "sha256": "c86845f0665f5234d44730a3a35700c4bab8d97930bf44f7bd098a07eb4c80dd"
     },
     {
       "path": "installeur_qr.svg",
@@ -706,8 +711,8 @@
     },
     {
       "path": "style.css",
-      "size": 58473,
-      "sha256": "0a256d4f3ebe7db58262f65e7d755cd9b5cfed39106c35d67e313efc2b85726e"
+      "size": 60219,
+      "sha256": "496c068183e29558b413db24ac6a92c60cbe402a252cd7e39b4ff36da66700d7"
     }
   ]
 }
