@@ -11,7 +11,7 @@
 <p align="center">
   <a href="https://iyotee.github.io/kube-releases/"><b>Web installer</b></a> ·
   <a href="https://github.com/iyotee/kube-releases/releases/tag/v1.0.4"><b>Release 1.0.4</b></a> ·
-  <a href="https://github.com/iyotee/kube-releases/releases/tag/compagnon-v1.0.4"><b>Android companion</b></a> ·
+  <a href="https://github.com/iyotee/kube-releases/releases/tag/compagnon-v1.0.5"><b>Android companion</b></a> ·
   <a href="https://iyotee.github.io/kube-releases/compagnon/"><b>Web companion (Bluetooth)</b></a> ·
   <a href="#printable-case"><b>Printable cases</b></a>
 </p>
@@ -684,8 +684,8 @@ version, each also published under its own tag:
 - **Firmware**: [`firmware-v1.0.4`](https://github.com/iyotee/kube-releases/releases/tag/firmware-v1.0.4)
   (`firmware.bin`, `assets.bin`), the over-the-air update. A 0.1.0 or 1.0.x badge finds it by itself in
   *Settings › System › Updates*; the web installer writes the same files.
-- **Android apps**: [`compagnon-v1.0.4`](https://github.com/iyotee/kube-releases/releases/tag/compagnon-v1.0.4)
-  (Kūbe Installer and Kūbe Companion 1.0.4).
+- **Android apps**: [`compagnon-v1.0.5`](https://github.com/iyotee/kube-releases/releases/tag/compagnon-v1.0.5)
+  (Kūbe Installer and Kūbe Companion 1.0.5, for Kūbe OS 1.0.4).
 - **Store packs**: [`pack-apps.kube_ai-v1.0.1`](https://github.com/iyotee/kube-releases/releases/tag/pack-apps.kube_ai-v1.0.1)
   (Kūbe AI),
   [`pack-themes.retro_pixel-v1.0.3`](https://github.com/iyotee/kube-releases/releases/tag/pack-themes.retro_pixel-v1.0.3)
@@ -726,7 +726,7 @@ starts on the Sakura Night home screen, in French: the language is in *Settings 
 
 Two apps are published in this repository's [releases](https://github.com/iyotee/kube-releases/releases), under
 tags `compagnon-v<version>` (latest:
-[`compagnon-v1.0.4`](https://github.com/iyotee/kube-releases/releases/tag/compagnon-v1.0.4)). They are not on the
+[`compagnon-v1.0.5`](https://github.com/iyotee/kube-releases/releases/tag/compagnon-v1.0.5)). They are not on the
 Play Store.
 
 1. **Kūbe Installer** (`kube-installeur-<version>.apk`): install it first. It downloads Kūbe Companion from this
