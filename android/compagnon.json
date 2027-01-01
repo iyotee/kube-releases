@@ -1,22 +1,22 @@
 {
-  "version_code": 9,
-  "version_name": "1.0.4",
+  "version_code": 10,
+  "version_name": "1.0.5",
   "package": "io.github.iyotee.kubecompagnon",
-  "url": "https://github.com/iyotee/kube-releases/releases/download/compagnon-v1.0.4/kube-compagnon-1.0.4.apk",
-  "sha256": "860c4fc4e6247e28613c9e1d46919d932b5c521ceb7dab81b377d78c9f0bb99e",
+  "url": "https://github.com/iyotee/kube-releases/releases/download/compagnon-v1.0.5/kube-compagnon-1.0.5.apk",
+  "sha256": "a5198e58385637942c9a563ea4daf332e0656c4a951032c8d4e015eca716bd5b",
   "size": 2331762,
   "min_sdk": 26,
   "notes": {
-    "fr": "Kūbe Installeur propose maintenant ses propres mises à jour. Couleurs des thèmes accordées à celles de la montre. Va avec Kūbe OS 1.0.4.",
-    "en": "Kūbe Installer now offers its own updates. Theme colours matched to the badge. Goes with Kūbe OS 1.0.4.",
-    "id": "Kūbe Pemasang kini menawarkan pembaruannya sendiri. Warna tema disesuaikan dengan jam. Untuk Kūbe OS 1.0.4."
+    "fr": "Kūbe Installeur s'habille de Verre givré. Dans les deux apps, l'heure et les icônes du téléphone restent lisibles sur tous les thèmes. Va avec Kūbe OS 1.0.4.",
+    "en": "Kūbe Installer now wears Frosted Glass. In both apps, the phone's clock and icons stay readable on every theme. Goes with Kūbe OS 1.0.4.",
+    "id": "Kūbe Pemasang kini memakai tema Kaca Beku. Di kedua aplikasi, jam dan ikon ponsel tetap terbaca di semua tema. Untuk Kūbe OS 1.0.4."
   },
   "cert_sha256": "46f740691db1000ef560e9404a019ff895772b235bdad09dfc452f69433c20d7",
   "installeur": {
-    "url": "https://github.com/iyotee/kube-releases/releases/download/compagnon-v1.0.4/kube-installeur-1.0.4.apk",
-    "sha256": "64f9731e1d5d228eba1fd1d34a67c99fe5451cfdf4be7b0c8d86fce084f0fed3",
-    "size": 1321530,
-    "version_name": "1.0.4",
-    "version_code": 9
+    "url": "https://github.com/iyotee/kube-releases/releases/download/compagnon-v1.0.5/kube-installeur-1.0.5.apk",
+    "sha256": "292f5cae8be8ee70d1e207c71524978fbfaf419a37fb6c0fb9dc4a92c6388b69",
+    "size": 1340476,
+    "version_name": "1.0.5",
+    "version_code": 10
   }
 }
