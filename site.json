@@ -1,11 +1,11 @@
 {
   "name": "Kūbe OS",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "env": "kube-175-16mb-release",
   "release_key": true,
   "esp_web_tools": "10.5.2",
   "lgpl": {
-    "objets": "lgpl/kube-os-1.0.4-relink.zip",
+    "objets": "lgpl/kube-os-1.0.5-relink.zip",
     "offre": false
   },
   "files": [
@@ -117,7 +117,7 @@
     {
       "path": "NOTICE.txt",
       "size": 2554,
-      "sha256": "73f814b7207f1d630c53eba568f6771d328b038abc6f7a02bcaf509734dcc25b"
+      "sha256": "3dc1591fd994a29b5d7365a107a1913b35aad463fed48fafee04d499fb565f6c"
     },
     {
       "path": "android.json",
@@ -557,7 +557,7 @@
     {
       "path": "compagnon/config.json",
       "size": 133,
-      "sha256": "0bde081692f217aeb715dec822e746e3c48c27438d246cc714b73bd4af803984"
+      "sha256": "fb65ba1b20195c018fc62fe435e6cb383ecaf68cddddc9068de6c81d2c89e0be"
     },
     {
       "path": "compagnon/icon-192.png",
@@ -647,7 +647,7 @@
     {
       "path": "compagnon/sw.js",
       "size": 1909,
-      "sha256": "01ae8b3f8d91706aa04bb2ede91fa9bbbc6778ceff3e1fc30dc05a34ec30151e"
+      "sha256": "0a3368bf800d64dacb840faddd3110d15725d5d2b0a25fe3d2214874808fa382"
     },
     {
       "path": "firmware/boot_app0.bin",
@@ -661,8 +661,8 @@
     },
     {
       "path": "firmware/firmware.bin",
-      "size": 4901184,
-      "sha256": "ae2c9669e41b925651b092b14ed7b6137baeb50e3f8b43670206d32221b1a602"
+      "size": 4902016,
+      "sha256": "36dbcd5b2eb1b3d392d430ac629e2f522eb8b9804c2ccfeaf00add83908f0fe5"
     },
     {
       "path": "firmware/partitions.bin",
@@ -690,19 +690,19 @@
       "sha256": "3578671cdd98b104fe201fc8bfd2a7149fa693db39c4a69232b44a177d26c427"
     },
     {
-      "path": "lgpl/kube-os-1.0.4-relink.zip",
-      "size": 7823772,
-      "sha256": "841365df3b4fe15cefe1f5a03f4e3ca1fb660f804251bbcdad7250cb1e2302a6"
+      "path": "lgpl/kube-os-1.0.5-relink.zip",
+      "size": 7824952,
+      "sha256": "22abc5ba9eca8ba1a43c9ac20c4b77c6ffdf80aacbde6685f735d9981938a077"
     },
     {
       "path": "manifest_assets.json",
       "size": 307,
-      "sha256": "c5fbfbba06982ad1654bbb818136001c3ab812b8755d9ce130c3bedb3c3fbf41"
+      "sha256": "a33c6f3534277543707463cbb9d80db231bed3f788e38f5ee0482a32221b4b24"
     },
     {
       "path": "manifest_firmware.json",
       "size": 570,
-      "sha256": "8ce7fe88a4c73af029680f478d1268abeaf095697bbd4500a9aa81b0273a9d22"
+      "sha256": "0f501b4574ffdc0ec78c893a67e4760a14d35ab5691784057d580205cec6e593"
     },
     {
       "path": "style.css",
