@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://iyotee.github.io/kube-releases/"><b>Web installer</b></a> ·
-  <a href="https://github.com/iyotee/kube-releases/releases/tag/v1.0.4"><b>Release 1.0.4</b></a> ·
+  <a href="https://github.com/iyotee/kube-releases/releases/tag/v1.0.5"><b>Release 1.0.5</b></a> ·
   <a href="https://github.com/iyotee/kube-releases/releases/tag/compagnon-v1.0.5"><b>Android companion</b></a> ·
   <a href="https://iyotee.github.io/kube-releases/compagnon/"><b>Web companion (Bluetooth)</b></a> ·
   <a href="#printable-case"><b>Printable cases</b></a>
@@ -595,7 +595,7 @@ A **pack** is signed data that adds content to the badge without changing its fi
 the packs of a signed catalogue published in this repository and installs them over Wi-Fi.
 
 - **Themes**: the ten downloadable themes. An installed theme applies straight away, and can be applied again or
-  deleted from its page. With Kūbe OS 1.0.4, Retro Pixel is at version 1.0.3; Classic Chrono,
+  deleted from its page. With Kūbe OS 1.0.5, Retro Pixel is at version 1.0.3; Classic Chrono,
   Cosmos, Kūbe Signature and Pixel Sakura are at 1.0.2, and the five others at 1.0.1. If an older version is
   installed, its page offers *Update*.
 - **Apps**: the **Kūbe AI** pack turns on Kūbe AI, the Translator and Voice notes (Kūbe OS 1.0.0 or later).
@@ -676,22 +676,22 @@ mode, **Ask me** (default) or **At night, while charging**.
 
 ## Install
 
-### Kūbe OS 1.0.4
+### Kūbe OS 1.0.5
 
-The [`v1.0.4`](https://github.com/iyotee/kube-releases/releases/tag/v1.0.4) release gathers the files of this
+The [`v1.0.5`](https://github.com/iyotee/kube-releases/releases/tag/v1.0.5) release gathers the files of this
 version, each also published under its own tag:
 
-- **Firmware**: [`firmware-v1.0.4`](https://github.com/iyotee/kube-releases/releases/tag/firmware-v1.0.4)
+- **Firmware**: [`firmware-v1.0.5`](https://github.com/iyotee/kube-releases/releases/tag/firmware-v1.0.5)
   (`firmware.bin`, `assets.bin`), the over-the-air update. A 0.1.0 or 1.0.x badge finds it by itself in
   *Settings › System › Updates*; the web installer writes the same files.
 - **Android apps**: [`compagnon-v1.0.5`](https://github.com/iyotee/kube-releases/releases/tag/compagnon-v1.0.5)
-  (Kūbe Installer and Kūbe Companion 1.0.5, for Kūbe OS 1.0.4).
+  (Kūbe Installer and Kūbe Companion 1.0.5).
 - **Store packs**: [`pack-apps.kube_ai-v1.0.1`](https://github.com/iyotee/kube-releases/releases/tag/pack-apps.kube_ai-v1.0.1)
   (Kūbe AI),
   [`pack-themes.retro_pixel-v1.0.3`](https://github.com/iyotee/kube-releases/releases/tag/pack-themes.retro_pixel-v1.0.3)
   (Retro Pixel 1.0.3), Classic Chrono, Cosmos, Kūbe Signature and Pixel Sakura under their
   `pack-themes.<id>-v1.0.2` tags, and the five other themes under `pack-themes.<id>-v1.0.1`. The badge's Store
-  installs them by itself. Neon Forest and Pixel Sakura need Kūbe OS 1.0.4.
+  installs them by itself. Neon Forest and Pixel Sakura need Kūbe OS 1.0.4 or later.
 
 ### Web installer
 
@@ -994,7 +994,7 @@ All cases give access to BOOT, so *Settings › System › BOOT button reachable
 
 ## Project status
 
-Kūbe OS **1.0.4** is the current release, following the first stable one (1.0.0); it is installed from the web installer and then updated over the air. Development goes phase by
+Kūbe OS **1.0.5** is the current release, following the first stable one (1.0.0); it is installed from the web installer and then updated over the air. Development goes phase by
 phase, and each phase is checked on the real board. Every feature described on this page is written; the last
 steps are measurements on the board.
 
