@@ -10,8 +10,8 @@
 
 <p align="center">
   <a href="https://iyotee.github.io/kube-releases/"><b>Web installer</b></a> ·
-  <a href="https://github.com/iyotee/kube-releases/releases/tag/v1.0.3"><b>Release 1.0.3</b></a> ·
-  <a href="https://github.com/iyotee/kube-releases/releases/tag/compagnon-v1.0.3"><b>Android companion</b></a> ·
+  <a href="https://github.com/iyotee/kube-releases/releases/tag/v1.0.4"><b>Release 1.0.4</b></a> ·
+  <a href="https://github.com/iyotee/kube-releases/releases/tag/compagnon-v1.0.4"><b>Android companion</b></a> ·
   <a href="https://iyotee.github.io/kube-releases/compagnon/"><b>Web companion (Bluetooth)</b></a> ·
   <a href="#printable-case"><b>Printable cases</b></a>
 </p>
@@ -133,7 +133,9 @@ listens, thinks, then answers out loud, with subtitles and its mouth following i
 
 Kūbe has **13 themes**: five classic watch styles, seven illustrated themes, and
 **Kūbe Signature**, the brand theme. A theme bundles a palette, its fonts, a tile style, a wallpaper, an
-always-on display (AOD) face and its system sounds, produced by Kūbe's own synth. Themes switch live, with a
+always-on display (AOD) face and its system sounds, produced by Kūbe's own synth. It also dresses every menu:
+the launcher, folders, settings, quick settings, notifications, keyboard, tiles and dialogs take its background,
+shapes and typeface. Themes switch live, with a
 long press on the home screen or in *Settings › Theme*, and accept a custom accent colour.
 
 Three themes are built into the firmware: **Sakura Night** (the first-boot theme), **Neon Sport** and
@@ -286,7 +288,10 @@ restart and resumes by itself after a power cut.
 - **French** (default), **English** and **Indonesian**, switched live in *Settings*. No UI text is hard-coded,
   and the build fails on a missing translation or a string too long for its slot.
 - Date and time formats, 12/24 h, first day of the week, metric or imperial units.
-- IANA time zones and about 1,000 cities for location, weather and the world clock.
+- IANA time zones and more than 42,000 places offline (GeoNames) for location, weather and the world clock; smaller
+  villages are found online (Open-Meteo) when Wi-Fi is connected.
+- Place and time zone estimated from the internet address on the first Wi-Fi connection; a city you picked yourself is
+  never replaced, and the option can be turned off in *Settings › Location*.
 
 ---
 
@@ -590,8 +595,9 @@ A **pack** is signed data that adds content to the badge without changing its fi
 the packs of a signed catalogue published in this repository and installs them over Wi-Fi.
 
 - **Themes**: the ten downloadable themes. An installed theme applies straight away, and can be applied again or
-  deleted from its page. Retro Pixel is at version 1.0.2; Classic Chrono, Cosmos, Twilight Garden,
-  Kūbe Signature and Pixel Sakura are at 1.0.1. If one of them is installed, its page offers *Update*.
+  deleted from its page. With Kūbe OS 1.0.4, Retro Pixel is at version 1.0.3; Classic Chrono,
+  Cosmos, Kūbe Signature and Pixel Sakura are at 1.0.2, and the five others at 1.0.1. If an older version is
+  installed, its page offers *Update*.
 - **Apps**: the **Kūbe AI** pack turns on Kūbe AI, the Translator and Voice notes (Kūbe OS 1.0.0 or later).
 - **Kūbeling regions**: new species, moves, trainers and medals, available after a restart.
 - **Platformer worlds** for Kūbeling Adventure, up to four more next to the base worlds.
@@ -670,22 +676,22 @@ mode, **Ask me** (default) or **At night, while charging**.
 
 ## Install
 
-### Kūbe OS 1.0.3
+### Kūbe OS 1.0.4
 
-The [`v1.0.3`](https://github.com/iyotee/kube-releases/releases/tag/v1.0.3) release gathers the files of this
+The [`v1.0.4`](https://github.com/iyotee/kube-releases/releases/tag/v1.0.4) release gathers the files of this
 version, each also published under its own tag:
 
-- **Firmware**: [`firmware-v1.0.3`](https://github.com/iyotee/kube-releases/releases/tag/firmware-v1.0.3)
+- **Firmware**: [`firmware-v1.0.4`](https://github.com/iyotee/kube-releases/releases/tag/firmware-v1.0.4)
   (`firmware.bin`, `assets.bin`), the over-the-air update. A 0.1.0 or 1.0.x badge finds it by itself in
   *Settings › System › Updates*; the web installer writes the same files.
-- **Android apps**: [`compagnon-v1.0.3`](https://github.com/iyotee/kube-releases/releases/tag/compagnon-v1.0.3)
-  (Kūbe Installer and Kūbe Companion 1.0.3).
+- **Android apps**: [`compagnon-v1.0.4`](https://github.com/iyotee/kube-releases/releases/tag/compagnon-v1.0.4)
+  (Kūbe Installer and Kūbe Companion 1.0.4).
 - **Store packs**: [`pack-apps.kube_ai-v1.0.1`](https://github.com/iyotee/kube-releases/releases/tag/pack-apps.kube_ai-v1.0.1)
   (Kūbe AI),
-  [`pack-themes.retro_pixel-v1.0.2`](https://github.com/iyotee/kube-releases/releases/tag/pack-themes.retro_pixel-v1.0.2)
-  (Retro Pixel 1.0.2), Classic Chrono, Cosmos, Twilight Garden, Kūbe Signature and Pixel Sakura under their
-  `pack-themes.<id>-v1.0.1` tags, and the four other themes under `pack-themes.<id>-v1.0.0`. The badge's Store
-  installs them by itself.
+  [`pack-themes.retro_pixel-v1.0.3`](https://github.com/iyotee/kube-releases/releases/tag/pack-themes.retro_pixel-v1.0.3)
+  (Retro Pixel 1.0.3), Classic Chrono, Cosmos, Kūbe Signature and Pixel Sakura under their
+  `pack-themes.<id>-v1.0.2` tags, and the five other themes under `pack-themes.<id>-v1.0.1`. The badge's Store
+  installs them by itself. Neon Forest and Pixel Sakura need Kūbe OS 1.0.4.
 
 ### Web installer
 
@@ -720,13 +726,14 @@ starts on the Sakura Night home screen, in French: the language is in *Settings 
 
 Two apps are published in this repository's [releases](https://github.com/iyotee/kube-releases/releases), under
 tags `compagnon-v<version>` (latest:
-[`compagnon-v1.0.3`](https://github.com/iyotee/kube-releases/releases/tag/compagnon-v1.0.3)). They are not on the
+[`compagnon-v1.0.4`](https://github.com/iyotee/kube-releases/releases/tag/compagnon-v1.0.4)). They are not on the
 Play Store.
 
 1. **Kūbe Installer** (`kube-installeur-<version>.apk`): install it first. It downloads Kūbe Companion from this
-   repository, checks its SHA-256 hash and its signature, then installs it.
+   repository, checks its SHA-256 hash and its signature, then installs it. Since 1.0.4 it also offers its own
+   updates each time it is opened; an older installer has to be replaced once by hand.
 2. **Kūbe Companion** (`kube-compagnon-<version>.apk`): the app that links the phone to the badge. It then
-   updates itself from this repository.
+   offers its own updates from this repository, once a day at launch or on demand.
 
 Kūbe Companion requires Android 8.0 or later. The latest version is described by
 [`android/compagnon.json`](android/compagnon.json): version, download link, SHA-256, size, minimum Android
@@ -987,20 +994,21 @@ All cases give access to BOOT, so *Settings › System › BOOT button reachable
 
 ## Project status
 
-Kūbe OS **1.0.3** is the current release, following the first stable one (1.0.0); it is installed from the web installer and then updated over the air. Development goes phase by
+Kūbe OS **1.0.4** is the current release, following the first stable one (1.0.0); it is installed from the web installer and then updated over the air. Development goes phase by
 phase, and each phase is checked on the real board. Every feature described on this page is written; the last
 steps are measurements on the board.
 
-- **Tested on a PC**: logic without hardware dependencies is unit-tested on the PC (more than 2,300 test cases,
-  plus more than 1,100 tests of the build and release tools). A headless simulator renders every screen in the
+- **Tested on a PC**: logic without hardware dependencies is unit-tested on the PC (more than 3,200 test cases,
+  plus more than 1,500 tests of the build and release tools). A headless simulator renders every screen in the
   three languages, and every system screen in the 13 themes, with automatic layout checks (overlaps, text cut
   off, contrast, touch targets, round edge); the screenshots on this page come from it.
 - **Checked on the board**: the system UI and navigation; the themes, watch faces and always-on mode; settings;
   the daily apps and tools; Kūbeling care, the world, encounters, eggs and the league; storage and the microSD
   card; Wi-Fi, network time, and Wi-Fi, Bluetooth and HTTPS running together; Internet radio; video and most
-  sound apps.
-- **Being measured or tuned**: battery life, 48-hour endurance and clock drift; smoothness (the goal is
-  50 frames per second everywhere); board-to-board battles while Wi-Fi is connected (they work with Wi-Fi off);
+  sound apps; Capsule Radar (aircraft, weather, rain and clouds); the launcher, lists and app openings of every
+  theme, at 58 frames per second or more on average.
+- **Being measured or tuned**: battery life, 48-hour endurance and clock drift; smoothness inside the
+  games; board-to-board battles while Wi-Fi is connected (they work with Wi-Fi off);
   Morse decoding and voice-pitch detection from the microphones.
 - **Signed updates**: the update signing key is in place, so the badge accepts signed firmware updates and
   Store packs.
