@@ -121,8 +121,8 @@
     },
     {
       "path": "android.json",
-      "size": 1173,
-      "sha256": "22a48d85e9066c5bad2918523b7aa4b3afc4b7465685788d4dfd3bf30d5cfb9d"
+      "size": 1252,
+      "sha256": "61db89293b0b99248dc2f9effd1847e99113d59434f1721d82970ec5c85277bd"
     },
     {
       "path": "art/apps.json",
@@ -686,13 +686,13 @@
     },
     {
       "path": "installeur_qr.svg",
-      "size": 4581,
-      "sha256": "9a2ee13079e667211e8bd27d46b9637043c649a7e4f60b831e51cf8a2bbcd3e1"
+      "size": 4438,
+      "sha256": "3578671cdd98b104fe201fc8bfd2a7149fa693db39c4a69232b44a177d26c427"
     },
     {
       "path": "lgpl/kube-os-1.0.4-relink.zip",
       "size": 7823772,
-      "sha256": "05123abf27031a2668973d285e8b041a3028876442fad6b875df9ee969bae1a4"
+      "sha256": "841365df3b4fe15cefe1f5a03f4e3ca1fb660f804251bbcdad7250cb1e2302a6"
     },
     {
       "path": "manifest_assets.json",
