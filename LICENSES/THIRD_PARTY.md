@@ -96,6 +96,8 @@ Carte 1.75 (2026-12-21) : même règle pour le dépôt [waveshareteam/ESP32-S3-T
 | GeoNames (cities) | CC-BY 4.0 (attribution dans À propos) | liste des villes, localisation et horloge mondiale (phase 3, tâche 4) |
 | Base des fuseaux IANA (tz) | domaine public | règles POSIX TZ |
 | Open-Meteo | CC-BY 4.0 (attribution obligatoire dans À propos et dans l'app Météo) | prévisions météo (phase 3, tâche 14) |
+| adsb.fi open data, https://adsb.fi | usage personnel non commercial, citer adsb.fi avec un lien vers https://adsb.fi | positions des avions de Capsule Radar (2026-12-31, `src/apps/radar/logic/adsb_feed.h` ; source affichée dans l'app) |
+| adsb.lol, https://adsb.lol | ODbL 1.0 | positions des avions de Capsule Radar, en secours (source affichée dans l'app) |
 
 ## Références sans code
 
